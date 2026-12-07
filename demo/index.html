@@ -21,18 +21,22 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px}
 .app{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:56px minmax(0,1fr);height:100%}
-.rail{grid-row:1/3;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0}
-.rail .logo{display:block;width:40px;height:40px;margin-bottom:14px}
-.rb{width:44px;height:44px;border-radius:10px;border:0;background:none;color:var(--mute);display:grid;place-items:center;position:relative}
-.rb:hover{background:var(--sunk);color:var(--ink)}
-.rb.on{background:var(--cu2);color:var(--cu)}
-.rb svg{width:21px;height:21px}
+.rail{grid-row:1/3;background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0 14px}
+.rail hr{width:28px;border:0;border-top:1px solid var(--line);margin:6px 0}
+.rail .me{margin-top:auto}
+.rail .logo{display:block;width:30px;height:30px;margin-bottom:16px}.rail .logo svg{width:30px;height:30px}
+.rb{width:40px;height:40px;border-radius:9px;border:0;background:none;color:var(--mute);display:grid;place-items:center;position:relative}
+.rb:hover{color:var(--ink)}
+.rb.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(20,21,23,.07),0 0 0 1px var(--line)}
+.rb.on::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--ink)}
+.rb svg{width:19px;height:19px}
 .rb .dot{position:absolute;top:6px;right:6px;min-width:17px;height:17px;border-radius:9px;background:var(--cu);color:var(--cuink);font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px}
 .rb .tip{position:absolute;left:52px;background:var(--ink);color:var(--panel);font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s;z-index:9}
 .rb:hover .tip{opacity:1}
-.top{display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--line)}
-.crumb{display:flex;gap:8px;align-items:center;color:var(--mute);white-space:nowrap;overflow:hidden}
-.crumb b{color:var(--ink);font-weight:600}
+.top{display:flex;align-items:center;gap:10px;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.crumb{display:flex;gap:10px;align-items:center;color:var(--mute);white-space:nowrap;overflow:hidden;font-size:14px}
+.crumb .sl{color:var(--faint)}
+.crumb b{color:var(--ink);font-weight:500}
 .sp{flex:1}
 .erp{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute);padding:5px 10px;border:1px solid var(--line);border-radius:20px;white-space:nowrap}
 .erp i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok2)}
@@ -42,11 +46,11 @@ button{cursor:pointer}
 .ghost:hover{background:var(--sunk)}
 main{overflow:auto;position:relative}
 .wrap{padding:24px clamp(16px,2.4vw,32px) 40px;max-width:1500px;margin:0 auto}
-h1{font:600 24px/1.15 Inter,sans-serif;letter-spacing:-.025em;margin:0}
+h1{font:600 26px/1.15 Inter,sans-serif;letter-spacing:-.03em;margin:0}
 .sub{color:var(--mute);margin:4px 0 0}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:20px 0}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.kpi span{color:var(--mute);font-size:12.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0;margin:20px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kpi{padding:16px 20px;box-shadow:-1px -1px 0 var(--line)}
+.kpi span{color:var(--mute);font:500 11px/1.4 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.07em}
 .kpi b{display:block;font:600 26px/1.2 Inter,sans-serif;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .kpi small{font-size:12.5px;color:var(--mute)}
 .kpi small.g{color:var(--ok)}.kpi small.a{color:var(--wa)}
@@ -117,7 +121,7 @@ h1{font:600 24px/1.15 Inter,sans-serif;letter-spacing:-.025em;margin:0}
 .wave .w i{flex:1;background:var(--faint);border-radius:2px;opacity:.6}
 /* lines */
 .lines{width:100%;border-collapse:collapse}
-.lines th{font-size:12px;font-weight:500;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel);position:sticky;top:0;z-index:1}
+.lines th{font:500 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel);position:sticky;top:0;z-index:1}
 .lines td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .lines tr.ln{cursor:pointer}
 .lines tr.ln:hover td{background:var(--sunk)}
@@ -178,7 +182,7 @@ h1{font:600 24px/1.15 Inter,sans-serif;letter-spacing:-.025em;margin:0}
 .vh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
 .vh h3{margin:0;font-size:15px;flex:1}
 .tbl{width:100%;border-collapse:collapse}
-.tbl th{font-size:12px;font-weight:500;color:var(--mute);text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{font:500 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 .tbl td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl tr:last-child td{border-bottom:0}
 .rs{font-size:12.5px;color:var(--mute);margin-top:2px}
@@ -198,32 +202,55 @@ h1{font:600 24px/1.15 Inter,sans-serif;letter-spacing:-.025em;margin:0}
 .feed .mono{color:var(--faint);white-space:nowrap}
 .feed button{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
 .feed button:hover{color:var(--cu)}
-.askb{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:8px;border:0;background:var(--ink);color:var(--panel);font-weight:600;white-space:nowrap}
-.askb svg{width:15px;height:15px;color:var(--cu)}
-.ask{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,0,0,.12);z-index:40;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s}
-.ask.open{transform:none}
-.ask header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.ask header h3{margin:0;flex:1;font:600 16px Inter,sans-serif}
-.alog{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
-.am{max-width:92%;padding:10px 13px;border-radius:12px;font-size:14px;line-height:1.55}
-.am p{margin:0 0 8px}.am p:last-child{margin:0}.am ul{margin:0 0 8px;padding-left:18px}.am li{margin-bottom:4px}
-.am a{color:var(--cu);font-weight:600}
-.am.me{align-self:flex-end;background:var(--ink);color:var(--panel);white-space:pre-wrap}
-.am.bot{align-self:flex-start;background:var(--sunk);border:1px solid var(--line);min-width:60%}
-.ask-t{margin:4px 0 10px;background:var(--panel);border-radius:8px}
-.ask-t td,.ask-t th{padding:6px 10px}
-.sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 10px}
-.sugg button{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:6px 11px;font-size:12.5px;color:var(--mute)}
-.sugg button:hover{border-color:var(--cu);color:var(--cu)}
-.ask form{display:flex;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--line)}
-.ask input{flex:1;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--panel)}
-@media(max-width:640px){.askb span{display:none}.top .ghost{display:none}.bookd{display:none!important}}
+.askb{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 15px 0 12px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:600;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.askb:hover{background:#000}
+.askb svg{width:16px;height:16px;color:#f0925f}
+.askwrap{max-width:1100px;height:100%;padding-bottom:20px}
+.chat{background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;height:calc(100vh - 56px - 44px);min-height:460px;overflow:hidden}
+.clog{flex:1;overflow:auto;padding:22px 22px 10px;display:flex;flex-direction:column;gap:18px}
+.empty{margin:auto;text-align:center;max-width:460px;display:grid;justify-items:center;gap:8px}
+.fav{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#f0925f;display:grid;place-items:center;flex:none}
+.fav svg{width:16px;height:16px}.fav.big{width:44px;height:44px}.fav.big svg{width:22px;height:22px}
+.cm2{display:flex;gap:12px;align-items:flex-start}
+.cm2.me{justify-content:flex-end}
+.cm2 .bub{background:var(--ink);color:#fff;padding:10px 15px;border-radius:12px;max-width:70%;font-weight:500;white-space:pre-wrap}
+.cm2 .av{width:28px;height:28px;font-size:11px;background:var(--sunk);color:var(--mute);border:1px solid var(--line)}
+.bb{flex:1;min-width:0;display:grid;gap:12px;max-width:860px}
+.an{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.anl{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ans{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.ans svg{width:17px;height:17px;color:var(--ok);flex:none}
+.ans b{font-weight:600}.ans span{color:var(--mute);font-size:13px}
+.ans.run b{color:var(--mute)}
+.spin{width:15px;height:15px;margin:1px;border:2px solid var(--line);border-top-color:var(--cu);border-radius:50%;animation:spin .8s linear infinite;flex:none}
+.ah{display:grid;gap:10px}.ah p{margin:0}.ah a{color:var(--cu);font-weight:600}
+.at{border:1px solid var(--line);border-radius:10px;overflow:auto}
+.at table{width:100%;border-collapse:collapse;font-size:13.5px}
+.at th{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--sunk);white-space:nowrap}
+.at td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.at tbody tr:last-child td{border-bottom:0}
+.at tfoot td{border-top:1.5px solid var(--ink);font-weight:600;padding:9px 12px}
+.at .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.at .mu,.ah .mu{color:var(--mute)}.at .bad{color:var(--bad);font-weight:600}
+.ab{display:inline-block;width:56px;height:5px;background:var(--sunk);border-radius:3px;vertical-align:middle;margin-right:8px;overflow:hidden}.ab i{display:block;height:100%;background:var(--mute);border-radius:3px}
+.src2{display:flex;gap:7px;align-items:center;font:500 11.5px "IBM Plex Mono",monospace;color:var(--mute)}
+.src2 svg{width:14px;height:14px}
+.sugg2{display:flex;gap:6px;padding:8px 16px 0;overflow-x:auto;scrollbar-width:none}
+.sugg2::-webkit-scrollbar{display:none}
+.sugg2 button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--mute)}
+.sugg2 button:hover{border-color:var(--ink);color:var(--ink)}
+.cin{display:flex;gap:8px;margin:10px 16px 16px;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 14px;background:var(--panel)}
+.cin:focus-within{border-color:var(--mute)}
+.cin input{flex:1;border:0;outline:0;font-size:16px;background:none}
+.cin button{width:34px;height:34px;border-radius:8px;border:0;background:var(--ink);color:#fff;display:grid;place-items:center}
+.cin button svg{width:16px;height:16px}
+@media(max-width:640px){.askb span{display:none}.askb{padding:0 11px}.top .ghost{display:none}.bookd{display:none!important}.chat{height:calc(100vh - 52px - 60px - 32px)}.clog{padding:16px 12px 8px}.cm2 .bub{max-width:85%}.cm2.bot .fav{display:none}}
 @media(max-width:1100px){.list .row{grid-template-columns:36px minmax(0,1fr) 90px 120px}.list .row .subj,.list .row .ln-c{display:none}}
 @media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.src,.linewrap{max-height:none}.erp{display:none}}
 @media(max-width:640px){
 .app{grid-template-columns:minmax(0,1fr);grid-template-rows:52px minmax(0,1fr) 60px}
 .rail{grid-row:3;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid var(--line);padding:0 6px}
-.rail .logo,.rb .tip{display:none}
+.rail .logo,.rb .tip,.rail hr,.rail .me,.rb.on::before{display:none}
 .top{padding:0 12px;gap:8px}.top .sel,.crumb .hide{display:none}
 .list .row{grid-template-columns:36px minmax(0,1fr) auto}.list .row .val{display:none}
 .lines th:nth-child(4),.lines td:nth-child(4){display:none}
@@ -240,24 +267,22 @@ h1{font:600 24px/1.15 Inter,sans-serif;letter-spacing:-.025em;margin:0}
 <button class="rb" data-v="reorder" aria-label="Reorder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><span class="tip">Reorder</span></button>
 <button class="rb" data-v="risk" aria-label="Stock risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M12 3l9 16H3z'/><path d='M12 10v4M12 17v.5'/></svg><span class="tip">Stock risk</span></button>
 <button class="rb" data-v="insights" aria-label="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="tip">Insights</span></button>
+<hr>
+<button class="rb" data-v="ask" aria-label="Ask Ferrule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="tip">Ask Ferrule</span></button>
+<span class="av me" title="Dana Ruiz, inside sales">DR</span>
 </nav>
 <header class="top">
-<div class="crumb"><span class="hide">Bramble &amp; Pike Bearing &amp; Power</span><span class="hide">/</span><b id="crumb">Quote inbox</b></div>
+<div class="crumb"><span class="hide">Bramble &amp; Pike</span><span class="hide sl">/</span><span id="crumb" style="display:flex;gap:10px"></span></div>
 <div class="sp"></div>
 <span class="erp"><i></i>Prophet 21 connected</span>
 <select class="sel" id="branch" aria-label="Branch"><option>Dayton branch</option><option>Springfield branch</option><option>All branches</option></select>
-<button class="askb" id="askb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 7h11l-2 10h-7z"/><path d="M4 12h16"/></svg><span>Ask Ferrule</span></button>
 <button class="ghost" id="reset" title="Put the demo back to its starting state">Reset demo</button>
-<a class="btn pri bookd" href="https://calendly.com/rishi-mukherjee21/30min" target="_blank" rel="noopener" style="text-decoration:none;height:34px">Book a demo</a>
-<span class="av" title="Dana Ruiz, inside sales">DR</span>
+<a class="btn pri bookd" href="https://calendly.com/rishi-mukherjee21/30min" target="_blank" rel="noopener" style="text-decoration:none;height:36px;border-radius:999px">Book a demo</a>
+<button class="askb" id="askb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 7h11l-2 10h-7z"/><path d="M4 12h16"/></svg><span>Ask Ferrule</span></button>
 </header>
 <main id="main"></main>
 </div>
 <div class="scrim" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" id="modal"></div></div>
-<aside class="ask" id="ask" aria-label="Ask Ferrule"><header><svg width="20" height="20" style="color:var(--cu)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 7h11l-2 10h-7z"/><path d="M4 12h16"/></svg><h3>Ask Ferrule</h3><button class="x" id="askx" aria-label="Close">✕</button></header>
-<div class="alog" id="alog"><div class="am bot"><p>Ask me about part numbers, stock, quotes or customers. I answer from your catalog, price sheets and today's activity.</p></div></div>
-<div class="sugg" id="sugg"><button>What is NSK 6206DDU C3 in SKF?</button><button>What runs out this week?</button><button>Which quotes should I chase?</button><button>Margin on today's quotes</button><button>Tell me about Hollow Creek</button><button>Do we have food grade grease?</button></div>
-<form id="af"><input id="aq" placeholder="Ask about a part, customer or quote" autocomplete="off" aria-label="Question"><button class="btn pri" type="submit">Ask</button></form></aside>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -273,6 +298,7 @@ xlsx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1
 vm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M7 16.5h10"/></svg>',
 fax:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 9V3h10v6M5 9h14v9H5zM8 18v3h8v-3"/></svg>',
 spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 7h11l-2 10h-7z"/><path d="M4 12h16"/></svg>',
+mark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 7h11l-2 10h-7z"/><path d="M4 12h16"/></svg>',
 info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'};
 const CHN={email:'Email',pdf:'PDF purchase order',photo:'Phone photo',xlsx:'Spreadsheet',vm:'Voicemail',fax:'Fax'};
 
@@ -463,29 +489,64 @@ function decode(raw){const t=raw.toUpperCase().replace(/[^A-Z0-9\/\- ]/g,'');con
  let seal=null;for(const[re,k]of SUFIN){if(re.test(suf)){seal=k;break}}const c3=/C3/.test(suf);
  return{brand,ser,bc,bore,seal,c3,base:ser+bc,raw:(brand?brand+' ':'')+ser+bc+(mm[4]||'').replace(/\s+/g,' ').trimEnd()}}
 function stockFor(d){return Object.entries(C).filter(([k,c])=>c[1].startsWith(d.base)&&(!d.seal||(d.seal==='seal2'?/2RS/.test(c[1]):/2Z/.test(c[1]))))}
-function ask(q){const s=q.toLowerCase();const d=decode(q);
- if(d){const sealTxt={seal2:'two rubber seals',shield2:'two metal shields',seal1:'one rubber seal',shield1:'one metal shield'}[d.seal]||'open (no seals or shields)';
-  const eq=d.seal?Object.entries(SUF[d.seal]).map(([b,x])=>`<tr><td>${b}</td><td class="mono">${d.base}${b==='SKF'||b==='FAG'?'-':''}${x}${d.c3?({SKF:'/C3',FAG:'-C3'}[b]||' C3'):''}</td></tr>`).join(''):'';
-  const st=stockFor(d);
-  return`<p><b>${d.raw}</b> is a deep groove ball bearing, ${SER[d.ser]||''} series, <b>${d.bore} mm bore</b> (code ${d.bc}${+d.bc>=4?' × 5':''}), ${sealTxt}${d.c3?', C3 clearance (looser, for heat)':''}.</p>
-  ${eq?`<table class="tbl ask-t"><thead><tr><th>Maker</th><th>Same bearing</th></tr></thead><tbody>${eq}</tbody></table>`:''}
-  ${st.length?`<p>In stock: ${st.map(([k,c])=>`<b>${c[0]} ${c[1]}</b>, ${c[6]} at Dayton and ${c[7]} at Springfield, list ${money(c[4])}`).join('; ')}.</p>`:`<p>We don't stock this exact bearing. Closest: ${Object.values(C).filter(c=>c[1].startsWith(d.base)).map(c=>c[0]+' '+c[1]).join(', ')||'none in the sample catalog'}.</p>`}`}
- if(/risk|run out|stock ?out|short/.test(s)){const R=riskRows().filter(r=>r.short>0);return`<p>${R.length} items run out at Dayton before a reorder could arrive:</p><ul>${R.map(r=>`<li><b>${C[r.k][0]} ${C[r.k][1]}</b> ${r.free<=0?'is short now':'runs out '+fmtD(r.out)}, short ${r.short}. ${C[r.k][7]>=r.short?'Springfield can cover it.':'Needs an expedited PO.'}</li>`).join('')}</ul><p><a href="#" data-av="risk">Open stock risk</a></p>`}
- if(/follow|chase|open quote|quiet/.test(s)){const f=S.qs.filter(x=>x.st!=='Won'&&!x.fu);return`<p>${f.length} open quotes worth <b>${money0(f.reduce((a,x)=>a+x.val,0))}</b> are waiting on customers. Biggest first:</p><ul>${f.sort((a,b)=>b.val-a.val).map(x=>`<li><b>${x.q}</b>, ${CU[x.cu].n}, ${money0(x.val)}, ${x.days} days. ${x.why}</li>`).join('')}</ul><p><a href="#" data-av="quotes">Open quotes</a></p>`}
- if(/margin/.test(s)){const rows=S.reqs.filter(r=>!r.pending).map(r=>[CU[r.cu].n,totals(r)]).sort((a,b)=>a[1].mg-b[1].mg);return`<p>Margin on today's drafted quotes, lowest first:</p><ul>${rows.map(([n,t])=>`<li>${n}: <b>${t.mg.toFixed(1)}%</b> on ${money0(t.sub)}</li>`).join('')}</ul><p>Tri-State is lowest because of their OEM contract at 66% of list.</p>`}
+const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SEALTXT={seal2:'two rubber seals',shield2:'two metal shields',seal1:'one rubber seal',shield1:'one metal shield'};
+const T=(heads,rows,foot)=>`<div class="at"><table><thead><tr>${heads.map((h,i)=>`<th${i&&h.r!==false?' class="num"':''}>${h.t||h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i&&heads[i].r!==false?' class="num"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody>${foot?`<tfoot><tr>${foot.map((c,i)=>`<td${i?' class="num"':''}>${c}</td>`).join('')}</tr></tfoot>`:''}</table></div>`;
+const bar=(v,mx,c)=>`<span class="ab"><i style="width:${Math.max(4,Math.min(100,v/mx*100))}%;${c?'background:'+c:''}"></i></span>`;
+function answer(q){const s=q.toLowerCase();const d=decode(q);
+ if(d){const sealTxt=SEALTXT[d.seal]||'open, no seals or shields';const st=stockFor(d);
+  const eq=d.seal?Object.entries(SUF[d.seal]).map(([b,x])=>[`<b>${b}</b>`,`<span class="mono">${d.base}${b==='SKF'||b==='FAG'?'-':''}${x}${d.c3?({SKF:'/C3',FAG:'-C3'}[b]||' C3'):''}</span>`]):[];
+  return{steps:[['Decoded the part number',`${d.raw} · ${d.bore} mm bore`],['Matched it across makers','SKF, NTN, NSK and FAG suffixes'],['Checked stock','Dayton and Springfield']],
+  html:`<p><b>${d.raw}</b> is a deep groove ball bearing, ${SER[d.ser]||''} series, ${d.bore} mm bore (code ${d.bc}${+d.bc>=4?' × 5':''}), ${sealTxt}${d.c3?', C3 clearance':''}.${st.length?` We stock it as <b>${st[0][1][0]} ${st[0][1][1]}</b>.`:''}</p>
+  ${eq.length?T([{t:'Maker'},{t:'Same bearing',r:false}],eq):''}
+  ${st.length?T(['Item','Dayton','Springfield','List'],st.map(([k,c])=>[`<b>${c[0]} ${c[1]}</b> <span class="mu">${c[2].split(',')[0]}</span>`,c[6],c[7],money(c[4])])):`<p>We don't stock this exact bearing. Closest in the catalog: ${Object.values(C).filter(c=>c[1].startsWith(d.base)).map(c=>c[0]+' '+c[1]).join(', ')||'none'}.</p>`}`,
+  src:'Item master and interchange tables, 6:00 AM'}}
+ if(/risk|runs? out|running (low|out)|stock ?out|short/.test(s)){const R=riskRows().filter(r=>r.short>0);
+  return{steps:[['Read stock at both branches',RISK.length+' fast movers'],['Took out promised stock','open quotes and orders'],['Compared with vendor lead times','days of cover vs. lead days']],
+  html:`<p>${R.length} items run out at Dayton before a reorder could arrive. ${R.filter(r=>C[r.k][7]>=r.short).length} can be covered by a transfer from Springfield.</p>${T(['Item','Free','Runs out','Short','Fix'],R.map(r=>[`<b>${C[r.k][0]} ${C[r.k][1]}</b> <span class="mu">${C[r.k][2].split(',')[0]}</span>`,r.free,r.free<=0?'<span class="bad">Now</span>':fmtD(r.out),r.short,C[r.k][7]>=r.short?'Transfer':'Expedite PO']))}<p><a href="#" data-av="risk">Open stock risk</a></p>`,
+  src:'Stock and open orders, both branches, 6:00 AM'}}
+ if(/follow|chase|open quote|quiet/.test(s)){const f=S.qs.filter(x=>x.st!=='Won'&&!x.fu).sort((a,b)=>b.val-a.val);const tot=f.reduce((a,x)=>a+x.val,0);const mx=Math.max(...f.map(x=>x.val),1);
+  return{steps:[['Read quotes sent','last 14 days · '+S.qs.length+' quotes'],['Checked for replies and views','email and quote links'],['Ranked by value','open quotes only']],
+  html:`<p>${f.length} open quotes worth <b>${money0(tot)}</b> are waiting on customers. ${f[0]?`Start with ${f[0].q} for ${CU[f[0].cu].n}.`:''}</p>${T(['Quote','Value','Quiet',{t:'Why now',r:false}],f.map(x=>[`<b class="mono">${x.q}</b> <span class="mu">${CU[x.cu].n}</span>`,`${bar(x.val,mx)} ${money0(x.val)}`,x.days+'d',`<span class="mu">${x.why}</span>`]),['Total',money0(tot),'',''])}<p><a href="#" data-av="quotes">Open quotes</a></p>`,
+  src:'Quote history and email, last 14 days'}}
+ if(/margin/.test(s)){const rows=S.reqs.filter(r=>!r.pending).map(r=>[CU[r.cu].n,totals(r)]).sort((a,b)=>a[1].mg-b[1].mg);
+  return{steps:[['Priced today\'s draft quotes','customer price sheets'],['Compared with cost','vendor cost file'],['Sorted lowest margin first','']],
+  html:`<p>Tri-State is lowest at ${rows[0]?rows[0][1].mg.toFixed(1):0}% because their OEM contract prices at 66% of list.</p>${T(['Customer','Quoted','Margin'],rows.map(([n,t])=>[`<b>${n}</b>`,money0(t.sub),`${bar(t.mg,60,t.mg<45?'var(--wa)':'')} ${t.mg.toFixed(1)}%`]))}`,
+  src:'Draft quotes and vendor cost file, today'}}
  const cuHit=Object.values(CU).find(c=>s.includes(c.n.toLowerCase().split(' ')[0]));
- if(cuHit){const rq=S.reqs.filter(r=>CU[r.cu]===cuHit),oq=S.qs.filter(x=>CU[x.cu]===cuHit);return`<p><b>${cuHit.n}</b> (${cuHit.acct}), ${cuHit.tier}, priced at ${Math.round(cuHit.m*100)}% of list${cuHit.exempt?', tax exempt':''}.</p><ul>${rq.map(r=>`<li>Today: ${r.subj}, ${money0(totals(r).sub)}, ${status(r)[0].toLowerCase()}</li>`).join('')}${oq.map(x=>`<li>${x.q}: ${x.job}, ${money0(x.val)}, ${x.st.toLowerCase()}</li>`).join('')}</ul>`}
- const words=s.split(/\W+/).filter(w=>w.length>2&&!['have','what','many','much','stock','how','the','do','we','any','are','there','left','in'].includes(w));
+ if(cuHit){const rq=S.reqs.filter(r=>CU[r.cu]===cuHit),oq=S.qs.filter(x=>CU[x.cu]===cuHit);
+  return{steps:[['Found the account',cuHit.acct+' · '+cuHit.tier],['Pulled today\'s requests and open quotes',(rq.length+oq.length)+' items']],
+  html:`<p><b>${cuHit.n}</b> is priced at ${Math.round(cuHit.m*100)}% of list${cuHit.exempt?' and is tax exempt':''}.</p>${T([{t:'Item'},{t:'Value'},{t:'Status',r:false}],[...rq.map(r=>[`Today: ${r.subj}`,money0(totals(r).sub),status(r)[0]]),...oq.map(x=>[`<span class="mono">${x.q}</span> ${x.job}`,money0(x.val),x.st])])}`,
+  src:'Customer file and quote history'}}
+ const words=s.split(/\W+/).filter(w=>w.length>2&&!['have','what','many','much','stock','how','the','do','we','any','are','there','left','in','you','got'].includes(w));
  const hits=Object.entries(C).filter(([k,c])=>words.length&&words.every(w=>(c[0]+' '+c[1]+' '+c[2]).toLowerCase().includes(w)));
- if(hits.length)return`<p>Found ${hits.length} item${hits.length>1?'s':''}:</p><ul>${hits.slice(0,6).map(([k,c])=>`<li><b>${c[0]} ${c[1]}</b>, ${c[2]}: ${c[6]<0?'built in our hose shop':c[6]+' at Dayton, '+c[7]+' at Springfield'}</li>`).join('')}</ul>`;
- return`<p>I can decode and cross-reference bearing numbers, check stock, find stockout risks, list quotes to chase, compare margins and summarize a customer. Try one of the suggestions below.</p>`}
-function askOpen(o){$('#ask').classList.toggle('open',o);if(o)setTimeout(()=>$('#aq').focus(),50)}
-function askSend(q){if(!q.trim())return;const log=$('#alog');log.insertAdjacentHTML('beforeend',`<div class="am me"></div>`);log.lastElementChild.textContent=q;
- log.insertAdjacentHTML('beforeend',`<div class="am bot"><span class="shim" style="width:60%"></span><span class="shim" style="width:40%"></span></div>`);const b=log.lastElementChild;log.scrollTop=log.scrollHeight;
- setTimeout(()=>{b.innerHTML=ask(q);b.querySelectorAll('[data-av]').forEach(a=>a.onclick=e=>{e.preventDefault();S.view=a.dataset.av;S.open=null;render();if(innerWidth<900)askOpen(false)});log.scrollTop=log.scrollHeight},650)}
+ if(hits.length)return{steps:[['Searched the item master',words.join(' ')]],html:`<p>Found ${hits.length} item${hits.length>1?'s':''}.</p>${T(['Item','Dayton','Springfield','List'],hits.slice(0,6).map(([k,c])=>[`<b>${c[0]} ${c[1]}</b> <span class="mu">${c[2]}</span>`,c[6]<0?'Shop':c[6],c[7]<0?'Shop':c[7],money(c[4])]))}`,src:'Item master, 6:00 AM'};
+ return{steps:[],html:`<p>I can decode and cross-reference bearing numbers, check stock, find stockout risks, list quotes to chase, compare margins and summarize a customer. Try one of the questions below.</p>`,src:''}}
+const SUGG=['What is NSK 6206DDU C3 in SKF?','What runs out this week?','Which quotes should I chase?','Margin on today\'s quotes','Tell me about Hollow Creek','Do we have food grade grease?'];
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CHK='<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.5 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8"/></svg>';
+function botHTML(c){const a=c.a,n=a.steps.length,done=c.shown>=n;
+ return`${n?`<div class="an"><div class="anl">Analysis</div>${a.steps.map((st,i)=>i>c.shown?'':`<div class="ans ${i<c.shown?'ok':'run'}">${i<c.shown?CHK:'<i class="spin"></i>'}<b>${st[0]}</b><span>${st[1]}</span></div>`).join('')}</div>`:''}
+ ${done?`<div class="ah">${a.html}</div>${a.src?`<div class="src2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>${a.src}</div>`:''}`:''}`}
+function msgHTML(c,i){return`<div class="cm2 me"><div class="bub">${esc(c.q)}</div><span class="av">DR</span></div><div class="cm2 bot" id="cb${i}"><span class="fav">${ICON.mark}</span><div class="bb">${botHTML(c)}</div></div>`}
+function askView(m){
+ m.innerHTML=`<div class="wrap askwrap"><div class="chat"><div class="clog" id="clog">${S.chat.length?S.chat.map(msgHTML).join(''):`<div class="empty"><span class="fav big">${ICON.mark}</span><h1>Ask Ferrule</h1><p class="sub">Answers from Bramble &amp; Pike's catalog, stock, quotes and customers, with the steps and sources shown.</p></div>`}</div>
+ <div class="sugg2">${SUGG.map(t=>`<button type="button">${t}</button>`).join('')}</div>
+ <form class="cin" id="af"><input id="aq" placeholder="Ask about Bramble &amp; Pike: a part, a customer, a quote" autocomplete="off" aria-label="Question"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form></div></div>`;
+ $('#af').onsubmit=e=>{e.preventDefault();const v=$('#aq').value;$('#aq').value='';askSend(v)};
+ m.querySelectorAll('.sugg2 button').forEach(b=>b.onclick=()=>askSend(b.textContent));
+ bindAv();const l=$('#clog');l.scrollTop=l.scrollHeight;if(innerWidth>900)$('#aq').focus()}
+function bindAv(){document.querySelectorAll('#clog [data-av]').forEach(a=>a.onclick=e=>{e.preventDefault();S.view=a.dataset.av;S.open=null;render()})}
+let askT=null;
+function askSend(q){if(!q.trim())return;if(S.view!=='ask'){S.view='ask';S.open=null;render()}
+ const c={q:q.trim(),a:answer(q),shown:0};S.chat.push(c);const i=S.chat.length-1;
+ const l=$('#clog');if(S.chat.length===1)l.innerHTML='';l.insertAdjacentHTML('beforeend',msgHTML(c,i));l.scrollTop=l.scrollHeight;
+ clearInterval(askT);S.chat.forEach(x=>x.shown=x.a.steps.length);c.shown=0;
+ const upd=()=>{const el=$('#cb'+i+' .bb');if(el){el.innerHTML=botHTML(c);bindAv();const L=$('#clog');L.scrollTop=L.scrollHeight}};upd();
+ askT=setInterval(()=>{c.shown++;upd();if(c.shown>=c.a.steps.length)clearInterval(askT)},reduceM?0:520)}
 
 let S;
-const fresh=()=>({view:'today',qs:JSON.parse(JSON.stringify(QSEED)),fixed:{},open:null,sel:null,filter:'all',q:284113,po:55120,reqs:JSON.parse(JSON.stringify(SEED)).map(r=>({...r,lines:r.lines.map((l,i)=>({i,s:l[0],k:l[1],qty:l[2],f:l[3],n:l[4],alts:l[5]||[],done:false,orig:l[1]}))})),ro:JSON.parse(JSON.stringify(RSEED)).map(g=>({...g,po:null,items:g.items.map(x=>({k:x[0],oh:x[1],min:x[2],d30:x[3],qty:x[4],why:x[5],on:x[4]>0}))}))});
+const fresh=()=>({view:'today',chat:[],qs:JSON.parse(JSON.stringify(QSEED)),fixed:{},open:null,sel:null,filter:'all',q:284113,po:55120,reqs:JSON.parse(JSON.stringify(SEED)).map(r=>({...r,lines:r.lines.map((l,i)=>({i,s:l[0],k:l[1],qty:l[2],f:l[3],n:l[4],alts:l[5]||[],done:false,orig:l[1]}))})),ro:JSON.parse(JSON.stringify(RSEED)).map(g=>({...g,po:null,items:g.items.map(x=>({k:x[0],oh:x[1],min:x[2],d30:x[3],qty:x[4],why:x[5],on:x[4]>0}))}))});
 
 const unit=(r,l)=>r2(C[l.k][4]*CU[r.cu].m);
 const totals=r=>{let sub=0,cost=0;r.lines.forEach(l=>{sub+=unit(r,l)*l.qty;cost+=C[l.k][5]*l.qty});return{sub:r2(sub),mg:sub?(sub-cost)/sub*100:0}};
@@ -498,10 +559,12 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');cl
 
 function nav(){document.querySelectorAll('.rb').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));$('#inbN').textContent=S.reqs.filter(r=>!r.sent).length;$('#inbN').style.display=S.reqs.some(r=>!r.sent)?'':'none';const qn=S.qs.filter(x=>x.st!=='Won'&&!x.fu&&x.days>=2).length;$('#qN').textContent=qn;$('#qN').style.display=qn?'':'none'}
 
+const VN={today:'Today',inbox:'Quote inbox',quotes:'Open quotes',reorder:'Reorder',risk:'Stock risk',insights:'Insights',ask:'Ask Ferrule'};
+function crumb(parts){$('#crumb').innerHTML=parts.map((p,i)=>i<parts.length-1?`<span>${p}</span><span class="sl">/</span>`:`<b>${p}</b>`).join('')}
 function render(){nav();const m=$('#main');
  if(S.view==='inbox'&&S.open)return detail(m);
- $('#crumb').textContent={today:'Today',inbox:'Quote inbox',quotes:'Open quotes',reorder:'Reorder',risk:'Stock risk',insights:'Insights'}[S.view];
- ({today,inbox,quotes,reorder,risk,insights})[S.view](m)}
+ crumb([VN[S.view]]);
+ ({today,inbox,quotes,reorder,risk,insights,ask:askView})[S.view](m)}
 
 function inbox(m){
  const act=S.reqs.filter(r=>!r.sent&&!r.pending);const ready=act.filter(r=>!open(r));
@@ -541,7 +604,7 @@ function source(r){
 
 function detail(m){
  const r=S.reqs.find(x=>x.id===S.open),cu=CU[r.cu],t=totals(r),n=open(r);
- $('#crumb').textContent=cu.n;
+ crumb(['Quote inbox',cu.n]);
  const idx=S.reqs.indexOf(r);
  m.innerHTML=`<div class="wrap">
  <div class="dhead"><button class="back" id="bk" aria-label="Back to inbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -644,14 +707,12 @@ function insights(m){
 
 document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;S.open=null;render();$('#main').scrollTop=0});
 $('#branch').onchange=render;
-$('#askb').onclick=()=>askOpen(!$('#ask').classList.contains('open'));$('#askx').onclick=()=>askOpen(false);
-$('#af').onsubmit=e=>{e.preventDefault();const v=$('#aq').value;$('#aq').value='';askSend(v)};
-$('#sugg').onclick=e=>{const b=e.target.closest('button');if(b)askSend(b.textContent)};
+$('#askb').onclick=()=>{S.view='ask';S.open=null;render()};
 $('#reset').onclick=()=>{boot();toast('Demo reset to its starting state.')};
 $('#scrim').onclick=e=>{if(e.target.id==='scrim'&&!$('.steps'))$('#scrim').classList.remove('open')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#scrim').classList.contains('open')&&!$('.steps'))$('#scrim').classList.remove('open');else askOpen(false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#scrim').classList.contains('open')&&!$('.steps'))$('#scrim').classList.remove('open')}});
 let pt;
-function boot(){clearTimeout(pt);$('#scrim').classList.remove('open');S=fresh();render();pt=setTimeout(()=>{const r=S.reqs.find(x=>x.pending);if(r){r.pending=0;render();toast('New: Delgado voicemail read and drafted, 3 lines.')}},4500)}
+function boot(){clearTimeout(pt);$('#scrim').classList.remove('open');S=fresh();render();pt=setTimeout(()=>{const r=S.reqs.find(x=>x.pending);if(r){r.pending=0;if(S.view==='ask')nav();else render();toast('New: Delgado voicemail read and drafted, 3 lines.')}},4500)}
 boot();
 }
 </script></body></html>
