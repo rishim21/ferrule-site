@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferrule Live Demo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a shipped B2B app an inside-sales rep lives in all day
+   IDEA the distributor's quote desk: a messy request in, an ERP quote out
+   PICTURE the original email, photo or PDF beside its matched, priced quote lines
+   COLOUR white panels on cool grey, graphite ink, copper brand, green/amber/red states
+   TYPE Archivo (brand) + Inter (UI), IBM Plex Mono for part numbers, Caveat for handwriting
+   LAYOUT rail + top bar; inbox list, then split source | quote; stacks under 900px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f4f6,#0d0f12);--panel:light-dark(#fff,#15181d);--sunk:light-dark(#f8f9fa,#1a1e24);
+--ink:light-dark(#14171c,#e8ebef);--mute:light-dark(#596270,#9aa3ae);--faint:light-dark(#858d98,#6f7884);
+--line:light-dark(#e1e4e8,#262b33);--cu:light-dark(#b4532a,#ec8a55);--cu2:light-dark(#fbeee6,#2b1d15);--cuink:light-dark(#fff,#1a0f09);
+--ok:light-dark(#0f7247,#57d698);--ok2:light-dark(#e5f4ec,#12291e);--wa:light-dark(#8a4f00,#f2b75d);--wa2:light-dark(#fdf0d9,#2c2210);
+--bad:light-dark(#b42318,#ff8a7c);--bad2:light-dark(#fde8e6,#2e1614);--blue:light-dark(#1d5fb8,#7fb2ff);--blue2:light-dark(#e8f0fb,#14213a);
+--hl:light-dark(#ffe58f,#6b5310);--paper:light-dark(#fffdf6,#f3efe2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px}
+.app{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:56px minmax(0,1fr);height:100%}
+.rail{grid-row:1/3;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0}
+.rail .logo{width:40px;height:40px;margin-bottom:14px}
+.rb{width:44px;height:44px;border-radius:10px;border:0;background:none;color:var(--mute);display:grid;place-items:center;position:relative}
+.rb:hover{background:var(--sunk);color:var(--ink)}
+.rb.on{background:var(--cu2);color:var(--cu)}
+.rb svg{width:21px;height:21px}
+.rb .dot{position:absolute;top:6px;right:6px;min-width:17px;height:17px;border-radius:9px;background:var(--cu);color:var(--cuink);font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.rb .tip{position:absolute;left:52px;background:var(--ink);color:var(--panel);font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s;z-index:9}
+.rb:hover .tip{opacity:1}
+.top{display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.crumb{display:flex;gap:8px;align-items:center;color:var(--mute);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink);font-weight:600}
+.sp{flex:1}
+.erp{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute);padding:5px 10px;border:1px solid var(--line);border-radius:20px;white-space:nowrap}
+.erp i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok2)}
+.sel{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;height:34px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-weight:600;font-size:12.5px;flex:none}
+.ghost{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:0 12px;height:34px;white-space:nowrap}
+.ghost:hover{background:var(--sunk)}
+main{overflow:auto;position:relative}
+.wrap{padding:24px clamp(16px,2.4vw,32px) 40px;max-width:1500px;margin:0 auto}
+h1{font:700 24px/1.15 Archivo,Inter,sans-serif;font-stretch:110%;letter-spacing:-.01em;margin:0}
+.sub{color:var(--mute);margin:4px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:20px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi span{color:var(--mute);font-size:12.5px}
+.kpi b{display:block;font:700 26px/1.2 Archivo,Inter,sans-serif;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpi small{font-size:12.5px;color:var(--mute)}
+.kpi small.g{color:var(--ok)}.kpi small.a{color:var(--wa)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:inline-flex;background:var(--sunk);border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{border:0;background:none;padding:5px 12px;border-radius:6px;color:var(--mute);font-weight:500}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.list .row{display:grid;grid-template-columns:36px minmax(0,1.3fr) minmax(0,2fr) 92px 96px 130px;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.list .row:last-child{border-bottom:0}
+.list .row:hover{background:var(--sunk)}
+.list .row.unread .who b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cu);margin-left:7px;vertical-align:2px}
+.ch{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:var(--sunk);color:var(--mute)}
+.ch svg{width:18px;height:18px}
+.who b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span,.subj span{color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.subj b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-ok{background:var(--ok2);color:var(--ok)}.c-wa{background:var(--wa2);color:var(--wa)}.c-bad{background:var(--bad2);color:var(--bad)}.c-mu{background:var(--sunk);color:var(--mute)}.c-bl{background:var(--blue2);color:var(--blue)}
+.c-run{background:var(--cu2);color:var(--cu)}.c-run::before{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.shim{background:linear-gradient(90deg,var(--sunk) 0,var(--line) 50%,var(--sunk) 100%);background-size:200% 100%;animation:sh 1.3s linear infinite;border-radius:6px;height:10px;display:block;margin-top:6px}
+@keyframes sh{to{background-position:-200% 0}}
+/* detail */
+.dhead{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.back{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;flex:none}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:13px;margin-top:6px}
+.meta b{color:var(--ink);font-weight:500}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:10px;background:var(--blue2);color:var(--blue);margin-bottom:14px;font-size:13.5px}
+.alert svg{flex:none;width:18px;height:18px;margin-top:1px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);font-weight:600}
+.ph span{font-weight:400;color:var(--mute);font-size:12.5px}
+.src{padding:16px;max-height:calc(100vh - 250px);overflow:auto;background:var(--sunk)}
+.mail{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.mh{display:grid;grid-template-columns:62px 1fr;gap:3px 8px;font-size:12.5px;color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.mh b{color:var(--ink);font-weight:500}
+.body{white-space:pre-wrap;font-size:14px;line-height:1.65}
+.s{border-radius:4px;padding:1px 2px;margin:0 -2px;cursor:pointer;transition:background .2s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.s:hover{background:color-mix(in srgb,var(--hl) 45%,transparent)}
+.s.on{background:var(--hl);color:#1a1400}
+.att{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;font-size:12.5px;margin-bottom:12px}
+.att svg{width:16px;height:16px;color:var(--bad)}
+.photo{background:#5d554b;border-radius:10px;padding:22px 18px;overflow:hidden}
+.paper{background:var(--paper);color:#1d2a52;transform:rotate(-1.6deg);box-shadow:0 10px 24px rgba(0,0,0,.35);padding:26px 22px 26px 46px;font:600 25px/40px Caveat,cursive;background-image:repeating-linear-gradient(transparent 0 39px,#b9cbe6 39px 40px);background-position:0 18px;position:relative;border-radius:2px}
+.paper::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1px;background:#e7a3a3}
+.paper .s.on{color:#1d2a52}
+.doc{background:#fff;color:#1a1d22;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:22px 20px;font-size:12px}
+.doc h4{margin:0;font:700 15px Archivo,sans-serif;font-stretch:115%}
+.doc table{width:100%;border-collapse:collapse;margin-top:14px}
+.doc th{text-align:left;font-size:10.5px;color:#666;border-bottom:1.5px solid #222;padding:5px 4px}
+.doc td{border-bottom:1px solid #e5e5e5;padding:6px 4px;vertical-align:top}
+.doc .s.on{color:#1a1400}
+.fax{filter:grayscale(1) contrast(1.1);font-family:"Courier New",monospace;transform:rotate(.7deg)}
+.fax .noise{height:6px;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 7px);opacity:.25;margin:-6px -20px 14px}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:auto}
+.sheet table{border-collapse:collapse;width:100%;font-size:12.5px}
+.sheet th,.sheet td{border:1px solid var(--line);padding:5px 8px;white-space:nowrap}
+.sheet th{background:light-dark(#eef5ef,#16261b);color:var(--mute);font-weight:500}
+.sheet td:first-child,.sheet th:first-child{background:var(--sunk);color:var(--faint);width:30px;text-align:center}
+.vm{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.wave{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.play{width:34px;height:34px;border-radius:50%;background:var(--cu);color:var(--cuink);border:0;display:grid;place-items:center;flex:none}
+.wave .w{flex:1;height:30px;display:flex;align-items:center;gap:2px}
+.wave .w i{flex:1;background:var(--faint);border-radius:2px;opacity:.6}
+/* lines */
+.lines{width:100%;border-collapse:collapse}
+.lines th{font-size:12px;font-weight:500;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel);position:sticky;top:0;z-index:1}
+.lines td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.lines tr.ln{cursor:pointer}
+.lines tr.ln:hover td{background:var(--sunk)}
+.lines tr.ln.on td{background:var(--cu2)}
+.lines tr.ln.on td:first-child{box-shadow:inset 3px 0 0 var(--cu)}
+.req{font-size:12px;color:var(--mute);margin-bottom:3px;display:flex;gap:6px;align-items:baseline}
+.req q{font-style:italic;quotes:none}
+.item b{font-weight:600}
+.item .mono{color:var(--mute)}
+.qty{width:62px;height:32px;border:1px solid var(--line);border-radius:7px;background:var(--panel);text-align:right;padding:0 8px;font-variant-numeric:tabular-nums}
+.av2{font-size:12.5px;white-space:nowrap}
+.av2.lo{color:var(--wa)}
+.drawer td{background:var(--sunk);padding:14px 16px 16px}
+.why{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.why svg{flex:none;width:18px;height:18px;color:var(--cu);margin-top:2px}
+.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:12px}
+.alt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px}
+.alt.on{border-color:var(--cu);box-shadow:0 0 0 1px var(--cu)}
+.alt i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--faint);flex:none;margin-top:2px}
+.alt.on i{border:5px solid var(--cu)}
+.alt small{display:block;color:var(--mute)}
+.stock{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-bottom:12px}
+.stock b{color:var(--ink);font-variant-numeric:tabular-nums}
+.btn{height:36px;padding:0 14px;border-radius:9px;border:1px solid transparent;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pri{background:var(--cu);color:var(--cuink)}
+.pri:hover{filter:brightness(1.07)}
+.pri:disabled{background:var(--line);color:var(--faint);cursor:not-allowed;filter:none}
+.sec{background:var(--panel);border-color:var(--line)}
+.sec:hover{background:var(--sunk)}
+.tot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:14px 16px;border-top:1px solid var(--line);background:var(--panel);position:sticky;bottom:0}
+.tot div span{display:block;font-size:12px;color:var(--mute)}
+.tot div b{font:700 18px Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.linewrap{max-height:calc(100vh - 320px);overflow:auto}
+.x{border:0;background:none;color:var(--faint);width:28px;height:28px;border-radius:6px}
+.x:hover{background:var(--bad2);color:var(--bad)}
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(10,12,16,.45);display:none;place-items:center;z-index:50;padding:16px}
+.scrim.open{display:grid}
+.modal{background:var(--panel);border-radius:16px;width:min(620px,100%);max-height:calc(100% - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.mhd{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.mhd h3{margin:0;font:700 17px Archivo,Inter,sans-serif;flex:1}
+.mbd{padding:18px 22px}
+.steps{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:center;color:var(--faint)}
+.steps li i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.steps li.run{color:var(--ink)}.steps li.run i{border-color:var(--cu);border-top-color:transparent;animation:spin .8s linear infinite}
+.steps li.done{color:var(--ink)}.steps li.done i{background:var(--ok);border-color:var(--ok)}
+.steps li.done i::after{content:"";width:6px;height:10px;border:solid var(--panel);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reply label{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 4px}
+.reply input,.reply textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px 11px;font-size:15px}
+.reply textarea{min-height:190px;resize:vertical;line-height:1.55}
+.mft{display:flex;justify-content:flex-end;gap:8px;padding:14px 22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:var(--ink);color:var(--panel);padding:11px 16px;border-radius:10px;opacity:0;transition:.25s;z-index:60;pointer-events:none;font-weight:500;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* reorder */
+.vgrid{display:grid;gap:14px}
+.vh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+.vh h3{margin:0;font-size:15px;flex:1}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:12px;font-weight:500;color:var(--mute);text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.rs{font-size:12.5px;color:var(--mute);margin-top:2px}
+.cb{width:18px;height:18px;accent-color:var(--cu)}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.hb{display:grid;grid-template-columns:110px minmax(0,1fr) 56px;gap:10px;align-items:center;padding:7px 0}
+.hb i{display:block;height:12px;border-radius:3px;background:var(--cu)}
+.hb .t{height:12px;background:var(--sunk);border-radius:3px}
+.note{font-size:12px;color:var(--faint);margin-top:18px}
+.tourbtn{background:var(--ink);color:var(--panel);border:0}
+.row2{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 16px}
+.row2:last-child{border-bottom:0}.row2:hover{background:var(--sunk)}
+.row2 b{display:block;font-weight:600}.row2 small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed{list-style:none;margin:0;padding:6px 16px 12px}
+.feed li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.feed li:last-child{border-bottom:0}
+.feed .mono{color:var(--faint);white-space:nowrap}
+.feed button{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
+.feed button:hover{color:var(--cu)}
+.askb{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:8px;border:0;background:var(--ink);color:var(--panel);font-weight:600;white-space:nowrap}
+.askb svg{width:15px;height:15px;color:var(--cu)}
+.ask{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,0,0,.12);z-index:40;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s}
+.ask.open{transform:none}
+.ask header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ask header h3{margin:0;flex:1;font:700 16px Archivo,Inter,sans-serif}
+.alog{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.am{max-width:92%;padding:10px 13px;border-radius:12px;font-size:14px;line-height:1.55}
+.am p{margin:0 0 8px}.am p:last-child{margin:0}.am ul{margin:0 0 8px;padding-left:18px}.am li{margin-bottom:4px}
+.am a{color:var(--cu);font-weight:600}
+.am.me{align-self:flex-end;background:var(--ink);color:var(--panel);white-space:pre-wrap}
+.am.bot{align-self:flex-start;background:var(--sunk);border:1px solid var(--line);min-width:60%}
+.ask-t{margin:4px 0 10px;background:var(--panel);border-radius:8px}
+.ask-t td,.ask-t th{padding:6px 10px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 10px}
+.sugg button{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:6px 11px;font-size:12.5px;color:var(--mute)}
+.sugg button:hover{border-color:var(--cu);color:var(--cu)}
+.ask form{display:flex;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--line)}
+.ask input{flex:1;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--panel)}
+@media(max-width:640px){.askb span{display:none}.top .ghost{display:none}}
+@media(max-width:1100px){.list .row{grid-template-columns:36px minmax(0,1fr) 90px 120px}.list .row .subj,.list .row .ln-c{display:none}}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.src,.linewrap{max-height:none}.erp{display:none}}
+@media(max-width:640px){
+.app{grid-template-columns:minmax(0,1fr);grid-template-rows:52px minmax(0,1fr) 60px}
+.rail{grid-row:3;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid var(--line);padding:0 6px}
+.rail .logo,.rb .tip{display:none}
+.top{padding:0 12px;gap:8px}.top .sel,.crumb .hide{display:none}
+.list .row{grid-template-columns:36px minmax(0,1fr) auto}.list .row .val{display:none}
+.lines th:nth-child(4),.lines td:nth-child(4){display:none}
+.lines td,.lines th{padding:9px 6px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="app">
+<nav class="rail" aria-label="Main">
+<svg class="logo" viewBox="0 0 40 40" aria-label="Ferrule"><rect width="40" height="40" rx="10" fill="var(--cu)"/><path d="M11 13h18l-3 14H14z" fill="none" stroke="var(--cuink)" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 20h24" stroke="var(--cuink)" stroke-width="2.6" stroke-linecap="round"/></svg>
+<button class="rb" data-v="today" aria-label="Today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M4 11l8-7 8 7v9H4z'/><path d='M10 20v-6h4v6'/></svg><span class="tip">Today</span></button>
+<button class="rb" data-v="inbox" aria-label="Quote inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg><span class="dot" id="inbN">0</span><span class="tip">Quote inbox</span></button>
+<button class="rb" data-v="quotes" aria-label="Open quotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M6 3h9l4 4v14H6z'/><path d='M14 3v5h5M9 13h6M9 17h4'/></svg><span class="dot" id="qN" style="background:var(--blue);color:#fff">0</span><span class="tip">Open quotes</span></button>
+<button class="rb" data-v="reorder" aria-label="Reorder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><span class="tip">Reorder</span></button>
+<button class="rb" data-v="risk" aria-label="Stock risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M12 3l9 16H3z'/><path d='M12 10v4M12 17v.5'/></svg><span class="tip">Stock risk</span></button>
+<button class="rb" data-v="insights" aria-label="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="tip">Insights</span></button>
+</nav>
+<header class="top">
+<div class="crumb"><span class="hide">Bramble &amp; Pike Bearing &amp; Power</span><span class="hide">/</span><b id="crumb">Quote inbox</b></div>
+<div class="sp"></div>
+<span class="erp"><i></i>Prophet 21 connected</span>
+<select class="sel" id="branch" aria-label="Branch"><option>Dayton branch</option><option>Springfield branch</option><option>All branches</option></select>
+<button class="askb" id="askb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg><span>Ask Ferrule</span></button>
+<button class="ghost" id="reset" title="Put the demo back to its starting state">Reset demo</button>
+<span class="av" title="Dana Ruiz, inside sales">DR</span>
+</header>
+<main id="main"></main>
+</div>
+<div class="scrim" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" id="modal"></div></div>
+<aside class="ask" id="ask" aria-label="Ask Ferrule"><header><svg width="20" height="20" viewBox="0 0 24 24" fill="var(--cu)"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg><h3>Ask Ferrule</h3><button class="x" id="askx" aria-label="Close">✕</button></header>
+<div class="alog" id="alog"><div class="am bot"><p>Ask me about part numbers, stock, quotes or customers. I answer from your catalog, price sheets and today's activity.</p></div></div>
+<div class="sugg" id="sugg"><button>What is NSK 6206DDU C3 in SKF?</button><button>What runs out this week?</button><button>Which quotes should I chase?</button><button>Margin on today's quotes</button><button>Tell me about Hollow Creek</button><button>Do we have food grade grease?</button></div>
+<form id="af"><input id="aq" placeholder="Ask about a part, customer or quote" autocomplete="off" aria-label="Question"><button class="btn pri" type="submit">Ask</button></form></aside>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money0=n=>'$'+Math.round(n).toLocaleString('en-US');
+const r2=n=>Math.round(n*100)/100;
+const ICON={
+email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+photo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>',
+xlsx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>',
+vm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M7 16.5h10"/></svg>',
+fax:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 9V3h10v6M5 9h14v9H5zM8 18v3h8v-3"/></svg>',
+spark:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
+info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'};
+const CHN={email:'Email',pdf:'PDF purchase order',photo:'Phone photo',xlsx:'Spreadsheet',vm:'Voicemail',fax:'Fax'};
+
+/* catalog: key: [mfr, mpn, description, uom, list, cost, dayton, springfield]  (-1 stock = built in our hose shop) */
+const C={
+b6205:['SKF','6205-2RSH/C3','Ball bearing 25 x 52 x 15 mm, 2 rubber seals, C3','EA',14.8,6.9,120,80],
+b6206z:['SKF','6206-2Z/C3','Ball bearing 30 x 62 x 16 mm, 2 metal shields, C3','EA',17.2,8.1,60,40],
+b6206rs:['SKF','6206-2RSH/C3','Ball bearing 30 x 62 x 16 mm, 2 rubber seals, C3','EA',18.4,8.6,44,50],
+ucp207:['AMI Bearings','UCP207-20','Pillow block, 1-1/4 in. bore, set screw, cast iron','EA',48,24,14,10],
+ucp207ss:['AMI Bearings','MUCP207-20RFCEW','Pillow block, 1-1/4 in. bore, stainless, washdown','EA',156,82,4,6],
+b48:['Gates','B48','Hi-Power II V-belt, B section, 51 in. outside length','EA',21.5,9.8,30,24],
+spk40:['Martin','40BS15 3/4','Sprocket #40, 15 teeth, 3/4 in. bore, keyed','EA',24,11,16,9],
+ch40:['Tsubaki','40-1RB-10FT','Roller chain #40, riveted, 10 ft box','EA',62,34,3,12],
+cl40:['Tsubaki','40-1CL','Connecting link #40','EA',1.9,.7,200,150],
+gfm:['Mobil','MOBILGREASE FM 222','Food-grade grease NSF H1, 14 oz, case of 10','CS',128,76,12,8],
+gxhp:['Mobil','MOBILGREASE XHP 222','Grease, lithium complex, 14 oz, case of 10','CS',98,58,15,11],
+b6204:['SKF','6204-2RSH','Ball bearing 20 x 47 x 14 mm, 2 rubber seals','EA',11.9,5.4,200,150],
+ucf205:['AMI Bearings','UCF205-16','4-bolt flange bearing, 1 in. bore, set screw','EA',32,15,40,25],
+l100h:['Lovejoy','L100 1" 1/4KW','Jaw coupling hub L-100, 1 in. bore, 1/4 in. keyway','EA',34,16,22,18],
+l100s:['Lovejoy','L100 NBR','Jaw coupling spider L-100, nitrile','EA',9.5,3.8,90,60],
+wg20:['Boston Gear','F718-20-B5-G','Worm gear reducer, 20:1, 56C input, 1.5 HP','EA',612,401,3,2],
+b6308:['SKF','6308-2RS1/C3','Ball bearing 40 x 90 x 23 mm, 2 rubber seals, C3','EA',38,17.5,26,10],
+b6308n:['NTN','6308LLU/2ASC3','Ball bearing 40 x 90 x 23 mm, 2 seals, C3 (exact brand)','EA',44,21,0,2],
+seal40:['SKF','15727','Oil seal 40 x 62 x 7 mm, nitrile, spring loaded','EA',7.8,3.1,48,30],
+seal40b:['SKF','15733','Oil seal 40 x 72 x 8 mm, nitrile, spring loaded','EA',8.9,3.6,22,25],
+ha8s:['Shop built','HA-451-08-36-JJ','Hose assembly 1/2 in. 2-wire (Parker 451TC-8), 36 in., -08 JIC female swivel both ends','EA',48,21,-1,-1],
+ha8e:['Shop built','HA-451-08-36-JJ90','Hose assembly 1/2 in. 2-wire, 36 in., -08 JIC female swivel x -08 JIC female 90°','EA',56,25,-1,-1],
+ad68:['Parker','8-6 F5OX-S','Adapter -08 male ORB x -06 male JIC, steel','EA',6.4,2.4,140,90],
+ad86:['Parker','6-8 F5OX-S','Adapter -06 male ORB x -08 male JIC, steel','EA',6.9,2.6,60,70],
+b5v:['Gates','5VX800','Super HC molded notch V-belt, 5V section, 80 in.','EA',33,15,40,26],
+ch80:['Tsubaki','80-1RB-10FT','Roller chain #80, riveted, 10 ft box','EA',168,98,4,6],
+cl80:['Tsubaki','80-1CL','Connecting link #80','EA',5.2,2.1,80,40],
+spk80:['Martin','80BTB18','Sprocket #80, 18 teeth, taper bushed (2517)','EA',142,71,2,3],
+tb2517:['Martin','2517 2 7/16','Taper bushing 2517, 2-7/16 in. bore','EA',48,22,6,4]};
+const CU={
+hcf:{n:'Hollow Creek Foods',acct:'HCF-2210',m:.78,tier:'Plant MRO contract'},
+tsc:{n:'Tri-State Conveyor',acct:'TSC-0388',m:.66,tier:'OEM contract'},
+rvp:{n:'River Valley Packaging',acct:'RVP-1042',m:.80,tier:'Plant MRO, tier B'},
+del:{n:'Delgado Equipment Repair',acct:'DEL-0177',m:.82,tier:'Shop account'},
+cwt:{n:'Clearwater Township Water Dept.',acct:'CWT-0050',m:.75,tier:'Public bid pricing',exempt:true},
+bpl:{n:'Big Pine Lumber',acct:'BPL-0931',m:.76,tier:'Plant MRO, tier A'}};
+
+/* line: [srcIndex, catalogKey, qty, flag(ok|review|stock), note, alternates] */
+const SEED=[
+{id:'r1',cu:'hcf',ch:'email',from:'Tom Becker',addr:'tbecker@hollowcreekfoods.example',subj:'Line 2 PM parts - need by Weds',at:'9:12 AM',unread:1,
+ meta:{Job:'Line 2 planned shutdown',PO:'HCF-55871',Delivery:'Plant dock, Wed 6 AM',Contact:'937-555-0142'},
+ body:'Dana,\n\nPulling line 2 down Weds for PM. Need these on the dock first thing:\n\n{0}\n{1}\n{2}\n{3}\n{4}\n{5}\n{6}\n{7}\n\nPO HCF-55871. Same as last shutdown on pricing.\n\nTom Becker\nMaintenance Planner, Hollow Creek Foods',
+ src:['6205 2RS C3 - qty 10','6206 ZZ - qty 6','UCP207-20 pillow blocks x2','B48 belts x4','40B15 3/4" bore sprockets x2','#40 chain 10ft + 4 master links','food grade grease, 1 case','same as above in stainless if you have it for the washdown side x2'],
+ lines:[[0,'b6205',10,'ok','"2RS" means two rubber seals; C3 is the looser internal clearance. Hollow Creek has ordered this exact bearing 9 times this year.'],
+ [1,'b6206rs',6,'review','"ZZ" means metal shields, but this is a washdown food plant and Hollow Creek switched to sealed (2RS) on line 2 in August. Picked sealed. Switch back if Tom really wants shields.',['b6206z']],
+ [2,'ucp207',2,'ok','"-20" is the bore in sixteenths of an inch: 1-1/4 in. Cast iron for the dry side.'],
+ [3,'b48',4,'ok','B section, 48 in. inside length (51 in. outside).'],
+ [4,'spk40',2,'ok','"40B15" is #40 chain, B-hub style, 15 teeth. Bore 3/4 in., keyed.'],
+ [5,'ch40',1,'stock','Only 3 boxes at Dayton and 1 is promised to another order. Springfield has 12; the 2 PM truck gets it here tonight for Wednesday delivery.'],
+ [5,'cl40',4,'ok','"Master links" are connecting links. Split from the same line.'],
+ [6,'gfm',1,'ok','Food plant, so food-grade H1 grease. Mobil FM 222 is what Hollow Creek buys.'],
+ [7,'ucp207ss',2,'review','"Same as above in stainless" read as the 1-1/4 in. pillow block. Only 4 in stock at Dayton, which covers 2. Confirm the washdown side uses the same shaft size.',['ucp207']]]},
+{id:'r2',cu:'tsc',ch:'pdf',from:'Tri-State Purchasing',addr:'po@tristateconveyor.example',subj:'PO TSC-10388',at:'8:47 AM',unread:1,file:'PO_TSC-10388.pdf',
+ org:'TRI-STATE CONVEYOR INC.',orgLine:'4410 Industrial Pkwy, Fairborn OH',docNo:'TSC-10388',docFoot:'Authorized: M. Reyes, Purchasing',
+ meta:{Job:'Build of 6 incline conveyors',PO:'TSC-10388',Delivery:'Fairborn, Fri',Contact:'Marisol Reyes'},
+ src:[['TSC-BRG-0204','BEARING 20MM SEALED','120'],['TSC-FLG-1016','FLANGE BRG 4B 1"','48'],['TSC-CPL-L100','COUPLING HUB L100 1" KW','12'],['TSC-CPL-SPD','SPIDER L100','12'],['TSC-RED-2056','REDUCER 20:1 56C','6']],
+ lines:[[0,'b6204',120,'ok','Matched through Tri-State\'s own part numbers, learned from 41 past POs. 20 mm sealed = 6204-2RS.'],[1,'ucf205',48,'ok','Tri-State part TSC-FLG-1016: 4-bolt flange, 1 in. bore.'],[2,'l100h',12,'ok','L-100 hub, 1 in. bore with 1/4 in. keyway.'],[3,'l100s',12,'ok','Nitrile spider, Tri-State\'s standard.'],[4,'wg20',6,'ok','Worm reducer, 20:1, 56C. 3 at Dayton and 2 at Springfield. Boston Gear ships the last one in 2 days, still in time for Friday.']]},
+{id:'r3',cu:'rvp',ch:'photo',urgent:1,stamp:'NTN 6308LLU/2AS C3',from:'Kevin Walsh',addr:'Text from (937) 555-0199',subj:'Photo: bearing off line 3',at:'10:05 AM',unread:1,file:'IMG_4471.jpg',
+ meta:{Job:'Line 3 down, emergency',PO:'Will call',Pickup:'Dayton counter, ASAP',Contact:'937-555-0199'},
+ body:'{0}\nline 3 is down. {1}',
+ src:['need 4 of these asap','and the seals that go with them'],
+ lines:[[0,'b6308',4,'ok','Read "NTN 6308LLU C3" off the photo. LLU is NTN\'s code for two rubber seals, so the SKF 6308-2RS1/C3 is a direct interchange and we have 26 on the shelf. The NTN itself is out at Dayton.',['b6308n']],
+ [1,'seal40',4,'review','A 6308 runs on a 40 mm shaft. River Valley bought 40 x 62 x 7 mm seals for line 3 in June. Confirm the housing bore before releasing.',['seal40b']]]},
+{id:'r5',cu:'del',ch:'vm',from:'Ray Delgado',addr:'Voicemail from (937) 555-0123',subj:'Voicemail: hoses for a skid steer',at:'10:22 AM',unread:1,pending:1,
+ meta:{Job:'Skid steer repair',PO:'Verbal',Pickup:'Dayton counter, 3 PM',Contact:'937-555-0123'},
+ body:'Hey, Ray at Delgado. I need {0}, {1}, and {2}. Can you have them made up by three? Thanks.',
+ src:['three half inch two-wire hoses, thirty-six inches, dash eight JIC female on both ends','one more the same but with a ninety on one end','four of the dash eight to dash six adapters, O-ring boss to JIC'],
+ lines:[[0,'ha8s',3,'ok','Built in our hose shop: 451TC-8 hose, 36 in. overall, -08 JIC female swivel both ends. Shop queue says ready by 1:40 PM.'],[1,'ha8e',1,'ok','Same assembly with a 90° JIC female on one end.'],
+ [2,'ad68',4,'review','"Dash eight to dash six, O-ring boss to JIC" read as -08 ORB male to -06 JIC male. Confirm which end is which.',['ad86']]]},
+{id:'r6',cu:'bpl',ch:'fax',from:'Big Pine Lumber',addr:'Fax (937) 555-0170',subj:'Fax: Requisition 26-1187',at:'Yesterday 4:51 PM',file:'Fax_0170_1651.pdf',
+ org:'BIG PINE LUMBER CO.',orgLine:'MAINTENANCE DEPT · REQUISITION 26-1187',docFoot:'DELIVER TO MILL GATE 2 BY 12/9 · R. CASTILLO',
+ meta:{Job:'Green chain rebuild',PO:'REQ 26-1187',Delivery:'Mill gate 2, Dec 9',Contact:'R. Castillo'},
+ src:[['1','6','80 CHAIN 10FT RIVETED'],['2','4','80 SPROCKET 18T TB'],['3','4','BUSHING 2517 2-7/16'],['4','6','80 CONN LINK']],
+ lines:[[0,'ch80',6,'stock','Dayton has 4 and Springfield has 6. Ship 2 from Springfield on tonight\'s truck.'],[1,'spk80',4,'stock','2 at Dayton, 3 at Springfield. Transfer 2 from Springfield.'],[2,'tb2517',4,'ok','2517 bushing fits the 80BTB18. 2-7/16 in. bore as written.'],[3,'cl80',6,'ok','#80 riveted connecting links.']]},
+{id:'r4',cu:'cwt',ch:'xlsx',from:'Priya Nair',addr:'pnair@clearwatertwp.example',subj:'Q1 pump station PM list',at:'7:30 AM',file:'PM_Q1_parts.xlsx',sent:'Q-0284112',
+ alert:'Tax exempt. Certificate on file expires Dec 31, 2026.',
+ meta:{Job:'Q1 pump station PM',PO:'CWT-Q1-27',Delivery:'Township garage, Mon',Contact:'Priya Nair'},
+ src:[['North station','5VX800','12'],['North station','L100 spider','20'],['All stations','6205-2RS','24'],['All stations','Grease XHP 222 (case)','3']],
+ lines:[[0,'b5v',12,'ok','5V section, 80 in. molded notch belt.'],[1,'l100s',20,'ok','Nitrile spider for the L-100 couplings.'],[2,'b6205',24,'ok','Matched to the C3 version the township has bought before.'],[3,'gxhp',3,'ok','Cases of 10 tubes.']]}];
+
+const RSEED=[
+{v:'SKF via Bearing Distributors Network',lead:'2 days',items:[
+ ['b6308',26,30,64,40,'Interchange sales for NTN and FAG 6308s doubled this quarter. 4 promised to River Valley today.'],
+ ['b6205',120,100,140,0,'Above minimum. Not ordering.'],
+ ['b6206rs',44,40,58,30,'Food plants are moving from shielded to sealed. Rounded to the box of 10.']]},
+{v:'Gates',lead:'1 day',items:[
+ ['b48',30,24,38,24,'Fall PM season. Keeps 3 weeks of cover.'],
+ ['b5v',40,30,30,0,'Above minimum. Not ordering.']]},
+{v:'Tsubaki',lead:'4 days',items:[
+ ['ch40',3,8,14,12,'Below minimum at Dayton. Springfield transfer covers Hollow Creek, but not next week.'],
+ ['ch80',4,6,9,6,'Big Pine\'s rebuild takes 6. Brings Dayton back to minimum.']]},
+{v:'Boston Gear',lead:'5 days',items:[
+ ['wg20',3,4,7,6,'Tri-State builds 6 conveyors a month with this reducer.']]}];
+
+/* ---------- extra agents: open quotes, stock risk, today, ask ---------- */
+const QSEED=[
+{q:'Q-0284071',cu:'hcf',job:'Line 4 gearbox rebuild',val:3184.2,days:6,st:'No reply',why:'Tom opened the quote twice on Tuesday. Hollow Creek usually releases within 3 days.',k:['wg20','b6206rs','l100h']},
+{q:'Q-0284088',cu:'bpl',job:'Debarker bearings',val:1912.4,days:4,st:'No reply',why:'Big Pine asked for a competitor price in October. Our 6308s are $2.10 under that quote.',k:['b6308','seal40']},
+{q:'Q-0284090',cu:'tsc',job:'Q1 conveyor builds',val:14880,days:3,st:'Viewed',why:'Large quote. Pricing holds until Dec 31; SKF raises list 4.5% on Jan 1 (sample).',k:['b6204','ucf205','wg20']},
+{q:'Q-0284097',cu:'rvp',job:'Spare hose kit',val:842.5,days:2,st:'Viewed',why:'Kevin forwarded it to purchasing. Purchasing usually needs a W-9; it is attached to the follow-up.',k:['ha8s','ad68']},
+{q:'Q-0284102',cu:'del',job:'Excavator pins and seals',val:610,days:1,st:'Won',why:'Converted to order SO-77812 this morning.',k:['seal40b']}];
+const RISK=[
+/* key, on hand, committed, sold per day, lead days, on order */
+['ch40',3,2,.47,4,0],['b6308',26,4,2.1,2,0],['wg20',3,1,.23,5,0],['seal40',48,4,.9,3,0],['ch80',4,6,.3,4,0],['ucp207ss',4,2,.1,10,6],['b6206rs',44,6,1.9,2,0],['ad68',140,4,1.2,2,0],['gfm',12,1,.25,5,0]];
+const TODAY=new Date(2026,11,7);
+const fmtD=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+
+function quotes(m){
+ const open=S.qs.filter(x=>x.st!=='Won');const val=open.reduce((a,x)=>a+x.val,0);
+ m.innerHTML=`<div class="wrap"><h1>Open quotes</h1><p class="sub">Ferrule watches every quote you send and drafts the follow-up when a customer goes quiet.</p>
+ <div class="kpis"><div class="kpi"><span>Open quote value</span><b>${money0(val)}</b><small>${open.length} quotes waiting on customers</small></div>
+ <div class="kpi"><span>Follow-ups drafted</span><b>${open.filter(x=>!x.fu&&x.days>=2).length}</b><small class="a">oldest is ${Math.max(...open.map(x=>x.days))} days quiet</small></div>
+ <div class="kpi"><span>Won this week</span><b>${S.qs.filter(x=>x.st==='Won').length}</b><small class="g">${money0(S.qs.filter(x=>x.st==='Won').reduce((a,x)=>a+x.val,0))} converted</small></div></div>
+ <div class="card"><div class="scroll" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Quote</th><th>Customer and job</th><th class="num">Value</th><th class="num">Sent</th><th>Status</th><th>Ferrule suggests</th><th></th></tr></thead><tbody>
+ ${S.qs.map((x,i)=>`<tr><td class="mono">${x.q}</td><td><b>${CU[x.cu].n}</b><div class="rs">${x.job}</div></td><td class="num">${money(x.val)}</td><td class="num">${x.days}d ago</td>
+ <td><span class="chip ${x.st==='Won'?'c-ok':x.fu?'c-bl':x.st==='Viewed'?'c-mu':'c-wa'}">${x.fu?'Followed up':x.st}</span></td><td style="max-width:340px"><div class="rs" style="margin:0">${x.why}</div></td>
+ <td>${x.st==='Won'||x.fu?'':`<button class="btn sec" data-fu="${i}">Follow up</button>`}</td></tr>`).join('')}
+ </tbody></table></div></div><p class="note">Sample data.</p></div>`;
+ m.querySelectorAll('[data-fu]').forEach(b=>b.onclick=()=>followUp(S.qs[+b.dataset.fu]));
+}
+function followUp(x){const cu=CU[x.cu];const first={hcf:'Tom',bpl:'Rick',tsc:'Marisol',rvp:'Kevin',del:'Ray'}[x.cu]||'there';
+ const extra={hcf:'If it helps line 4, we can hold the reducer for you through Friday.',bpl:'We checked this against the October pricing you mentioned and came in lower on the 6308s.',tsc:'Heads up that this pricing holds through Dec 31. Our bearing supplier raises list prices in January.',rvp:'I attached our W-9 in case purchasing needs it to set up the PO.'}[x.cu]||'';
+ $('#modal').innerHTML=`<div class="mhd"><h3 id="mt">Follow up on ${x.q}</h3><span class="chip c-bl">Drafted by Ferrule</span></div><div class="mbd reply">
+ <div class="why" style="margin:0">${ICON.spark.replace('<svg','<svg width="18" height="18" style="color:var(--cu)"')}<div style="color:var(--mute)">${x.why}</div></div>
+ <label for="fs">Subject</label><input id="fs" value="Re: Quote ${x.q}, ${x.job}"><label for="fb">Message</label><textarea id="fb"></textarea></div>
+ <div class="mft"><button class="btn sec" id="fc">Cancel</button><button class="btn pri" id="fsend">Send follow-up</button></div>`;
+ $('#fb').value=`Hi ${first},\n\nChecking in on quote ${x.q} for ${x.job.toLowerCase()} (${money(x.val)}). ${extra}\n\nWant me to release it as an order?\n\nThanks,\nDana Ruiz\nBramble & Pike Bearing & Power`;
+ $('#scrim').classList.add('open');
+ $('#fc').onclick=()=>$('#scrim').classList.remove('open');
+ $('#fsend').onclick=()=>{x.fu=1;$('#scrim').classList.remove('open');render();toast(`Follow-up sent to ${cu.n}. (Demo: nothing actually left this page.)`)};
+}
+
+function riskRows(){return RISK.map(([k,oh,com,d,lead,oo])=>{const free=oh-com+oo;const days=Math.max(0,d?free/d:99);const out=new Date(TODAY);out.setDate(out.getDate()+Math.max(0,Math.floor(days)));const short=Math.max(0,Math.ceil(d*lead-free));const unitP=C[k][4]*.76;return{k,oh,com,d,lead,oo,free,days,out,short,risk:short*unitP}}).sort((a,b)=>a.days-b.days)}
+function risk(m){
+ const R=riskRows();const atRisk=R.reduce((a,r)=>a+r.risk,0);const mx=30;
+ m.innerHTML=`<div class="wrap"><h1>Stock risk at Dayton</h1><p class="sub">Days of cover for every fast mover, counting stock already promised on open quotes and orders. Anything that runs out before a reorder could arrive is flagged.</p>
+ <div class="kpis"><div class="kpi"><span>Sales at risk in the next 14 days</span><b>${money0(atRisk)}</b><small class="a">${R.filter(r=>r.short>0).length} items run out before a reorder lands</small></div>
+ <div class="kpi"><span>Promised but not yet shipped</span><b>${R.reduce((a,r)=>a+r.com,0)} units</b><small>across ${R.filter(r=>r.com).length} items on open quotes</small></div>
+ <div class="kpi"><span>Fix with transfers</span><b>${R.filter(r=>r.short>0&&C[r.k][7]>=r.short).length} of ${R.filter(r=>r.short>0).length}</b><small class="g">Springfield can cover them by tomorrow</small></div></div>
+ <div class="card" style="padding:6px 18px 14px">
+ <div class="hb" style="grid-template-columns:minmax(0,1.6fr) minmax(0,2fr) 120px 150px;color:var(--mute);font-size:12.5px;padding:10px 0 6px"><span>Item</span><span>Days of cover (lead time marked)</span><span class="num">Runs out</span><span></span></div>
+ ${R.map((r,i)=>{const w=Math.min(r.days,mx)/mx*100,lw=Math.min(r.lead,mx)/mx*100,bad=r.short>0;return`<div class="hb" style="grid-template-columns:minmax(0,1.6fr) minmax(0,2fr) 120px 150px;border-top:1px solid var(--line);padding:10px 0">
+ <span><b style="font-weight:600">${C[r.k][2]}</b><div class="mono" style="color:var(--mute)">${C[r.k][0]} ${C[r.k][1]}</div><div class="rs">${r.free} free · ${r.com} promised · sells ${r.d}/day</div></span>
+ <div style="position:relative;height:16px;background:var(--sunk);border-radius:4px"><i style="display:block;height:100%;width:${w}%;border-radius:4px;background:${bad?'var(--bad)':r.days<r.lead*2?'var(--wa)':'var(--ok)'}"></i><span title="Lead time" style="position:absolute;top:-4px;bottom:-4px;left:${lw}%;width:2px;background:var(--ink)"></span></div>
+ <span class="num" style="${bad?'color:var(--bad);font-weight:600':''}">${r.free<=0?'Short now':r.days>=mx?'30+ days':fmtD(r.out)}</span>
+ <span style="text-align:right">${r.fixed?`<span class="chip c-ok">${r.fixed}</span>`:bad?`<button class="btn sec" data-fx="${r.k}">${C[r.k][7]>=r.short?'Transfer '+r.short:'Expedite PO'}</button>`:''}</span></div>`}).join('')}
+ </div><p class="note">Black tick = vendor lead time. A bar shorter than its tick runs out before a new order could arrive. Sample data.</p></div>`;
+ m.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const row=RISK.find(x=>x[0]===b.dataset.fx);const r=riskRows().find(x=>x.k===b.dataset.fx);const tr=C[r.k][7]>=r.short;row[5]+=r.short;S.fixed[r.k]=tr?'Transfer TR-'+(4410+Object.keys(S.fixed).length):'PO expedited';render();toast(tr?`Transfer of ${r.short} from Springfield created. Arrives tomorrow.`:'Vendor asked to expedite. Ferrule will watch for the ship notice.')});
+}
+
+function today(m){
+ const act=S.reqs.filter(r=>!r.sent&&!r.pending);const val=act.reduce((a,r)=>a+totals(r).sub,0);const R=riskRows().filter(r=>r.short>0&&!S.fixed[r.k]);
+ const fu=S.qs.filter(x=>x.st!=='Won'&&!x.fu&&x.days>=2);const pos=S.ro.filter(g=>!g.po);
+ const feed=[['6:02 AM','Checked stock, open orders and 90 days of sales at both branches. Drafted '+S.ro.length+' purchase orders.','reorder'],
+ ['6:04 AM','Found '+riskRows().filter(r=>r.short>0).length+' items that run out before a reorder could arrive.','risk'],
+ ['6:10 AM','Read yesterday\'s late fax from Big Pine Lumber and drafted a 4-line quote.','inbox'],
+ ['7:30 AM','Matched Clearwater Township\'s spreadsheet. Dana approved and sent Q-0284112.','inbox'],
+ ['8:47 AM','Matched Tri-State\'s PO through their own part numbers. All 5 lines matched.','inbox'],
+ ['9:12 AM','Decoded Hollow Creek\'s shutdown list. Flagged a shields-versus-seals mismatch for a washdown line.','inbox'],
+ ['10:05 AM','Read "NTN 6308LLU C3" off River Valley\'s photo and switched to the SKF interchange in stock.','inbox'],
+ ['10:22 AM','Turned Delgado\'s voicemail into 2 hose assemblies and queued them in the hose shop.','inbox']];
+ m.innerHTML=`<div class="wrap"><h1>Good morning, Dana</h1><p class="sub">Here is what Ferrule handled since 6 AM and what needs you.</p>
+ <div class="kpis"><div class="kpi"><span>Quotes ready for you</span><b>${act.length}</b><small>${money0(val)} drafted</small></div>
+ <div class="kpi"><span>Quotes to chase</span><b>${fu.length}</b><small class="a">${money0(fu.reduce((a,x)=>a+x.val,0))} waiting on customers</small></div>
+ <div class="kpi"><span>Stockouts coming</span><b>${R.length}</b><small class="${R.length?'a':'g'}">${R.length?'before a reorder could arrive':'all covered'}</small></div>
+ <div class="kpi"><span>POs to approve</span><b>${pos.length}</b><small>${money0(pos.reduce((a,g)=>a+g.items.reduce((b,x)=>b+(x.on?x.qty*C[x.k][5]:0),0),0))} at cost</small></div></div>
+ <div class="ins"><section class="card"><div class="vh"><h3>Needs you</h3></div>
+ ${act.map(r=>{const[st,cl]=status(r);return`<button class="row2" data-go="inbox:${r.id}"><span class="ch">${ICON[r.ch]}</span><span><b>${CU[r.cu].n}</b><small>${r.subj}</small></span><span class="chip ${cl}">${st}</span></button>`}).join('')}
+ ${fu.slice(0,2).map(x=>`<button class="row2" data-go="quotes"><span class="ch">${ICON.email}</span><span><b>Chase ${x.q}</b><small>${CU[x.cu].n} · ${money0(x.val)} · ${x.days} days quiet</small></span><span class="chip c-wa">Follow-up drafted</span></button>`).join('')}
+ ${R.slice(0,2).map(r=>`<button class="row2" data-go="risk"><span class="ch" style="color:var(--bad)">${ICON.info}</span><span><b>${C[r.k][2].split(',')[0]}</b><small>Runs out ${fmtD(r.out)}, short ${r.short}</small></span><span class="chip c-bad">Stock risk</span></button>`).join('')}
+ </section>
+ <section class="card"><div class="vh"><h3>What Ferrule did this morning</h3></div><ol class="feed">${feed.map(f=>`<li><span class="mono">${f[0]}</span><button data-go="${f[2]}">${f[1]}</button></li>`).join('')}</ol></section></div>
+ <p class="note">Sample data for a fictional distributor.</p></div>`;
+ m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const[v,id]=b.dataset.go.split(':');S.view=v;S.open=null;if(id){const r=S.reqs.find(x=>x.id===id);r.unread=0;S.open=id;S.sel=null}render();$('#main').scrollTop=0});
+}
+
+/* ---------- Ask Ferrule ---------- */
+const SUF={seal2:{SKF:'2RS1',NTN:'LLU',NSK:'DDU',FAG:'2RSR'},shield2:{SKF:'2Z',NTN:'ZZ',NSK:'ZZ',FAG:'2ZR'},seal1:{SKF:'RS1',NTN:'LU',NSK:'DU',FAG:'RSR'},shield1:{SKF:'Z',NTN:'Z',NSK:'Z',FAG:'ZR'}};
+const SUFIN=[[/2RS1|2RSH|2RS|LLU|DDU|2RSR|LLB|VV/,'seal2'],[/2Z|ZZ|2ZR/,'shield2'],[/RS1|RSH|RS|LU|DU|RSR/,'seal1'],[/Z|ZR/,'shield1']];
+const SER={'60':'extra light','62':'light','63':'medium','160':'extra light, thin','68':'thin section','69':'thin section'};
+function decode(raw){const t=raw.toUpperCase().replace(/[^A-Z0-9\/\- ]/g,'');const mm=t.match(/(?:^|\s)(SKF|NTN|NSK|FAG|TIMKEN)?\s*(60|62|63|160|68|69)(\d{2})((?:[\-\/]?[A-Z0-9\/]*)(?:[\s\-]+(?:C[2-5]|2RS1|2RSH|2RS|2Z|ZZ|LLU|DDU|2RSR|RS1|RS|Z))*)(?![A-Z0-9])/);if(!mm)return null;
+ const brand=mm[1]||'',ser=mm[2],bc=mm[3],suf=(mm[4]||'').replace(/\s+/g,'');const bore=({'00':10,'01':12,'02':15,'03':17})[bc]||(+bc*5);
+ let seal=null;for(const[re,k]of SUFIN){if(re.test(suf)){seal=k;break}}const c3=/C3/.test(suf);
+ return{brand,ser,bc,bore,seal,c3,base:ser+bc,raw:(brand?brand+' ':'')+ser+bc+(mm[4]||'').replace(/\s+/g,' ').trimEnd()}}
+function stockFor(d){return Object.entries(C).filter(([k,c])=>c[1].startsWith(d.base)&&(!d.seal||(d.seal==='seal2'?/2RS/.test(c[1]):/2Z/.test(c[1]))))}
+function ask(q){const s=q.toLowerCase();const d=decode(q);
+ if(d){const sealTxt={seal2:'two rubber seals',shield2:'two metal shields',seal1:'one rubber seal',shield1:'one metal shield'}[d.seal]||'open (no seals or shields)';
+  const eq=d.seal?Object.entries(SUF[d.seal]).map(([b,x])=>`<tr><td>${b}</td><td class="mono">${d.base}${b==='SKF'||b==='FAG'?'-':''}${x}${d.c3?({SKF:'/C3',FAG:'-C3'}[b]||' C3'):''}</td></tr>`).join(''):'';
+  const st=stockFor(d);
+  return`<p><b>${d.raw}</b> is a deep groove ball bearing, ${SER[d.ser]||''} series, <b>${d.bore} mm bore</b> (code ${d.bc}${+d.bc>=4?' × 5':''}), ${sealTxt}${d.c3?', C3 clearance (looser, for heat)':''}.</p>
+  ${eq?`<table class="tbl ask-t"><thead><tr><th>Maker</th><th>Same bearing</th></tr></thead><tbody>${eq}</tbody></table>`:''}
+  ${st.length?`<p>In stock: ${st.map(([k,c])=>`<b>${c[0]} ${c[1]}</b>, ${c[6]} at Dayton and ${c[7]} at Springfield, list ${money(c[4])}`).join('; ')}.</p>`:`<p>We don't stock this exact bearing. Closest: ${Object.values(C).filter(c=>c[1].startsWith(d.base)).map(c=>c[0]+' '+c[1]).join(', ')||'none in the sample catalog'}.</p>`}`}
+ if(/risk|run out|stock ?out|short/.test(s)){const R=riskRows().filter(r=>r.short>0);return`<p>${R.length} items run out at Dayton before a reorder could arrive:</p><ul>${R.map(r=>`<li><b>${C[r.k][0]} ${C[r.k][1]}</b> runs out ${fmtD(r.out)}, short ${r.short}. ${C[r.k][7]>=r.short?'Springfield can cover it.':'Needs an expedited PO.'}</li>`).join('')}</ul><p><a href="#" data-av="risk">Open stock risk</a></p>`}
+ if(/follow|chase|open quote|quiet/.test(s)){const f=S.qs.filter(x=>x.st!=='Won'&&!x.fu);return`<p>${f.length} open quotes worth <b>${money0(f.reduce((a,x)=>a+x.val,0))}</b> are waiting on customers. Biggest first:</p><ul>${f.sort((a,b)=>b.val-a.val).map(x=>`<li><b>${x.q}</b>, ${CU[x.cu].n}, ${money0(x.val)}, ${x.days} days. ${x.why}</li>`).join('')}</ul><p><a href="#" data-av="quotes">Open quotes</a></p>`}
+ if(/margin/.test(s)){const rows=S.reqs.filter(r=>!r.pending).map(r=>[CU[r.cu].n,totals(r)]).sort((a,b)=>a[1].mg-b[1].mg);return`<p>Margin on today's drafted quotes, lowest first:</p><ul>${rows.map(([n,t])=>`<li>${n}: <b>${t.mg.toFixed(1)}%</b> on ${money0(t.sub)}</li>`).join('')}</ul><p>Tri-State is lowest because of their OEM contract at 66% of list.</p>`}
+ const cuHit=Object.values(CU).find(c=>s.includes(c.n.toLowerCase().split(' ')[0]));
+ if(cuHit){const rq=S.reqs.filter(r=>CU[r.cu]===cuHit),oq=S.qs.filter(x=>CU[x.cu]===cuHit);return`<p><b>${cuHit.n}</b> (${cuHit.acct}), ${cuHit.tier}, priced at ${Math.round(cuHit.m*100)}% of list${cuHit.exempt?', tax exempt':''}.</p><ul>${rq.map(r=>`<li>Today: ${r.subj}, ${money0(totals(r).sub)}, ${status(r)[0].toLowerCase()}</li>`).join('')}${oq.map(x=>`<li>${x.q}: ${x.job}, ${money0(x.val)}, ${x.st.toLowerCase()}</li>`).join('')}</ul>`}
+ const words=s.split(/\W+/).filter(w=>w.length>2&&!['have','what','many','much','stock','how','the','do','we','any','are','there','left','in'].includes(w));
+ const hits=Object.entries(C).filter(([k,c])=>words.length&&words.every(w=>(c[0]+' '+c[1]+' '+c[2]).toLowerCase().includes(w)));
+ if(hits.length)return`<p>Found ${hits.length} item${hits.length>1?'s':''}:</p><ul>${hits.slice(0,6).map(([k,c])=>`<li><b>${c[0]} ${c[1]}</b>, ${c[2]}: ${c[6]<0?'built in our hose shop':c[6]+' at Dayton, '+c[7]+' at Springfield'}</li>`).join('')}</ul>`;
+ return`<p>I can decode and cross-reference bearing numbers, check stock, find stockout risks, list quotes to chase, compare margins and summarize a customer. Try one of the suggestions below.</p>`}
+function askOpen(o){$('#ask').classList.toggle('open',o);if(o)setTimeout(()=>$('#aq').focus(),50)}
+function askSend(q){if(!q.trim())return;const log=$('#alog');log.insertAdjacentHTML('beforeend',`<div class="am me"></div>`);log.lastElementChild.textContent=q;
+ log.insertAdjacentHTML('beforeend',`<div class="am bot"><span class="shim" style="width:60%"></span><span class="shim" style="width:40%"></span></div>`);const b=log.lastElementChild;log.scrollTop=log.scrollHeight;
+ setTimeout(()=>{b.innerHTML=ask(q);b.querySelectorAll('[data-av]').forEach(a=>a.onclick=e=>{e.preventDefault();S.view=a.dataset.av;S.open=null;render();if(innerWidth<900)askOpen(false)});log.scrollTop=log.scrollHeight},650)}
+
+let S;
+const fresh=()=>({view:'today',qs:JSON.parse(JSON.stringify(QSEED)),fixed:{},open:null,sel:null,filter:'all',q:284113,po:55120,reqs:JSON.parse(JSON.stringify(SEED)).map(r=>({...r,lines:r.lines.map((l,i)=>({i,s:l[0],k:l[1],qty:l[2],f:l[3],n:l[4],alts:l[5]||[],done:false,orig:l[1]}))})),ro:JSON.parse(JSON.stringify(RSEED)).map(g=>({...g,po:null,items:g.items.map(x=>({k:x[0],oh:x[1],min:x[2],d30:x[3],qty:x[4],why:x[5],on:x[4]>0}))}))});
+
+const unit=(r,l)=>r2(C[l.k][4]*CU[r.cu].m);
+const totals=r=>{let sub=0,cost=0;r.lines.forEach(l=>{sub+=unit(r,l)*l.qty;cost+=C[l.k][5]*l.qty});return{sub:r2(sub),mg:sub?(sub-cost)/sub*100:0}};
+const open=r=>r.lines.filter(l=>l.f!=='ok'&&!l.done).length;
+const status=r=>r.pending?['Reading','c-run']:r.sent?['Sent '+r.sent,'c-mu']:open(r)?[open(r)+' to review','c-wa']:['Ready to approve','c-ok'];
+const sk=v=>v<0?'shop build':v;
+const avail=k=>{const b=$('#branch').value.startsWith('Springfield')?7:6;return C[k][b]};
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2800)}
+
+function nav(){document.querySelectorAll('.rb').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));$('#inbN').textContent=S.reqs.filter(r=>!r.sent).length;$('#inbN').style.display=S.reqs.some(r=>!r.sent)?'':'none';const qn=S.qs.filter(x=>x.st!=='Won'&&!x.fu&&x.days>=2).length;$('#qN').textContent=qn;$('#qN').style.display=qn?'':'none'}
+
+function render(){nav();const m=$('#main');
+ if(S.view==='inbox'&&S.open)return detail(m);
+ $('#crumb').textContent={today:'Today',inbox:'Quote inbox',quotes:'Open quotes',reorder:'Reorder',risk:'Stock risk',insights:'Insights'}[S.view];
+ ({today,inbox,quotes,reorder,risk,insights})[S.view](m)}
+
+function inbox(m){
+ const act=S.reqs.filter(r=>!r.sent&&!r.pending);const ready=act.filter(r=>!open(r));
+ const val=act.reduce((a,r)=>a+totals(r).sub,0);
+ const list=[...S.reqs].sort((a,b)=>(b.urgent&&!b.sent?1:0)-(a.urgent&&!a.sent?1:0)).filter(r=>S.filter==='all'||(S.filter==='review'?(!r.sent&&!r.pending&&open(r)):S.filter==='ready'?(!r.sent&&!r.pending&&!open(r)):r.sent));
+ m.innerHTML=`<div class="wrap"><h1>Quote inbox</h1><p class="sub">Every request from email, fax, texts and voicemail, already read, cross-referenced and priced.</p>
+ <div class="kpis">
+ <div class="kpi"><span>Waiting on you</span><b>${act.length}</b><small>${ready.length} ready, ${act.length-ready.length} need a look</small></div>
+ <div class="kpi"><span>Drafted quote value</span><b>${money0(val)}</b><small class="g">at ${Math.round(act.reduce((a,r)=>a+totals(r).mg*totals(r).sub,0)/(val||1))}% blended margin</small></div>
+ <div class="kpi"><span>Lines matched today</span><b>${S.reqs.reduce((a,r)=>a+(r.pending?0:r.lines.length),0)}</b><small>${S.reqs.reduce((a,r)=>a+r.lines.filter(l=>l.f!=='ok').length,0)} flagged for a person</small></div>
+ <div class="kpi"><span>Oldest request waiting</span><b>Yesterday</b><small class="a">Big Pine Lumber fax</small></div></div>
+ <div class="bar"><div class="seg" role="tablist">${[['all','All'],['review','Needs review'],['ready','Ready'],['sent','Sent']].map(([k,t])=>`<button data-f="${k}" class="${S.filter===k?'on':''}">${t}</button>`).join('')}</div></div>
+ <div class="card list">${list.map(r=>{const[st,cl]=status(r);const t=totals(r);return`<button class="row ${r.unread?'unread':''}" data-o="${r.id}">
+ <span class="ch" title="${CHN[r.ch]}">${ICON[r.ch]}</span>
+ <span class="who"><b>${CU[r.cu].n}</b><span>${r.from} · ${r.at}</span></span>
+ <span class="subj"><b>${r.urgent&&!r.sent?'<span class="chip c-bad" style="margin-right:8px">Line down</span>':''}${r.subj}</b><span>${CHN[r.ch]}${r.file?' · '+r.file:''}</span></span>
+ <span class="num ln-c">${r.pending?'<i class="shim" style="width:50px;margin-left:auto"></i>':r.lines.length+' lines'}</span>
+ <span class="num val">${r.pending?'<i class="shim" style="width:64px;margin-left:auto"></i>':money0(t.sub)}</span>
+ <span style="text-align:right"><span class="chip ${cl}">${st}</span></span></button>`}).join('')||'<p style="padding:24px;color:var(--mute);margin:0">Nothing here.</p>'}</div>
+ <p class="note">Sample data for a fictional distributor. Part numbers and prices are illustrative.</p></div>`;
+ m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;render()});
+ m.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const r=S.reqs.find(x=>x.id===b.dataset.o);if(r.pending){toast('Ferrule is still reading this voicemail.');return}r.unread=0;S.open=r.id;S.sel=null;render();$('#main').scrollTop=0});
+}
+
+function source(r){
+ const sp=(i,t)=>`<span class="s" data-s="${i}">${t}</span>`;
+ const fill=b=>b.replace(/\{(\d+)\}/g,(_,i)=>sp(i,r.src[i]));
+ const hdr=`<div class="mh"><span>From</span><b>${r.from} &lt;${r.addr}&gt;</b><span>To</span><b>quotes@bramblepike.example</b><span>Received</span><b>${r.at}</b></div>`;
+ if(r.ch==='email')return`<div class="mail">${hdr}<div class="body">${fill(r.body)}</div></div>`;
+ if(r.ch==='vm'){let b='',s=7;for(let i=0;i<64;i++){s=s*16807%2147483647;b+=`<i style="height:${20+s%80}%"></i>`}
+  return`<div class="vm"><div class="wave"><button class="play" aria-label="Play voicemail"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></button><div class="w">${b}</div><span class="mono">0:41</span></div><div style="font-size:12.5px;color:var(--mute);margin-bottom:6px">Transcript</div><div class="body">${fill(r.body)}</div></div>`}
+ if(r.ch==='photo')return`<span class="att">${ICON.photo}${r.file}</span><div class="photo"><svg viewBox="0 0 300 220" style="width:100%;display:block" role="img" aria-label="Photo of a worn bearing stamped NTN 6308LLU C3"><defs><radialGradient id="st" cx=".4" cy=".35"><stop offset="0" stop-color="#d9dde2"/><stop offset="1" stop-color="#7c838c"/></radialGradient><path id="arc" d="M80 110a70 70 0 1 1 140 0"/></defs><rect width="300" height="220" fill="#4a443d"/><ellipse cx="156" cy="196" rx="96" ry="14" fill="#2c2824"/><circle cx="150" cy="110" r="92" fill="url(#st)"/><circle cx="150" cy="110" r="92" fill="none" stroke="#5c636b" stroke-width="3"/><circle cx="150" cy="110" r="62" fill="#3a3f45"/><circle cx="150" cy="110" r="58" fill="#2b2f34"/><circle cx="150" cy="110" r="40" fill="url(#st)"/><circle cx="150" cy="110" r="22" fill="#4a443d"/><path d="M95 160q20-8 30 6" stroke="#8a5a2b" stroke-width="5" fill="none" opacity=".55"/><text font-family="IBM Plex Mono,monospace" font-size="15" font-weight="600" fill="#2a2e33" letter-spacing="2"><textPath href="#arc" startOffset="50%" text-anchor="middle">NTN 6308LLU/2AS C3</textPath></text><text x="150" y="190" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#3a3f45">JAPAN</text></svg></div><div class="mail" style="margin-top:12px"><div class="mh"><span>From</span><b>${r.from}, ${r.addr}</b><span>Received</span><b>${r.at}</b></div><div class="body">${fill(r.body)}</div></div>`;
+ if(r.ch==='xlsx')return`<span class="att" style="color:var(--ok)">${ICON.xlsx}${r.file}</span><div class="sheet"><table><tr><th></th><th>A · Property</th><th>B · Filter size</th><th>C · Qty</th></tr>${r.src.map((c,i)=>`<tr><td>${i+2}</td><td>${c[0]}</td><td>${sp(i,c[1])}</td><td style="text-align:right">${sp(i,c[2])}</td></tr>`).join('')}</table></div>`;
+ if(r.ch==='pdf')return`<span class="att">${ICON.pdf}${r.file}</span><div class="doc"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h4>${r.org}</h4>${r.orgLine}</div><div style="text-align:right"><b>PURCHASE ORDER</b><br>${r.docNo}<br>Dec 7, 2026</div></div><div style="margin-top:12px">Vendor: Bramble &amp; Pike Bearing &amp; Power · Deliver: ${r.meta.Delivery}</div><table><tr><th>Our part #</th><th>Description</th><th style="text-align:right">Qty</th></tr>${r.src.map((c,i)=>`<tr><td>${sp(i,c[0])}</td><td>${sp(i,c[1])}</td><td style="text-align:right">${c[2]}</td></tr>`).join('')}</table><div style="margin-top:14px">${r.docFoot}</div></div>`;
+ if(r.ch==='fax')return`<span class="att">${ICON.fax}${r.file}</span><div class="doc fax"><div class="noise"></div><b>${r.org}</b><br>${r.orgLine}<br>TO: BRAMBLE &amp; PIKE BEARING &amp; POWER<table><tr><th>LN</th><th>QTY</th><th>DESCRIPTION</th></tr>${r.src.map((c,i)=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td>${sp(i,c[2])}</td></tr>`).join('')}</table><div style="margin-top:14px">${r.docFoot}</div></div>`;
+}
+
+function detail(m){
+ const r=S.reqs.find(x=>x.id===S.open),cu=CU[r.cu],t=totals(r),n=open(r);
+ $('#crumb').textContent=cu.n;
+ const idx=S.reqs.indexOf(r);
+ m.innerHTML=`<div class="wrap">
+ <div class="dhead"><button class="back" id="bk" aria-label="Back to inbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <div style="flex:1;min-width:240px"><h1>${cu.n}${r.urgent&&!r.sent?' <span class="chip c-bad" style="vertical-align:6px">Line down, priority</span>':''}</h1><div class="meta"><span>${cu.acct} · ${cu.tier}</span>${Object.entries(r.meta).map(([k,v])=>`<span>${k}: <b>${v}</b></span>`).join('')}</div></div>
+ <div style="display:flex;gap:8px"><button class="btn sec" id="pv" ${idx===0?'disabled':''}>Previous</button><button class="btn sec" id="nx" ${idx===S.reqs.length-1?'disabled':''}>Next</button></div></div>
+ ${r.alert?`<div class="alert">${ICON.info}<span>${r.alert} Ferrule removed sales tax from this quote.</span></div>`:''}
+ ${r.sent?`<div class="alert" style="background:var(--ok2);color:var(--ok)">${ICON.info}<span>Quote ${r.sent} was created in Prophet 21 and the reply was sent.</span></div>`:''}
+ <div class="split">
+ <section class="pane"><div class="ph">${ICON[r.ch].replace('<svg','<svg width="17" height="17"')} Original request <span>${CHN[r.ch]}</span></div><div class="src" id="src">${source(r)}</div></section>
+ <section class="pane"><div class="ph"><span style="color:var(--cu);display:flex">${ICON.spark.replace('<svg','<svg width="17" height="17"')}</span> Draft quote <span>${r.lines.length} lines · matched to your catalog and this customer's pricing</span></div>
+ <div class="linewrap"><table class="lines"><thead><tr><th>Item</th><th style="text-align:right">Qty</th><th style="text-align:right">Avail.</th><th style="text-align:right">Unit</th><th style="text-align:right">Total</th><th></th></tr></thead><tbody>
+ ${r.lines.map(l=>{const c=C[l.k],u=unit(r,l),av=avail(l.k),fl=l.f!=='ok'&&!l.done;
+  const chip=fl?(l.f==='stock'?'<span class="chip c-wa">Stock</span>':'<span class="chip c-wa">Check</span>'):(l.done?'<span class="chip c-bl">Confirmed</span>':'');
+  return`<tr class="ln ${S.sel===l.i?'on':''}" data-l="${l.i}"><td><div class="req"><q>${Array.isArray(r.src[l.s])?r.src[l.s].join(' '):r.src[l.s]}</q></div><div class="item"><b>${c[2]}</b><div class="mono" title="${plain(c[0]+' '+c[1])}">${c[0]} ${c[1]}</div></div>${chip?'<div style="margin-top:6px">'+chip+'</div>':''}</td>
+  <td class="num"><input class="qty" type="number" min="0" value="${l.qty}" data-q="${l.i}" aria-label="Quantity" ${r.sent?'disabled':''}><div style="font-size:12px;color:var(--mute);margin-top:3px">${c[3]}</div></td>
+  <td class="num"><span class="av2 ${av>=0&&av<l.qty?'lo':''}">${av<0?'Shop build':av}</span></td><td class="num">${money(u)}</td><td class="num"><b>${money(u*l.qty)}</b></td>
+  <td><button class="x" data-x="${l.i}" aria-label="Remove line" ${r.sent?'disabled':''}>✕</button></td></tr>
+  ${S.sel===l.i?drawer(r,l):''}`}).join('')}
+ </tbody></table></div>
+ <div class="tot"><div><span>Subtotal</span><b>${money(t.sub)}</b></div><div><span>Margin</span><b style="color:${t.mg<22?'var(--wa)':'var(--ok)'}">${t.mg.toFixed(1)}%</b></div><div><span>Tax</span><b>${cu.exempt?'Exempt':money(t.sub*.0725)}</b></div><div class="sp"></div>
+ ${r.sent?'<span class="chip c-mu">Sent '+r.sent+'</span>':`<button class="btn pri" id="ap" ${n?'disabled':''}>${n?'Review '+n+' flagged line'+(n>1?'s':'')+' to approve':'Approve and create quote'}</button>`}</div>
+ </section></div>
+ <p class="note">Click any line to see why Ferrule chose it and where it came from in the request. Sample data.</p></div>`;
+ $('#bk').onclick=()=>{S.open=null;render()};
+ $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);
+ m.querySelectorAll('tr.ln').forEach(tr=>tr.onclick=e=>{if(e.target.closest('input,button'))return;const i=+tr.dataset.l;S.sel=S.sel===i?null:i;render();hi(r)});
+ m.querySelectorAll('.s').forEach(s=>s.onclick=()=>{const l=r.lines.find(x=>x.s===+s.dataset.s);if(l){S.sel=l.i;render();hi(r,true)}});
+ m.querySelectorAll('[data-q]').forEach(inp=>inp.onchange=()=>{const l=r.lines.find(x=>x.i===+inp.dataset.q);l.qty=Math.max(0,+inp.value||0);render();hi(r)});
+ m.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{r.lines=r.lines.filter(x=>x.i!==+b.dataset.x);S.sel=null;render();toast('Line removed')});
+ m.querySelectorAll('[data-alt]').forEach(b=>b.onclick=()=>{const l=r.lines.find(x=>x.i===S.sel);l.k=b.dataset.alt;render();hi(r)});
+ m.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{const l=r.lines.find(x=>x.i===S.sel);l.done=true;const nx=r.lines.find(x=>x.f!=='ok'&&!x.done);S.sel=nx?nx.i:null;render();hi(r);toast(nx?'Confirmed. Next flagged line opened.':'All lines confirmed. Ready to approve.')});
+ const ap=$('#ap');if(ap)ap.onclick=()=>approve(r);
+ hi(r);
+}
+const DIMS={'6204':[47,14],'6205':[52,15],'6206':[62,16],'6308':[90,23]};
+const SEALW={seal2:'2 rubber seals',shield2:'2 metal shields',seal1:'1 rubber seal',shield1:'1 metal shield'};
+function plain(t){const d=decode(t);if(!d)return t;const dm=DIMS[d.base];return `${d.raw}: ${d.bore} mm bore${dm?`, ${dm[0]} mm OD, ${dm[1]} mm wide`:''}, ${SEALW[d.seal]||'open'}${d.c3?', C3 clearance':''}`}
+function spec(r,l){const c=C[l.k];const m=decode(c[0]+' '+c[1]);if(!m)return'';const srcT=r.stamp&&l.s===0?r.stamp:(Array.isArray(r.src[l.s])?r.src[l.s].join(' '):r.src[l.s]);const q=decode(srcT);if(!q)return'';
+ const dq=DIMS[q.base],dm=(c[2].match(/(\d+) x (\d+) x (\d+) mm/)||[]).slice(1).map(Number);
+ const rows=[['Bore',q.bore+' mm',dm[0]?dm[0]+' mm':m.bore+' mm',q.bore===(dm[0]||m.bore)],['Outside diameter',dq?dq[0]+' mm':'from series',dm[1]?dm[1]+' mm':'',dq?dq[0]===dm[1]:q.base===m.base],['Width',dq?dq[1]+' mm':'from series',dm[2]?dm[2]+' mm':'',dq?dq[1]===dm[2]:q.base===m.base],['Seals or shields',SEALW[q.seal]||'not stated',SEALW[m.seal]||'open',!q.seal||q.seal===m.seal],['Clearance',q.c3?'C3':'not stated',m.c3?'C3':'normal',!q.c3||m.c3]];
+ const ok=rows.every(x=>x[3]);
+ return`<div style="margin-bottom:12px"><div style="font-weight:600;margin-bottom:6px">Why this match <span class="chip ${ok?'c-ok':'c-wa'}" style="margin-left:6px">${ok?'Direct equivalent':'Not one to one'}</span></div><table class="tbl" style="background:var(--panel);border:1px solid var(--line);border-radius:8px"><thead><tr><th></th><th>Requested: <span class="mono">${q.raw}</span></th><th>Quoted: <span class="mono">${c[0]} ${c[1]}</span></th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td style="color:${x[3]?'var(--ok)':'var(--wa)'};font-weight:700">${x[3]?'✓':'!'}</td></tr>`).join('')}</tbody></table></div>`}
+function drawer(r,l){const opts=[l.orig,...l.alts.filter(a=>a!==l.orig)];const fl=l.f!=='ok'&&!l.done;
+ return`<tr class="drawer"><td colspan="6"><div class="why">${ICON.spark}<div>${l.n}</div></div>
+ ${opts.length>1?`<div class="alts">${opts.map(k=>`<button class="alt ${l.k===k?'on':''}" data-alt="${k}"><i></i><span><b>${C[k][2]}</b><small class="mono">${C[k][0]} ${C[k][1]}</small><small>${money(r2(C[k][4]*CU[r.cu].m))} · ${avail(k)<0?'built in shop':avail(k)+' in stock'}</small></span></button>`).join('')}</div>`:''}
+ ${spec(r,l)}
+ <div class="stock"><span>Last paid <b>${money(r2(unit(r,l)*.985))}</b> on Oct 14</span><span>Dayton <b>${sk(C[l.k][6])}</b></span><span>Springfield <b>${sk(C[l.k][7])}</b></span><span>List <b>${money(C[l.k][4])}</b></span><span>Cost <b>${money(C[l.k][5])}</b></span><span>Line margin <b>${((unit(r,l)-C[l.k][5])/unit(r,l)*100).toFixed(0)}%</b></span></div>
+ ${fl&&!r.sent?`<button class="btn pri" data-ok="1">${l.f==='stock'?'Use the transfer':'Confirm this match'}</button>`:''}</td></tr>`}
+function hi(r,noScroll){document.querySelectorAll('.s').forEach(s=>s.classList.remove('on'));if(S.sel==null)return;const l=r.lines.find(x=>x.i===S.sel);if(!l)return;const els=document.querySelectorAll(`.s[data-s="${l.s}"]`);els.forEach(e=>e.classList.add('on'));if(els[0]&&!noScroll){const p=$('#src');if(p.scrollHeight>p.clientHeight)els[0].scrollIntoView({block:'nearest',behavior:'smooth'})}}
+function go(d){const i=S.reqs.findIndex(x=>x.id===S.open)+d;const r=S.reqs[i];if(!r)return;if(r.pending){toast('Still reading that one.');return}r.unread=0;S.open=r.id;S.sel=null;render();$('#main').scrollTop=0}
+
+function approve(r){const cu=CU[r.cu],qn='Q-0'+S.q,t=totals(r);
+ const steps=['Checking prices against '+cu.n+' pricing','Checking stock and transfers at Dayton','Creating quote '+qn+' in Prophet 21','Writing the reply to '+r.from.split(' ')[0]];
+ $('#modal').innerHTML=`<div class="mhd"><h3 id="mt">Creating quote</h3></div><div class="mbd"><ul class="steps">${steps.map(s=>`<li><i></i>${s}</li>`).join('')}</ul></div>`;
+ $('#scrim').classList.add('open');
+ const li=[...document.querySelectorAll('.steps li')];let k=0;
+ const tick=()=>{if(k>0)li[k-1].className='done';if(k<li.length){li[k].className='run';k++;setTimeout(tick,650)}else setTimeout(reply,350)};tick();
+ function reply(){const first=r.from.split(' ')[0];
+  const body=`Hi ${first},\n\nQuote ${qn} for ${r.meta.Job} is attached: ${r.lines.length} lines, ${money(t.sub)} before tax.\n\n${r.lines.some(l=>l.f==='stock')?'A few items are coming over from our Springfield branch and will be here in time.\n\n':''}${r.lines.filter(l=>l.alts.length&&l.k!==l.orig).length?'We swapped one item per your notes; it is marked on the quote.\n\n':''}Reply to this email or call me to release it.\n\nThanks,\nDana Ruiz\nBramble & Pike Bearing & Power, Dayton`;
+  $('#modal').innerHTML=`<div class="mhd"><h3 id="mt">Quote ${qn} created</h3><span class="chip c-ok">In Prophet 21</span></div><div class="mbd reply"><div style="color:var(--mute)">Ferrule drafted this reply. Edit anything before it goes.</div>
+  <label for="rto">To</label><input id="rto" value="${r.addr.includes('@')?r.addr:r.addr.replace(/^.*\(/,'(')}">
+  <label for="rsub">Subject</label><input id="rsub" value="Quote ${qn}: ${r.meta.Job}">
+  <label for="rbody">Message</label><textarea id="rbody"></textarea>
+  <div class="att" style="margin:10px 0 0">${ICON.pdf}${qn}.pdf</div></div>
+  <div class="mft"><button class="btn sec" id="later">Save as draft</button><button class="btn pri" id="send">Send reply</button></div>`;
+  $('#rbody').value=body;
+  const done=sent=>{r.sent=qn;S.q++;$('#scrim').classList.remove('open');render();toast(sent?`Reply sent with ${qn}. (Demo: nothing actually left this page.)`:`${qn} saved. Reply kept as a draft.`)};
+  $('#send').onclick=()=>done(true);$('#later').onclick=()=>done(false)}
+}
+
+function reorder(m){
+ m.innerHTML=`<div class="wrap"><h1>Reorder for Dayton</h1><p class="sub">Ferrule checks stock, open orders and what is selling every morning, then drafts the POs. You approve.</p>
+ <div class="kpis"><div class="kpi"><span>Items below minimum</span><b>${S.ro.reduce((a,g)=>a+g.items.filter(x=>x.oh<x.min).length,0)}</b><small class="a">#40 chain runs out in about 4 days</small></div>
+ <div class="kpi"><span>Draft POs</span><b>${S.ro.filter(g=>!g.po).length}</b><small>${S.ro.filter(g=>g.po).length} sent today</small></div>
+ <div class="kpi"><span>Draft PO value</span><b id="rov"></b><small>at your vendor costs</small></div></div>
+ <div class="vgrid">${S.ro.map((g,gi)=>{const tot=g.items.reduce((a,x)=>a+(x.on?x.qty*C[x.k][5]:0),0);return`<section class="card"><div class="vh"><h3>${g.v}</h3><span style="color:var(--mute);font-size:13px">Lead time ${g.lead}</span><b class="num">${money(tot)}</b>${g.po?`<span class="chip c-ok">${g.po} sent</span>`:`<button class="btn pri" data-po="${gi}">Approve PO</button>`}</div>
+ <div class="scroll" style="overflow-x:auto"><table class="tbl"><thead><tr><th></th><th>Item</th><th class="num">On hand</th><th class="num">Min</th><th class="num">Sold 30 days</th><th class="num">Order</th></tr></thead><tbody>
+ ${g.items.map((x,xi)=>`<tr><td><input type="checkbox" class="cb" data-c="${gi}.${xi}" ${x.on?'checked':''} ${g.po?'disabled':''} aria-label="Include"></td><td><b>${C[x.k][2]}</b><div class="mono" style="color:var(--mute)">${C[x.k][0]} ${C[x.k][1]}</div><div class="rs">${x.why}</div></td><td class="num" style="${x.oh<x.min?'color:var(--wa);font-weight:600':''}">${x.oh}</td><td class="num">${x.min}</td><td class="num">${x.d30}</td><td class="num"><input class="qty" type="number" min="0" value="${x.qty}" data-rq="${gi}.${xi}" ${g.po?'disabled':''} aria-label="Order quantity"></td></tr>`).join('')}
+ </tbody></table></div></section>`}).join('')}</div><p class="note">Sample data. Forecast reasons are illustrative.</p></div>`;
+ $('#rov').textContent=money0(S.ro.filter(g=>!g.po).reduce((a,g)=>a+g.items.reduce((b,x)=>b+(x.on?x.qty*C[x.k][5]:0),0),0));
+ const at=s=>{const[a,b]=s.split('.');return S.ro[a].items[b]};
+ m.querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{at(c.dataset.c).on=c.checked;render()});
+ m.querySelectorAll('[data-rq]').forEach(c=>c.onchange=()=>{const x=at(c.dataset.rq);x.qty=Math.max(0,+c.value||0);x.on=x.qty>0;render()});
+ m.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>{const g=S.ro[+b.dataset.po];g.po='PO-'+S.po++;render();toast(`${g.po} created in Prophet 21 for ${g.v}.`)});
+}
+
+function insights(m){
+ const all=S.reqs.filter(r=>!r.pending);const lines=all.reduce((a,r)=>a+r.lines.length,0);const clean=all.reduce((a,r)=>a+r.lines.filter(l=>l.f==='ok').length,0);
+ const byCh={};S.reqs.forEach(r=>byCh[r.ch]=(byCh[r.ch]||0)+1);const mx=Math.max(...Object.values(byCh));
+ const learned=[['2RS / LLU / DDU','two rubber seals (SKF / NTN / NSK codes)'],['ZZ','two metal shields (SKF writes 2Z)'],['C3','looser internal clearance'],['UCP207-20','1-1/4 in. bore (bore in sixteenths)'],['-08','1/2 in. hose or fitting (dash size in sixteenths)'],['B48','B section V-belt, 48 in. inside'],['40B15','#40 chain sprocket, B hub, 15 teeth'],['master link','connecting link']];
+ m.innerHTML=`<div class="wrap"><h1>This week at Dayton</h1><p class="sub">How fast quotes go out and what Ferrule is learning about your customers.</p>
+ <div class="kpis"><div class="kpi"><span>Median time to draft</span><b>52 sec</b><small class="g">from request received to draft quote</small></div>
+ <div class="kpi"><span>Lines matched with no edits</span><b>${Math.round(clean/lines*100)}%</b><small>${clean} of ${lines} lines today</small></div>
+ <div class="kpi"><span>Quotes sent today</span><b>${S.reqs.filter(r=>r.sent).length}</b><small>${S.reqs.filter(r=>!r.sent).length} still open</small></div>
+ <div class="kpi"><span>Rep time back this week</span><b>11.5 hrs</b><small>estimated, at 6 min saved per line</small></div></div>
+ <div class="ins"><section class="card" style="padding:16px 18px"><h3 style="margin:0 0 10px;font-size:15px">Today's requests by channel</h3>${Object.entries(byCh).map(([k,v])=>`<div class="hb"><span>${CHN[k]}</span><div class="t"><i style="width:${v/mx*100}%"></i></div><span class="num">${v}</span></div>`).join('')}<p class="rs" style="margin-top:10px">Only one request arrived in a format your ERP could import on its own.</p></section>
+ <section class="card" style="padding:16px 18px"><h3 style="margin:0 0 6px;font-size:15px">Shorthand Ferrule learned this week</h3><table class="tbl"><thead><tr><th>Customer wrote</th><th>Ferrule now reads it as</th></tr></thead><tbody>${learned.map(([a,b])=>`<tr><td class="mono">${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></section></div>
+ <p class="note">Sample data. Weekly figures are illustrative.</p></div>`;
+}
+
+document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;S.open=null;render();$('#main').scrollTop=0});
+$('#branch').onchange=render;
+$('#askb').onclick=()=>askOpen(!$('#ask').classList.contains('open'));$('#askx').onclick=()=>askOpen(false);
+$('#af').onsubmit=e=>{e.preventDefault();const v=$('#aq').value;$('#aq').value='';askSend(v)};
+$('#sugg').onclick=e=>{const b=e.target.closest('button');if(b)askSend(b.textContent)};
+$('#reset').onclick=()=>{boot();toast('Demo reset to its starting state.')};
+$('#scrim').onclick=e=>{if(e.target.id==='scrim'&&!$('.steps'))$('#scrim').classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#scrim').classList.contains('open')&&!$('.steps'))$('#scrim').classList.remove('open');else askOpen(false)}});
+let pt;
+function boot(){clearTimeout(pt);$('#scrim').classList.remove('open');S=fresh();render();pt=setTimeout(()=>{const r=S.reqs.find(x=>x.pending);if(r){r.pending=0;render();toast('New: Delgado voicemail read and drafted, 3 lines.')}},4500)}
+boot();
+}
+</script></body></html>
