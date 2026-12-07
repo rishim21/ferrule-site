@@ -147,6 +147,94 @@ h3{font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .frame{border:1px solid var(--rule2);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(20,21,23,.04),0 24px 48px -20px rgba(20,21,23,.18);height:min(780px,82vh)}
 .frame iframe{width:100%;height:100%;border:0;display:block}
 .mobdemo{display:none}
+/* agents */
+.ag{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,7.4fr);gap:32px 56px;align-items:start}
+.acc{border-top:1px solid var(--ink)}
+.ai{border-bottom:1px solid var(--rule)}
+.ah2{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) 30px;align-items:center;padding:18px 0;cursor:pointer}
+.ah2:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.ah2 i{font:500 12.5px "IBM Plex Mono",monospace;font-style:normal;color:var(--cu)}
+.ah2 span{font-size:20px;font-weight:500;letter-spacing:-.02em;color:var(--ink2);transition:font-size .25s}
+.ai.on .ah2 span{font-size:26px;font-weight:600;color:var(--ink)}
+.pl{width:28px;height:28px;border:1px solid var(--rule2);border-radius:50%;position:relative}
+.pl::before,.pl::after{content:"";position:absolute;left:8px;right:8px;top:13px;height:1.5px;background:var(--mute)}
+.pl::after{transform:rotate(90deg);transition:transform .25s}
+.ai.on .pl{opacity:0}
+.ab2{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.ab2>*{overflow:hidden}
+.ai.on .ab2{grid-template-rows:1fr}
+.ab2 p{padding:0 0 0 40px;color:var(--mute);font-size:16px;line-height:1.55;margin:0}
+.ab2 p strong{color:var(--ink);font-weight:600}
+.ab2 a{display:none;margin:12px 0 22px 40px;color:var(--cu);font-weight:500;text-decoration:none}
+.ai.on .ab2 a{display:inline-block}
+.ab2 div,.ab2{min-height:0}
+.stage-w{position:sticky;top:88px}
+.stage{position:relative;height:470px;border-radius:16px;border:1px solid var(--rule);background:#eeebe4 repeating-linear-gradient(to bottom,transparent 0 35px,rgba(20,21,23,.05) 35px 36px);overflow:hidden}
+.sc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:28px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.sc.on{opacity:1;visibility:visible;transition:opacity .35s}
+.sc .a{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;transition-delay:calc(var(--d,0)*1s)}
+.sc.go .a{opacity:1;transform:none}
+.cd{background:#fff;border:1px solid #e3dfd6;border-radius:12px;box-shadow:0 1px 2px rgba(20,21,23,.04),0 18px 36px -18px rgba(20,21,23,.22);padding:16px;font-size:13px;position:relative}
+.cin2{width:min(240px,40%)}.cq{width:min(300px,48%)}.cq.wide{width:min(470px,94%)}
+.who2{display:flex;gap:9px;align-items:center}.who2 b{display:block;font-size:13px}.who2 small{display:block;color:var(--mute);font-size:11.5px}
+.avs{width:28px;height:28px;border-radius:50%;background:var(--paper);border:1px solid var(--rule);display:grid;place-items:center;font:600 10.5px Inter,sans-serif;color:var(--mute);flex:none}
+.tm{margin-left:auto;font:500 11px "IBM Plex Mono",monospace;color:var(--mute)}
+.sj{font-weight:600;margin:12px 0 10px}
+.chips2{display:grid;gap:6px;background:#f2efe9;border-radius:8px;padding:8px}
+.chips2 span{font:500 11.5px "IBM Plex Mono",monospace;background:#fff;border:1px solid #e3dfd6;border-radius:5px;padding:5px 8px;color:var(--ink2)}
+.arr{font:400 18px "IBM Plex Mono",monospace;color:var(--mute)}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--mute);margin-bottom:8px}
+.pill2{font:500 10.5px "IBM Plex Mono",monospace;border:1px solid #e8d9c6;background:#fbf3ea;color:var(--warn);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.pill2.g{border-color:#d3e4d8;background:#ecf3ee;color:var(--ok)}.pill2.r{border-color:#f1d2cd;background:#fbecea;color:#b42318}
+.qn{display:block;font-size:14.5px}.mu2{color:var(--mute);font-size:11.5px}
+.ql2{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #e3dfd6;font-variant-numeric:tabular-nums}
+.ql2 b{display:block;font-weight:600;font-size:12.5px}.ql2 small{color:var(--mute);font-size:11px}
+.qt2{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--ink);margin-top:8px;padding-top:9px}
+.qt2 span{font-size:12px;color:var(--mute)}.qt2 b{font-size:20px;letter-spacing:-.02em}
+.ok2{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ok2 span{font-size:11px;border:1px solid #e3dfd6;border-radius:999px;padding:3px 9px 3px 22px;position:relative;color:var(--ink2)}
+.ok2 span::before{content:"";position:absolute;left:8px;top:7px;width:7px;height:4px;border:solid var(--ok);border-width:0 0 1.5px 1.5px;transform:rotate(-45deg)}
+.mk{position:absolute;right:-12px;top:-12px;width:30px;height:30px;border-radius:50%;background:var(--ink);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.mk::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 7h11l-2 10h-7z' fill='none' stroke='%23f0925f' stroke-width='2.2'/%3E%3Cpath d='M4 12h16' stroke='%23f0925f' stroke-width='2.2'/%3E%3C/svg%3E") center/16px no-repeat}
+.sc.go .mk{animation:hop .5s ease calc(var(--d)*1s + .1s) both}
+@keyframes hop{0%{transform:scale(.4) translateY(10px)}60%{transform:scale(1.1) translateY(-4px)}100%{transform:none}}
+.lab2{display:block;font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.big2{display:block;font-size:15px;margin-bottom:12px}
+.seg2{display:flex;gap:4px;font:600 22px "IBM Plex Mono",monospace;margin-bottom:10px}.seg2 span{border-bottom:3px solid var(--c);padding:0 2px 5px}
+.ck2{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #efece6;font-size:12.5px}
+.ck2 span:first-child{color:var(--mute)}.ck2 span:nth-child(2){font:500 12px "IBM Plex Mono",monospace}
+.ck2 i,.ck3::before{width:16px;height:16px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.6-4.8' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E") center/16px}
+.ph3{position:relative;margin-top:10px;border-radius:8px;overflow:hidden;aspect-ratio:200/130}
+.ph3 svg,.ph3 img{display:block;width:100%;height:100%;object-fit:cover}.ph3 img{position:absolute;inset:0}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:#ffd23f;box-shadow:0 0 12px 3px rgba(255,210,63,.6);opacity:0}
+.sc.go .scan{animation:scan 1.4s ease-in-out .3s 1 both}
+@keyframes scan{0%{top:0;opacity:1}90%{top:100%;opacity:1}100%{top:100%;opacity:0}}
+.hl3{position:absolute;left:50%;bottom:8px;transform:translateX(-50%)!important;background:#ffe08a;color:#1a1400;font:600 11px "IBM Plex Mono",monospace;padding:3px 7px;border-radius:4px;white-space:nowrap}
+.sc:not(.go) .hl3{opacity:0}
+.wv{display:flex;align-items:center;gap:2px;height:30px;margin:12px 0 8px}.wv i{flex:1;background:#c9c4ba;border-radius:2px}
+.tr2{margin:0;line-height:1.55;color:var(--ink2)}.tr2 mark{background:#ffe08a;color:#1a1400;padding:0 2px;border-radius:2px}
+.sc:not(.go) .tr2 mark{background:transparent}
+.tr2 mark.a{opacity:1;transform:none;transition:background .4s calc(var(--d)*1s)}
+.hs2{display:block;width:100%;margin:2px 0 6px}
+.ld2{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;gap:12px;align-items:center;padding:10px 0 10px 10px;border-bottom:1px solid #efece6;position:relative}
+.ld2.hot::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:#b42318}
+.ld2 b{display:block;font-size:13px}.ld2 small{color:var(--mute);font-size:11.5px}
+.stk2{font:500 10.5px "IBM Plex Mono",monospace;color:var(--mute);white-space:nowrap}
+.tm2{font:600 14px "IBM Plex Mono",monospace;text-align:right;font-variant-numeric:tabular-nums}.ld2.hot .tm2{color:#b42318}
+.bub2{margin-left:auto;width:max-content;max-width:90%;background:var(--ink);color:#fff;border-radius:10px;padding:8px 13px;font-weight:500;margin-bottom:12px}
+.an2{border:1px solid #e3dfd6;border-radius:9px;padding:10px 12px;display:grid;gap:7px}
+.ck3{display:flex;gap:8px;align-items:center;font-weight:600;font-size:12.5px}.ck3::before{content:"";flex:none}.ck3 em{font-style:normal;font-weight:400;color:var(--mute)}
+.tb2{border:1px solid #e3dfd6;border-radius:9px;margin-top:10px;overflow:hidden}
+.tb2 div{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;padding:8px 12px;border-bottom:1px solid #efece6;font-size:12.5px}.tb2 div:last-child{border-bottom:0}
+.tb2 .mono{font-size:11.5px;font-weight:600}
+.src3{display:block;margin-top:8px;font:500 10.5px "IBM Plex Mono",monospace;color:var(--mute)}
+.caps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;min-height:34px}
+.caps span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule2);background:var(--white);border-radius:999px;padding:6px 14px 6px 12px;font-size:14px;animation:capin .4s ease both}
+.caps span::before{content:"";width:8px;height:4.5px;border:solid var(--ok);border-width:0 0 1.8px 1.8px;transform:rotate(-45deg) translateY(-1px)}
+@keyframes capin{from{opacity:0;transform:translateY(4px)}}
+@media(max-width:900px){.ag{grid-template-columns:minmax(0,1fr)}.stage-w{order:-1;position:static}}
+@media(max-width:600px){.stage{height:auto;min-height:640px}.sc{flex-direction:column;justify-content:flex-start;padding:18px;position:absolute}.sc.on{position:relative}.cin2,.cq{width:100%}.arr{transform:rotate(90deg)!important}.ah2 span{font-size:18px}.ai.on .ah2 span{font-size:22px}.mk{right:-6px}}
+@media(prefers-reduced-motion:reduce){.sc .a{transition:none!important;transform:none!important;opacity:1!important}.scan{display:none}.sc.go .mk{animation:none}}
 /* commitments */
 .cm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;border-top:1px solid var(--ink)}
 .cm>div{padding:20px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px}
@@ -245,7 +333,7 @@ footer a:hover{color:#fff}
 </style></head><body>
 <header class="nav"><div class="in">
 <a class="logo" href="#top" aria-label="Ferrule home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#b4532a"/><path d="M9 10h14l-2.5 12h-9z" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M6 16h20" stroke="#fff" stroke-width="2.6"/></svg>Ferrule</a>
-<nav class="links" aria-label="Sections"><a href="#how">How it works</a><a href="#interchange">Interchange</a><a href="demo/">Demo</a><a href="#security">Your data</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<nav class="links" aria-label="Sections"><a href="#agents">Agents</a><a href="#how">How it works</a><a href="#interchange">Interchange</a><a href="demo/">Demo</a><a href="#security">Your data</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
 <a class="btn dk" href="#book" data-book>Book a demo</a>
 </div></header>
 
@@ -284,8 +372,66 @@ footer a:hover{color:#fff}
 <div class="prow"><span class="n">03</span><h3>It shows up in six different formats</h3><p>Emails, faxed requisitions, POs in the customer's own part numbers, spreadsheets, texts and voicemails. Ferrule puts them in one queue, already read.</p><div class="ex">TSC-BRG-0204 "BEARING 20MM SEALED"<br><span class="to">&rarr;</span> <b>SKF 6204-2RSH</b></div></div>
 </div></div></section>
 
+<section class="sec" id="agents"><div class="in">
+<div class="sh"><div><p class="lab"><b>02</b> Agents at the counter</p><h2>Six agents that work the counter with your reps</h2></div><p class="lead">Each one handles a job your inside team does by hand today and leaves the decision to a person. Shown here with sample data.</p></div>
+<div class="ag">
+<div class="acc" id="acc">
+<div class="ai on" data-a="0"><button class="ah2" aria-expanded="true"><i>01</i><span>Quote desk</span><b class="pl"></b></button><div class="ab2"><p><strong>Every RFQ, drafted.</strong> Reads emails, faxes, PDFs and texts, pulls out the lines, and builds a priced draft quote with that customer's pricing and your stock.</p><a href="demo/#inbox">See it in the demo &rarr;</a></div></div>
+<div class="ai" data-a="1"><button class="ah2" aria-expanded="false"><i>02</i><span>Interchange</span><b class="pl"></b></button><div class="ab2"><p><strong>The brand you stock, checked.</strong> Matches a requested maker's part to one you carry and checks bore, OD, width, seals and clearance before calling it equivalent.</p><a href="demo/#ask">Ask it a part number &rarr;</a></div></div>
+<div class="ai" data-a="2"><button class="ah2" aria-expanded="false"><i>03</i><span>Photo ID</span><b class="pl"></b></button><div class="ab2"><p><strong>A photo becomes a part number.</strong> Reads the stamping off a worn bearing or a nameplate, matches it, and asks when the photo is too worn to be sure.</p><a href="demo/#inbox">See it in the demo &rarr;</a></div></div>
+<div class="ai" data-a="3"><button class="ah2" aria-expanded="false"><i>04</i><span>Hose builder</span><b class="pl"></b></button><div class="ab2"><p><strong>A spoken spec becomes a work order.</strong> Turns "half inch two-wire, JIC both ends" into hose, fittings, cut length, crimp spec and price for your hose shop.</p><a href="demo/#hose">Build a hose &rarr;</a></div></div>
+<div class="ai" data-a="4"><button class="ah2" aria-expanded="false"><i>05</i><span>Line-down queue</span><b class="pl"></b></button><div class="ab2"><p><strong>Stopped equipment goes first.</strong> Spots "line down" in any message, pins it to the top with a clock, and shows stock at every branch.</p><a href="demo/#linedown">Open the queue &rarr;</a></div></div>
+<div class="ai" data-a="5"><button class="ah2" aria-expanded="false"><i>06</i><span>Ask Ferrule</span><b class="pl"></b></button><div class="ab2"><p><strong>Questions answered from your data.</strong> Ask about a part, a customer or a quote and get an answer with the steps it took and where the numbers came from.</p><a href="demo/#ask">Ask a question &rarr;</a></div></div>
+</div>
+<div class="stage-w"><div class="stage" id="stage" aria-hidden="true">
+<!-- 1 quote desk -->
+<div class="sc on" data-s="0"><div class="cd cin2 a" style="--d:0"><div class="who2"><span class="avs">TB</span><div><b>Tom Becker</b><small>Hollow Creek Foods</small></div><span class="tm">9:12 AM</span></div><p class="sj">Line 2 PM parts, need by Weds</p><div class="chips2"><span class="a" style="--d:.15">6205 2RS C3 &ndash; qty 10</span><span class="a" style="--d:.25">UCP207-20 x2</span><span class="a" style="--d:.35">B48 belts x4</span></div></div>
+<span class="arr a" style="--d:.7">&rarr;</span>
+<div class="cd cq a" style="--d:.9"><div class="qh"><span class="mono">Q-0284113</span><span class="pill2">Draft</span></div><b class="qn">Hollow Creek Foods</b><small class="mu2">Plant MRO contract &middot; Dayton</small>
+<div class="ql2 a" style="--d:1.5"><span><b>SKF 6205-2RSH/C3</b><small>qty 10</small></span><span>$115.40</span></div>
+<div class="ql2 a" style="--d:2.0"><span><b>AMI UCP207-20</b><small>qty 2</small></span><span>$74.88</span></div>
+<div class="ql2 a" style="--d:2.5"><span><b>Gates B48</b><small>qty 4</small></span><span>$67.08</span></div>
+<div class="qt2 a" style="--d:3.0"><span>Total &middot; 3 lines</span><b data-count="257.36">$257.36</b></div>
+<div class="ok2 a" style="--d:3.4"><span>Customer price</span><span>Margin floor ok</span></div><span class="mk a" style="--d:3.6"></span></div></div>
+<!-- 2 interchange -->
+<div class="sc" data-s="1"><div class="cd cin2 a" style="--d:0"><small class="lab2">Requested</small><b class="big2 mono">NTN 6308LLU/2AS C3</b><div class="seg2"><span class="a" style="--d:.3;--c:#b4532a">63</span><span class="a" style="--d:.45;--c:#2f5873">08</span><span class="a" style="--d:.6;--c:#5f6b2e">LLU</span><span class="a" style="--d:.75;--c:#a8770c">C3</span></div><small class="mu2 a" style="--d:.9">Out at Dayton</small></div>
+<span class="arr a" style="--d:1">&rarr;</span>
+<div class="cd cq a" style="--d:1.1"><div class="qh"><span class="mono">SKF 6308-2RS1/C3</span><span class="pill2 g a" style="--d:3.4">Direct equivalent</span></div>
+<div class="ck2 a" style="--d:1.6"><span>Bore</span><span>40 mm</span><i></i></div><div class="ck2 a" style="--d:1.95"><span>Outside diameter</span><span>90 mm</span><i></i></div><div class="ck2 a" style="--d:2.3"><span>Width</span><span>23 mm</span><i></i></div><div class="ck2 a" style="--d:2.65"><span>Seals</span><span>LLU = 2RS1</span><i></i></div><div class="ck2 a" style="--d:3.0"><span>Clearance</span><span>C3</span><i></i></div>
+<small class="mu2 a" style="--d:3.4;display:block;margin-top:10px">26 on the shelf, bin D-14</small><span class="mk a" style="--d:3.6"></span></div></div>
+<!-- 3 photo -->
+<div class="sc" data-s="2"><div class="cd cin2 a" style="--d:0"><div class="who2"><span class="avs">KW</span><div><b>Kevin Walsh</b><small>Text message</small></div><span class="tm">10:05 AM</span></div>
+<div class="ph3"><img data-src="assets/bearing.jpg" alt="" onerror="this.remove()"><svg viewBox="0 0 200 130"><rect width="200" height="130" fill="#4a443d"/><circle cx="100" cy="66" r="54" fill="#a9afb6"/><circle cx="100" cy="66" r="38" fill="#2f3338"/><circle cx="100" cy="66" r="24" fill="#a9afb6"/><circle cx="100" cy="66" r="13" fill="#4a443d"/><path id="arc2" d="M54 66a46 46 0 1 1 92 0" fill="none"/><text font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#2a2e33" letter-spacing="1.2"><textPath href="#arc2" startOffset="50%" text-anchor="middle">NTN 6308LLU C3</textPath></text></svg><span class="scan"></span><span class="hl3 a" style="--d:1.6">NTN 6308LLU C3</span></div>
+<p class="sj" style="margin:8px 0 0;font-weight:400">need 4 of these asap, line 3 is down</p></div>
+<span class="arr a" style="--d:1.9">&rarr;</span>
+<div class="cd cq a" style="--d:2.1"><div class="qh"><span class="mono">Read from photo</span><span class="pill2 g a" style="--d:3.2">Matched</span></div><b class="qn mono" style="font-size:15px">NTN 6308LLU C3</b>
+<div class="ck2 a" style="--d:2.5"><span>Stamping legible</span><span>4 of 4 marks</span><i></i></div><div class="ck2 a" style="--d:2.8"><span>Quote as</span><span>SKF 6308-2RS1/C3</span><i></i></div>
+<div class="ql2 a" style="--d:3.1"><span><b>4 &times; SKF 6308-2RS1/C3</b><small>26 at Dayton</small></span><span>$121.60</span></div><span class="mk a" style="--d:3.4"></span></div></div>
+<!-- 4 hose -->
+<div class="sc" data-s="3"><div class="cd cin2 a" style="--d:0"><div class="who2"><span class="avs">RD</span><div><b>Ray Delgado</b><small>Voicemail &middot; 0:41</small></div></div><div class="wv"><i style="height:50%"></i><i style="height:58%"></i><i style="height:33%"></i><i style="height:70%"></i><i style="height:81%"></i><i style="height:39%"></i><i style="height:31%"></i><i style="height:28%"></i><i style="height:22%"></i><i style="height:71%"></i><i style="height:90%"></i><i style="height:57%"></i><i style="height:27%"></i><i style="height:48%"></i><i style="height:86%"></i><i style="height:88%"></i><i style="height:66%"></i><i style="height:55%"></i><i style="height:42%"></i><i style="height:33%"></i><i style="height:53%"></i><i style="height:47%"></i><i style="height:23%"></i><i style="height:53%"></i><i style="height:54%"></i><i style="height:44%"></i><i style="height:41%"></i><i style="height:59%"></i><i style="height:57%"></i><i style="height:100%"></i><i style="height:67%"></i><i style="height:31%"></i><i style="height:97%"></i><i style="height:63%"></i><i style="height:69%"></i><i style="height:84%"></i><i style="height:51%"></i><i style="height:42%"></i><i style="height:51%"></i><i style="height:80%"></i></div><p class="tr2">&ldquo;three <mark class="a" style="--d:.6">half inch two-wire</mark> hoses, <mark class="a" style="--d:.8">thirty-six inches</mark>, <mark class="a" style="--d:1">JIC female both ends</mark>&rdquo;</p></div>
+<span class="arr a" style="--d:1.3">&rarr;</span>
+<div class="cd cq a" style="--d:1.5"><div class="qh"><span class="mono">HA-H2W-08-36-JF-JF</span><span class="pill2 a" style="--d:3.3">WO-5121</span></div>
+<svg class="hs2 a" style="--d:1.8" viewBox="0 0 260 30"><rect x="6" y="9" width="22" height="12" rx="2" fill="#9aa0a7"/><rect x="232" y="9" width="22" height="12" rx="2" fill="#9aa0a7"/><path d="M28 15H232" stroke="#202327" stroke-width="9"/></svg>
+<div class="ql2 a" style="--d:2.1"><span><b>Hose -08, 2-wire</b><small>2.8 ft</small></span><span>$12.32</span></div><div class="ql2 a" style="--d:2.4"><span><b>JIC female swivel -08</b><small>2 ends</small></span><span>$10.80</span></div>
+<div class="ck2 a" style="--d:2.7"><span>Crimp diameter</span><span>0.960 in.</span><i></i></div><div class="ck2 a" style="--d:3.0"><span>Ready at the counter</span><span>1:40 PM</span><i></i></div><span class="mk a" style="--d:3.4"></span></div></div>
+<!-- 5 line down -->
+<div class="sc" data-s="4"><div class="cd cq wide a" style="--d:0"><div class="qh"><span class="mono">Line-down queue</span><span class="pill2 r a" style="--d:.2">3 down</span></div>
+<div class="ld2 a hot" style="--d:.4"><span><b>River Valley Packaging</b><small>Line 3 case packer &middot; 4 &times; SKF 6308-2RS1/C3</small></span><span class="stk2">DAY 26 &middot; SPR 10</span><span class="tm2" data-tick="372">6:12</span></div>
+<div class="ld2 a" style="--d:.7"><span><b>Hollow Creek Foods</b><small>Line 4 infeed &middot; 2 &times; UCF205-16</small></span><span class="stk2">DAY 40 &middot; SPR 25</span><span class="tm2" data-tick="204">3:24</span></div>
+<div class="ld2 a" style="--d:1.0"><span><b>Delgado Equipment</b><small>Burst hose, at the counter &middot; HA -08</small></span><span class="stk2">Hose shop</span><span class="tm2" data-tick="66">1:06</span></div>
+<div class="ok2 a" style="--d:2.4"><span>Pick ticket printed for River Valley</span></div><span class="mk a" style="--d:2.6"></span></div></div>
+<!-- 6 ask -->
+<div class="sc" data-s="5"><div class="cd cq wide a" style="--d:0"><div class="bub2">Which quotes should I chase?</div>
+<div class="an2"><small class="lab2">Analysis</small><div class="ck3 a" style="--d:.6">Read quotes sent <em>last 14 days</em></div><div class="ck3 a" style="--d:1.0">Checked for replies <em>email and quote views</em></div><div class="ck3 a" style="--d:1.4">Ranked by value <em>open quotes only</em></div></div>
+<div class="tb2 a" style="--d:1.9"><div><span class="mono">Q-0284090</span><span>Tri-State Conveyor</span><b>$14,880</b></div><div><span class="mono">Q-0284071</span><span>Hollow Creek Foods</span><b>$3,184</b></div><div><span class="mono">Q-0284088</span><span>Big Pine Lumber</span><b>$1,912</b></div></div>
+<small class="src3 a" style="--d:2.4">Quote history and email, last 14 days</small><span class="mk a" style="--d:2.6"></span></div></div>
+</div>
+<div class="caps" id="caps"></div></div>
+</div></div></section>
+
+
 <section class="sec" id="how"><div class="in">
-<div class="sh"><div><p class="lab"><b>02</b> How it works</p><h2>From request to approved quote in four steps</h2></div><p class="lead">Ferrule sits between your quotes inbox and your ERP. Nothing reaches a customer or your system until one of your people approves it.</p></div>
+<div class="sh"><div><p class="lab"><b>03</b> How it works</p><h2>From request to approved quote in four steps</h2></div><p class="lead">Ferrule sits between your quotes inbox and your ERP. Nothing reaches a customer or your system until one of your people approves it.</p></div>
 <div class="steps">
 <div class="st"><span class="n">01</span><h3>Read</h3><p>Pulls items, quantities, job, PO number and need-by date out of every request, in whatever format it came in.</p><div class="ex">"need 4 of these asap" + photo<br><span class="to">&rarr;</span> <b>4 &times; NTN 6308LLU C3</b></div></div>
 <div class="st"><span class="n">02</span><h3>Decode and match</h3><p>Breaks each part number into what it means, then matches it to your catalog, the customer's part numbers and your interchange data.</p><div class="ex">LLU = two rubber seals<br><span class="to">&rarr;</span> <b>SKF 6308-2RS1/C3</b></div></div>
@@ -296,7 +442,7 @@ footer a:hover{color:#fff}
 </div></section>
 
 <section class="sec" id="interchange"><div class="in split">
-<div><p class="lab"><b>03</b> Interchange</p><h2 style="margin-top:20px">It reads every maker's suffixes</h2><p class="lead" style="margin-top:18px">The same bearing has a different name at every manufacturer. Ferrule knows the codes, learns your own cross-reference sheet, and shows its reasoning on every line, so reps can check it and new hires learn from it.</p>
+<div><p class="lab"><b>04</b> Interchange</p><h2 style="margin-top:20px">It reads every maker's suffixes</h2><p class="lead" style="margin-top:18px">The same bearing has a different name at every manufacturer. Ferrule knows the codes, learns your own cross-reference sheet, and shows its reasoning on every line, so reps can check it and new hires learn from it.</p>
 <div class="cats">
 <div><h3>Bearings, mounted units, seals</h3><p>Series, bore codes, seals and shields, clearance, cage and grease suffixes.</p></div>
 <div><h3>Power transmission</h3><p>Belt sections and lengths, chain pitch, sprocket teeth and hubs, taper bushings, couplings, reducer ratios.</p></div>
@@ -312,7 +458,7 @@ footer a:hover{color:#fff}
 </div></section>
 
 <section class="sec" id="demo"><div class="in">
-<div class="sh"><div><p class="lab"><b>04</b> Live demo</p><h2>Click through a full morning at the counter</h2></div><p class="lead">Six requests for a fictional two-branch distributor: a shutdown email, an OEM's PO in their own part numbers, a photo of a worn bearing, hoses by voicemail, a sawmill's fax and a water department's spreadsheet. Approve them, swap matches, chase quotes, or ask Ferrule a question.</p></div>
+<div class="sh"><div><p class="lab"><b>05</b> Live demo</p><h2>Click through a full morning at the counter</h2></div><p class="lead">Six requests for a fictional two-branch distributor: a shutdown email, an OEM's PO in their own part numbers, a photo of a worn bearing, hoses by voicemail, a sawmill's fax and a water department's spreadsheet. Approve them, swap matches, chase quotes, or ask Ferrule a question.</p></div>
 <div class="live"><p class="lab livel"><i></i>Live demo &middot; click around</p><div class="frame"><iframe src="demo/" title="Ferrule live demo" loading="lazy"></iframe></div></div>
 <div class="mobdemo"><div class="inbox" aria-label="Quote inbox preview">
 <div class="bar">Quote inbox<span>Dayton branch</span></div>
@@ -326,7 +472,7 @@ footer a:hover{color:#fff}
 </div></section>
 
 <section class="sec" id="security"><div class="in">
-<div class="sh"><div><p class="lab"><b>05</b> Your data</p><h2>Your prices and customers stay yours</h2></div><p class="lead">Price sheets and customer lists are the business. These are the terms we put in every pilot agreement, and where each one stands today.</p></div>
+<div class="sh"><div><p class="lab"><b>06</b> Your data</p><h2>Your prices and customers stay yours</h2></div><p class="lead">Price sheets and customer lists are the business. These are the terms we put in every pilot agreement, and where each one stands today.</p></div>
 <div class="cm">
 <div><span class="pill">In place</span><span><h3>A person approves every quote</h3><p>Nothing is sent to a customer or written to your ERP until one of your people approves it.</p></span></div>
 <div><span class="pill">In place</span><span><h3>Read-only pilots</h3><p>Pilots run on a copy of your catalog and price file. Nothing is written back to your systems.</p></span></div>
@@ -337,7 +483,7 @@ footer a:hover{color:#fff}
 </div></div></section>
 
 <section class="sec" id="roi"><div class="in roi">
-<div><p class="lab"><b>06</b> The math</p><h2 style="margin-top:20px">What it's worth at your counter</h2><p class="lead" style="margin-top:18px">Move the sliders to match your team. This counts rep time only, not the orders you win by answering first.</p>
+<div><p class="lab"><b>07</b> The math</p><h2 style="margin-top:20px">What it's worth at your counter</h2><p class="lead" style="margin-top:18px">Move the sliders to match your team. This counts rep time only, not the orders you win by answering first.</p>
 <div class="sl">
 <div><label for="r1">Inside reps quoting <output id="o1"></output></label><input type="range" id="r1" min="1" max="20" value="3"></div>
 <div><label for="r2">Quote lines per rep per day <output id="o2"></output></label><input type="range" id="r2" min="10" max="200" step="5" value="60"></div>
@@ -350,7 +496,7 @@ footer a:hover{color:#fff}
 </div></section>
 
 <section class="sec" id="pricing"><div class="in">
-<div class="sh"><div><p class="lab"><b>07</b> Pricing</p><h2>Priced per location, not per seat</h2></div><p class="lead">Every rep, counter person and buyer gets access. If Ferrule doesn't pay for itself in rep hours during the pilot, you walk away.</p></div>
+<div class="sh"><div><p class="lab"><b>08</b> Pricing</p><h2>Priced per location, not per seat</h2></div><p class="lead">Every rep, counter person and buyer gets access. If Ferrule doesn't pay for itself in rep hours during the pilot, you walk away.</p></div>
 <div class="scroll"><table class="pt">
 <thead><tr><th></th><th scope="col"><h3>Counter</h3><span class="pr">$1,200<small> / month</small></span><p>One or two branches</p></th><th scope="col" class="hot"><h3>Branch network</h3><span class="pr">$1,900<small> / month</small></span><p>Up to 10 branches</p></th><th scope="col"><h3>Larger groups</h3><span class="pr">Custom</span><p>10+ branches, multiple ERPs</p></th></tr></thead>
 <tbody>
@@ -368,7 +514,7 @@ footer a:hover{color:#fff}
 </div></section>
 
 <section class="sec" id="faq"><div class="in faq">
-<div><p class="lab"><b>08</b> FAQ</p><h2 style="margin-top:20px">Questions distributors ask</h2><p class="lead" style="margin-top:18px">Something else? Email <a href="mailto:rishi@ferrule.ai" style="color:var(--cu)">rishi@ferrule.ai</a>.</p></div>
+<div><p class="lab"><b>09</b> FAQ</p><h2 style="margin-top:20px">Questions distributors ask</h2><p class="lead" style="margin-top:18px">Something else? Email <a href="mailto:rishi@ferrule.ai" style="color:var(--cu)">rishi@ferrule.ai</a>.</p></div>
 <div class="qs">
 <details open><summary><i>01</i>Which ERPs does Ferrule work with?</summary><p>We're building direct connections for Epicor Prophet 21, Infor SX.e (CSD) and Epicor Eclipse first, since those are what most bearing and PT distributors run. Until yours is connected, Ferrule works from an export of your item master and prices, and gives back approved quotes ready to paste or import.</p></details>
 <details><summary><i>02</i>How long does setup take?</summary><p>About two weeks. We need access to your quotes inbox, an export of your item master and customer price sheets, your cross-reference sheets if you keep them, and six months of past quotes. Your team keeps working the way it does now during setup.</p></details>
@@ -381,7 +527,7 @@ footer a:hover{color:#fff}
 </div></div></section>
 
 <section class="sec book" id="book"><div class="in bgrid">
-<div><p class="lab"><b>09</b> Book a demo</p><h2 style="margin-top:20px">See it on one of your own requests</h2><p class="lead" style="margin-top:18px">Send a real RFQ from last week before the call (a fax, a photo, anything) and we'll run Ferrule on it live. 30 minutes with the founder.</p>
+<div><p class="lab"><b>10</b> Book a demo</p><h2 style="margin-top:20px">See it on one of your own requests</h2><p class="lead" style="margin-top:18px">Send a real RFQ from last week before the call (a fax, a photo, anything) and we'll run Ferrule on it live. 30 minutes with the founder.</p>
 <div class="ctas"><a class="btn cu" href="https://calendly.com/rishi-mukherjee21/30min" target="_blank" rel="noopener" data-book>Pick a time <span class="ar">&rarr;</span></a><a class="btn" href="demo/">Try the demo first</a></div>
 <div class="host"><img src="assets/rishi.jpg" alt="Rishi Mukherjee" width="48" height="48"><div><b>Rishi Mukherjee</b><span>Founder, Ferrule &middot; <a href="mailto:rishi@ferrule.ai" style="color:#f0925f;text-decoration:none">rishi@ferrule.ai</a></span></div></div></div>
 <div class="agenda"><ol>
@@ -476,5 +622,18 @@ $('#bmx').onclick=closeBook;
 $('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeBook()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#scrim').classList.contains('open'))closeBook()});
 if(location.hash==='#book-call')openBook();
+/* agents at the counter */
+const CAPS=[['Email, fax, PDF and text','Customer pricing and stock','Waits for your approval'],['Checks every dimension','Flags anything not one to one','Uses your own cross-reference'],['Reads stamped numbers','Asks when it isn\'t sure','Suggests the interchange in stock'],['Spoken spec to parts','Cut length and crimp spec','Sends it to the hose shop'],['Spots "line down"','Clock on every request','Stock at both branches'],['Answers from your data','Shows its steps','Cites the source']];
+const AG=[...document.querySelectorAll('.ai')],SC=[...document.querySelectorAll('.sc')];let agI=0,agT=null,agTick=null,agUser=false,agVis=false;
+const redM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function agShow(i){agI=i;AG.forEach((a,j)=>{a.classList.toggle('on',j===i);a.querySelector('.ah2').setAttribute('aria-expanded',j===i)});
+ SC.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.remove('go')});
+ const s=SC[i];void s.offsetWidth;requestAnimationFrame(()=>s.classList.add('go'));
+ document.getElementById('caps').innerHTML=CAPS[i].map((c,k)=>`<span style="animation-delay:${redM?0:1.2+k*.35}s">${c}</span>`).join('');
+ clearInterval(agTick);if(i===4){const tk=[...s.querySelectorAll('[data-tick]')];agTick=setInterval(()=>tk.forEach(t=>{const v=++t.dataset.tick;t.textContent=Math.floor(v/60)+':'+String(v%60).padStart(2,'0')}),1000)}}
+function agAuto(){clearTimeout(agT);if(agUser||redM||!agVis)return;agT=setTimeout(()=>{agShow((agI+1)%AG.length);agAuto()},7000)}
+AG.forEach((a,j)=>a.querySelector('.ah2').addEventListener('click',()=>{agUser=true;clearTimeout(agT);agShow(j)}));
+const bi=document.querySelector('.ph3 img');if(bi)bi.src=bi.dataset.src;
+new IntersectionObserver(es=>{es.forEach(e=>{agVis=e.isIntersecting;if(agVis){if(!SC[agI].classList.contains('go'))agShow(agI);agAuto()}else clearTimeout(agT)})},{threshold:.35}).observe(document.getElementById('stage'));
 }
 </script></body></html>
