@@ -16,3 +16,4 @@ Netlify watches the `main` branch. Every change merged into `main` is published 
 
 - The demo uses made-up sample data (Bramble & Pike Bearing & Power). Part numbers and prices are illustrative.
 - The "Book a time" button shows an email fallback until a booking link (Calendly or Cal.com) is added.
+ 
