@@ -15,5 +15,6 @@ Netlify watches the `main` branch. Every change merged into `main` is published 
 ## Notes
 
 - The demo uses made-up sample data (Bramble & Pike Bearing & Power). Part numbers and prices are illustrative.
-- The "Book a time" button shows an email fallback until a booking link (Calendly or Cal.com) is added.
+- Every "Book a demo" button opens a popup with the Calendly scheduler (https://calendly.com/rishi-mukherjee21/30min). If Calendly fails to load, the popup links to it in a new tab.
+- `assets/rishi.jpg` is the founder photo used in the booking section and popup.
  
