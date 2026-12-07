@@ -270,7 +270,7 @@ footer a:hover{color:#fff}
 <div class="dgrid">
 <div class="dcol"><div class="dlab"><span>01 Request</span><em id="l1"></em></div><div class="msg" id="msg"></div></div>
 <div class="dcol"><div class="dlab"><span>02 Decoded</span></div><div class="pn" id="pn"></div><div class="keys" id="keys"></div><div class="xref" id="xref"></div></div>
-<div class="dcol c3"><div class="dlab"><span>03 Draft quote</span><em>for rep approval</em></div><div id="ql"></div><div class="qa"><div><small>Quote total</small><b id="qt"></b></div><a class="btn" href="demo/">Open in the demo</a></div></div>
+<div class="dcol c3"><div class="dlab"><span>03 Draft quote</span><em>for rep approval</em></div><div id="ql"></div><div class="qa"><div><small>Quote total</small><b id="qt"></b></div><a class="btn" id="qgo" href="demo/">Open in the demo</a></div></div>
 </div>
 <div class="dnote"><span>Example requests, customers and prices are made up for illustration.</span><a href="demo/">See the full quote desk &rarr;</a></div>
 </div>
@@ -416,17 +416,17 @@ footer a:hover{color:#fff}
 const $=s=>document.querySelector(s);
 const COL=['#b4532a','#2f5873','#5f6b2e','#a8770c'];
 const EX=[
-{tab:'Maintenance email',from:'Email from a plant planner',
+{tab:'Maintenance email',href:'demo/#inbox',from:'Email from a plant planner',
  msg:'Dana,\nPulling line 2 down Weds for PM. Need on the dock first thing:\n\n<mark>6205 2RS C3 - qty 10</mark>\nUCP207-20 pillow blocks x2\nB48 belts x4\n\nPO HCF-55871. Same pricing as last shutdown.\nTom',
  pn:[['62','Series 62','deep groove ball bearing, light series'],['05','Bore code','05 &times; 5 = 25 mm bore'],['2RS','Seals','two rubber contact seals'],['C3','Clearance','looser than normal, for heat']],
  xref:'Customer has ordered this <b>9 times this year</b>. Matched to <b>SKF 6205-2RSH/C3</b>, 120 on hand at Dayton.',
  ql:[['SKF 6205-2RSH/C3','Ball bearing 25 &times; 52 &times; 15 mm, qty 10','$115.40',''],['AMI UCP207-20','Pillow block, 1-1/4 in. bore, qty 2','$74.88',''],['Gates B48','V-belt, B section, qty 4','$67.08','']],tot:'$257.36'},
-{tab:'Photo of a worn part',from:'Text with a photo, line down',
+{tab:'Photo of a worn part',href:'demo/#linedown',from:'Text with a photo, line down',
  msg:'[photo: worn bearing, stamped <mark>NTN 6308LLU/2AS C3</mark>]\n\nneed 4 of these asap\nline 3 is down. and the seals that go with them',
  pn:[['63','Series 63','deep groove ball bearing, medium series'],['08','Bore code','08 &times; 5 = 40 mm bore'],['LLU','Seals (NTN)','two rubber seals, SKF calls it 2RS1'],['C3','Clearance','looser than normal']],
  xref:'NTN is <b>out at Dayton</b>. Direct interchange <b>SKF 6308-2RS1/C3</b> has 26 on the shelf.',
  ql:[['SKF 6308-2RS1/C3','Interchange for NTN 6308LLU C3, qty 4','$121.60',''],['SKF 40x62x7 HMS5 RG','Oil seal 40 &times; 62 &times; 7 mm, qty 4','$24.96','Confirm housing bore']],tot:'$146.56'},
-{tab:'Hose spec by voicemail',from:'Voicemail from a repair shop',
+{tab:'Hose spec by voicemail',href:'demo/#hose',from:'Voicemail from a repair shop',
  msg:'"Hey, Ray at Delgado. I need three <mark>half inch two-wire hoses, thirty-six inches, dash eight JIC female</mark> on both ends, and one more with a ninety on one end. Can you have them made up by three?"',
  pn:[['451TC','Hose','1/2 in. two-wire hydraulic hose'],['-08','Dash size','8/16 = 1/2 in.'],['JIC-F','Both ends','37&deg; flare, female swivel'],['36"','Length','overall, end to end']],
  xref:'Built as a <b>hose shop work order</b>. Shop queue says ready by <b>1:40 PM</b>, ahead of Ray\'s 3 PM pickup.',
@@ -443,6 +443,7 @@ function show(i){
  $('#xref').innerHTML=e.xref;
  $('#ql').innerHTML=e.ql.map((q,k)=>`<div class="ql" style="transition-delay:${.7+k*.15}s"><div class="t">${q[0]}<span>${q[2]}</span></div><div class="s">${q[1]}</div><span class="pill ${q[3]?'w':''}">${q[3]||'Matched'}</span></div>`).join('');
  $('#qt').textContent=e.tot;
+ $('#qgo').href=e.href;$('#qgo').textContent=i===2?'Open the hose builder':i===1?'Open the line-down queue':'Open in the demo';
  const go=()=>document.querySelectorAll('#pn,#keys .key,#ql .ql').forEach(el=>el.classList.add('go'));
  if(reduce)go();else steps.push(setTimeout(go,60));
 }

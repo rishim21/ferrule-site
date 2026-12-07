@@ -245,6 +245,38 @@ h1{font:600 26px/1.15 Inter,sans-serif;letter-spacing:-.03em;margin:0}
 .cin button{width:34px;height:34px;border-radius:8px;border:0;background:var(--ink);color:#fff;display:grid;place-items:center}
 .cin button svg{width:16px;height:16px}
 @media(max-width:640px){.askb span{display:none}.askb{padding:0 11px}.top .ghost{display:none}.bookd{display:none!important}.chat{height:calc(100vh - 52px - 60px - 32px)}.clog{padding:16px 12px 8px}.cm2 .bub{max-width:85%}.cm2.bot .fav{display:none}}
+/* hose builder */
+.ph2{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:18px}
+.pre{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pre .mu{font-size:12.5px;color:var(--mute)}
+.mu{color:var(--mute)}.bad{color:var(--bad)!important}
+.hgrid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;padding:16px}
+.fgrid label{display:grid;gap:5px;font-size:12.5px;color:var(--mute);font-weight:500}
+.fgrid .sel{width:100%;height:38px;font-size:14.5px;color:var(--ink)}
+.fgrid .chk{display:flex;align-items:center;gap:8px;align-self:end;height:38px;color:var(--ink);font-size:14px}
+.hsvg{display:block;width:100%;height:auto;padding:4px 16px 14px;border-top:1px solid var(--line);background:var(--sunk)}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.specs div{padding:12px 16px;box-shadow:-1px 0 0 var(--line)}
+.specs span{display:block;font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.specs b{display:block;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hout .tot{position:static}
+/* line-down queue */
+.ldgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:16px;align-items:start}
+.ldh,.ldr{display:grid;grid-template-columns:28px minmax(0,1.3fr) minmax(0,1.4fr) 112px 128px;gap:12px;align-items:center;padding:12px 16px}
+.ldh{grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) 112px 128px;padding-left:56px;font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
+.grp{display:flex;gap:8px;align-items:center;padding:9px 16px;font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);background:var(--sunk);border-bottom:1px solid var(--line)}
+.grp i{width:6px;height:6px;border-radius:50%}.grp b{color:var(--ink);font-weight:500}
+.ldr{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);position:relative}
+.ldr:hover{background:var(--sunk)}.ldr.on{background:var(--cu2)}.ldr.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cu)}
+.ldr.dn{opacity:.6}
+.ldr b{display:block;font-weight:600}.ldr small{display:block;font-size:12.5px;color:var(--ink2,var(--mute));line-height:1.4}
+.stk{display:grid;gap:2px;font:500 11px "IBM Plex Mono",monospace;color:var(--mute)}.stk b{display:inline;color:var(--ink);font-weight:600}
+.tmr{text-align:right}.tmr b{font-size:16px;font-variant-numeric:tabular-nums}
+.sla{display:block;height:4px;background:var(--sunk);border-radius:2px;margin-top:5px;overflow:hidden}.sla i{display:block;height:100%;background:var(--wa);border-radius:2px;transition:width 1s linear}
+.ldp{position:sticky;top:12px}
+.msgq{background:var(--sunk);border-radius:8px;padding:10px 12px;font-style:italic}.msgq small{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:4px}
+@media(max-width:1100px){.hgrid2,.ldgrid{grid-template-columns:minmax(0,1fr)}.ldp{position:static}}
+@media(max-width:700px){.ldh{display:none}.ldr{grid-template-columns:24px minmax(0,1fr) auto}.ldr>span:nth-child(3),.ldr .stk{display:none}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1100px){.list .row{grid-template-columns:36px minmax(0,1fr) 90px 120px}.list .row .subj,.list .row .ln-c{display:none}}
 @media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.src,.linewrap{max-height:none}.erp{display:none}}
 @media(max-width:640px){
@@ -253,7 +285,7 @@ h1{font:600 26px/1.15 Inter,sans-serif;letter-spacing:-.03em;margin:0}
 .rail .logo,.rb .tip,.rail hr,.rail .me,.rb.on::before{display:none}
 .top{padding:0 12px;gap:8px}.top .sel,.crumb .hide{display:none}
 .list .row{grid-template-columns:36px minmax(0,1fr) auto}.list .row .val{display:none}
-.lines th:nth-child(4),.lines td:nth-child(4){display:none}
+.lines th:nth-child(4),.lines td:nth-child(4){display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px 14px}.kpi b{font-size:22px}
 .lines td,.lines th{padding:9px 6px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -263,7 +295,9 @@ h1{font:600 26px/1.15 Inter,sans-serif;letter-spacing:-.03em;margin:0}
 <a href="../" class="logo" aria-label="Ferrule home"><svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="10" fill="var(--cu)"/><path d="M11 13h18l-3 14H14z" fill="none" stroke="var(--cuink)" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 20h24" stroke="var(--cuink)" stroke-width="2.6" stroke-linecap="round"/></svg></a>
 <button class="rb" data-v="today" aria-label="Today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M4 11l8-7 8 7v9H4z'/><path d='M10 20v-6h4v6'/></svg><span class="tip">Today</span></button>
 <button class="rb" data-v="inbox" aria-label="Quote inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg><span class="dot" id="inbN">0</span><span class="tip">Quote inbox</span></button>
+<button class="rb" data-v="linedown" aria-label="Line-down queue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span class="dot" id="ldN" style="background:var(--bad);color:#fff">3</span><span class="tip">Line-down queue</span></button>
 <button class="rb" data-v="quotes" aria-label="Open quotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M6 3h9l4 4v14H6z'/><path d='M14 3v5h5M9 13h6M9 17h4'/></svg><span class="dot" id="qN" style="background:var(--blue);color:#fff">0</span><span class="tip">Open quotes</span></button>
+<button class="rb" data-v="hose" aria-label="Hose builder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4v8H3zM17 8h4v8h-4zM7 12c3-5 7 5 10 0"/></svg><span class="tip">Hose builder</span></button>
 <button class="rb" data-v="reorder" aria-label="Reorder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><span class="tip">Reorder</span></button>
 <button class="rb" data-v="risk" aria-label="Stock risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M12 3l9 16H3z'/><path d='M12 10v4M12 17v.5'/></svg><span class="tip">Stock risk</span></button>
 <button class="rb" data-v="insights" aria-label="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="tip">Insights</span></button>
@@ -471,6 +505,7 @@ function today(m){
  <div class="kpi"><span>Stockouts coming</span><b>${R.length}</b><small class="${R.length?'a':'g'}">${R.length?'before a reorder could arrive':'all covered'}</small></div>
  <div class="kpi"><span>POs to approve</span><b>${pos.length}</b><small>${money0(pos.reduce((a,g)=>a+g.items.reduce((b,x)=>b+(x.on?x.qty*C[x.k][5]:0),0),0))} at cost</small></div></div>
  <div class="ins"><section class="card"><div class="vh"><h3>Needs you</h3></div>
+ ${LD.filter(x=>x.grp==='down'&&!S.ldDone[x.id]).length?`<button class="row2" data-go="linedown"><span class="ch" style="color:var(--bad)">${ICON.info}</span><span><b>${LD.filter(x=>x.grp==='down'&&!S.ldDone[x.id]).length} lines down right now</b><small>${LD.filter(x=>x.grp==='down'&&!S.ldDone[x.id]).map(x=>CU[x.cu].n).join(', ')}</small></span><span class="chip c-bad">Line down</span></button>`:''}
  ${act.map(r=>{const[st,cl]=status(r);return`<button class="row2" data-go="inbox:${r.id}"><span class="ch">${ICON[r.ch]}</span><span><b>${CU[r.cu].n}</b><small>${r.subj}</small></span><span class="chip ${cl}">${st}</span></button>`}).join('')}
  ${fu.slice(0,2).map(x=>`<button class="row2" data-go="quotes"><span class="ch">${ICON.email}</span><span><b>Chase ${x.q}</b><small>${CU[x.cu].n} · ${money0(x.val)} · ${x.days} days quiet</small></span><span class="chip c-wa">Follow-up drafted</span></button>`).join('')}
  ${R.slice(0,2).map(r=>`<button class="row2" data-go="risk"><span class="ch" style="color:var(--bad)">${ICON.info}</span><span><b>${C[r.k][2].split(',')[0]}</b><small>${r.free<=0?'Short now':'Runs out '+fmtD(r.out)}, short ${r.short}</small></span><span class="chip c-bad">Stock risk</span></button>`).join('')}
@@ -545,8 +580,109 @@ function askSend(q){if(!q.trim())return;if(S.view!=='ask'){S.view='ask';S.open=n
  const upd=()=>{const el=$('#cb'+i+' .bb');if(el){el.innerHTML=botHTML(c);bindAv();const L=$('#clog');L.scrollTop=L.scrollHeight}};upd();
  askT=setInterval(()=>{c.shown++;upd();if(c.shown>=c.a.steps.length)clearInterval(askT)},reduceM?0:520)}
 
+/* ---------- Hose builder ---------- */
+const DASH=['-04','-06','-08','-10','-12','-16'];
+const DIN={'-04':'1/4','-06':'3/8','-08':'1/2','-10':'5/8','-12':'3/4','-16':'1'};
+const HOSE={
+ r1:{n:'1-wire braid',spec:'SAE 100R1AT',sku:'H1W',psi:[2750,2250,2000,1500,1250,1000],ft:[2.15,2.60,3.25,4.10,4.95,6.80],crimp:[.640,.780,.905,1.040,1.190,1.480]},
+ r2:{n:'2-wire braid',spec:'SAE 100R2AT',sku:'H2W',psi:[5000,4000,3500,2750,2250,2000],ft:[2.95,3.55,4.40,5.60,6.75,9.20],crimp:[.680,.835,.960,1.105,1.265,1.585]},
+ sp:{n:'4-spiral',spec:'EN 856 4SP',sku:'H4S',psi:[0,6450,6020,5075,5075,4060],ft:[0,7.90,9.60,12.40,14.80,19.50],crimp:[0,.945,1.085,1.250,1.415,1.760]}};
+const ENDS={
+ jf:{n:'JIC 37° female swivel',c:'JF',a:0,p:[4.10,4.60,5.40,6.90,8.60,12.40],cut:[1.10,1.24,1.38,1.52,1.70,2.05]},
+ jf45:{n:'JIC 37° female swivel, 45°',c:'JF45',a:45,p:[6.20,6.90,8.10,10.30,12.90,18.60],cut:[1.30,1.48,1.70,1.92,2.20,2.70]},
+ jf90:{n:'JIC 37° female swivel, 90°',c:'JF90',a:90,p:[6.60,7.40,8.70,11.10,13.80,19.90],cut:[1.40,1.62,1.86,2.10,2.42,2.98]},
+ om:{n:'O-ring boss male',c:'OM',a:0,p:[3.80,4.20,4.90,6.30,7.90,11.30],cut:[1.05,1.18,1.30,1.45,1.62,1.95]},
+ nm:{n:'NPT male pipe',c:'NM',a:0,p:[3.20,3.60,4.20,5.40,6.70,9.60],cut:[1.00,1.12,1.25,1.40,1.55,1.88]},
+ ff:{n:'ORFS female swivel',c:'FF',a:0,p:[4.90,5.50,6.40,8.20,10.20,14.70],cut:[1.15,1.28,1.42,1.58,1.76,2.12]},
+ ff90:{n:'ORFS female swivel, 90°',c:'FF90',a:90,p:[7.40,8.30,9.70,12.40,15.40,22.10],cut:[1.45,1.68,1.92,2.18,2.50,3.08]}};
+const LABOR=6.50,SLEEVE=[1.10,1.25,1.45,1.70,1.95,2.60];
+const HB0=()=>({t:'r2',d:'-08',len:36,a:'jf',b:'jf',ori:0,qty:3,sys:3000,sleeve:false,cu:'del'});
+function hoseCalc(h){const i=DASH.indexOf(h.d),H=HOSE[h.t],A=ENDS[h.a],B=ENDS[h.b];
+ const ok=H.psi[i]>0,cut=Math.max(1,h.len-A.cut[i]-B.cut[i]),ft=Math.ceil(cut/12*10)/10;
+ const lines=[[`${H.sku}${h.d}`,`Hose ${DIN[h.d]} in. ${H.n}, ${H.spec}`,ft,'FT',H.ft[i]],[`${A.c}${h.d}${h.d}`,`${A.n}, ${h.d} crimp`,1,'EA',A.p[i]],[`${B.c}${h.d}${h.d}`,`${B.n}, ${h.d} crimp`,1,'EA',B.p[i]],['ASSY-LBR','Cut, crimp, clean, cap and pressure test',1,'EA',LABOR]];
+ if(h.sleeve)lines.push([`SLV${h.d}`,'Nylon abrasion sleeve',ft,'FT',SLEEVE[i]]);
+ const list=lines.reduce((a,l)=>a+l[2]*l[4],0),m=CU[h.cu].m,unit=r2(list*m);
+ const pn=`HA-${H.sku}${h.d}-${h.len}-${A.c}-${B.c}${A.a&&B.a?'-'+h.ori:''}`;
+ return{i,H,A,B,ok,cut,lines,list,unit,pn,psi:H.psi[i],crimp:H.crimp[i],over:h.sys>H.psi[i]}}
+function hoseSVG(h,c){const W=640,y=64,x0=60,x1=W-60;
+ const end=(x,dir,e)=>{const sx=dir>0?x:x-30;let g=`<rect x="${sx}" y="${y-12}" width="30" height="24" rx="2" fill="#9aa0a7"/><path d="M${sx+6} ${y-12}v24M${sx+12} ${y-12}v24M${sx+18} ${y-12}v24M${sx+24} ${y-12}v24" stroke="#80868d" stroke-width="1"/>`;
+  if(!e.a){const nx=dir>0?x-22:x+4;return g+`<rect x="${nx}" y="${y-8}" width="18" height="16" fill="#b9bec4"/><rect x="${dir>0?nx-14:nx+18}" y="${y-15}" width="14" height="30" rx="2" fill="#7b8189"/>`}
+  const rad=e.a*Math.PI/180,L=38,bx=dir>0?x:x,ex=bx-dir*L*Math.cos(rad),ey=y-L*Math.sin(rad);
+  return`<line x1="${bx}" y1="${y}" x2="${ex}" y2="${ey}" stroke="#b9bec4" stroke-width="16" stroke-linecap="round"/>`+g+`<g transform="translate(${ex} ${ey}) rotate(${dir>0?-(90-e.a)+0:(90-e.a)})"><rect x="-15" y="-9" width="30" height="14" rx="2" fill="#7b8189"/></g>`};
+ return`<svg viewBox="0 0 ${W} 140" class="hsvg" role="img" aria-label="Hose assembly drawing"><path d="M${x0+30} ${y}H${x1-30}" stroke="#202327" stroke-width="18"/>${h.sleeve?`<path d="M${x0+46} ${y}H${x1-46}" stroke="#596270" stroke-width="22" stroke-dasharray="2 3"/>`:''}${end(x0,1,c.A)}${end(x1,-1,c.B)}
+ <path d="M${x0-22} 100H${x1+22}M${x0-22} 94v12M${x1+22} 94v12" stroke="var(--mute)" stroke-width="1.2"/><rect x="${W/2-62}" y="90" width="124" height="20" fill="var(--sunk)"/><text x="${W/2}" y="104" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="var(--ink)">${h.len} in. overall</text>
+ <text x="${x0-22}" y="130" font-family="IBM Plex Mono" font-size="11" fill="var(--mute)">END A · ${c.A.n.replace('JIC 37° ','JIC ')}</text><text x="${x1+22}" y="130" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="var(--mute)">END B · ${c.B.n.replace('JIC 37° ','JIC ')}</text></svg>`}
+function hose(m){const h=S.hb,c=hoseCalc(h);const sel=(id,opts,v)=>`<select class="sel" id="${id}">${opts.map(([k,t])=>`<option value="${k}" ${k==v?'selected':''}>${t}</option>`).join('')}</select>`;
+ const endOpts=Object.entries(ENDS).map(([k,e])=>[k,e.n]);const tot=r2(c.unit*h.qty);const cost=c.list*.46;
+ m.innerHTML=`<div class="wrap"><div class="ph2"><div><h1>Hose builder</h1><p class="sub">Spec a hydraulic hose assembly and get the parts, crimp spec and price for this customer. Ferrule fills it in when a request comes in by email, text or voicemail.</p></div>
+ <div class="pre"><span class="mu">From today's requests</span><button class="btn sec" data-pre="1">Delgado: 3 &times; -08, JIC both ends</button><button class="btn sec" data-pre="2">Delgado: one with a 90°</button></div></div>
+ <div class="hgrid2"><section class="card hform"><div class="vh"><h3>Specification</h3><button class="btn sec" id="hreset">Clear</button></div><div class="fgrid">
+ <label>Hose type${sel('ht',Object.entries(HOSE).map(([k,v])=>[k,v.n+' · '+v.spec]),h.t)}</label>
+ <label>Size${sel('hd',DASH.map(d=>[d,d+' ('+DIN[d]+' in.)']),h.d)}</label>
+ <label>Overall length, in.<input class="sel" id="hl" type="number" min="6" max="600" value="${h.len}"></label>
+ <label>Quantity<input class="sel" id="hq" type="number" min="1" max="500" value="${h.qty}"></label>
+ <label>End A${sel('ha',endOpts,h.a)}</label>
+ <label>End B${sel('hbb',endOpts,h.b)}</label>
+ ${c.A.a&&c.B.a?`<label>Orientation, degrees<input class="sel" id="ho" type="number" min="0" max="359" value="${h.ori}"></label>`:''}
+ <label>System pressure, psi<input class="sel" id="hs" type="number" min="0" step="250" value="${h.sys}"></label>
+ <label>Customer${sel('hc',Object.entries(CU).map(([k,v])=>[k,v.n]),h.cu)}</label>
+ <label class="chk"><input type="checkbox" id="hv" ${h.sleeve?'checked':''}> Abrasion sleeve</label></div>
+ ${hoseSVG(h,c)}</section>
+ <section class="card hout"><div class="vh"><div><div class="mono mu" style="font-size:11.5px">ASSEMBLY</div><h3 class="mono" style="font-size:15px">${c.ok?c.pn:'Not available'}</h3></div><span class="chip ${!c.ok||c.over?'c-bad':'c-ok'}">${!c.ok?'Size not made':c.over?'Under-rated':'Ready to build'}</span></div>
+ ${!c.ok?`<p style="padding:16px">4-spiral hose isn't made in -04. Pick -06 or larger, or a braided hose.</p>`:`
+ <div class="specs"><div><span>Working pressure</span><b class="${c.over?'bad':''}">${c.psi.toLocaleString()} psi</b></div><div><span>Cut length</span><b>${c.cut.toFixed(2)} in.</b></div><div><span>Crimp diameter</span><b>${c.crimp.toFixed(3)} in. &plusmn;.005</b></div><div><span>Die set</span><b>D${h.d}</b></div></div>
+ ${c.over?`<div class="alert" style="margin:12px 16px 0;background:var(--bad2);color:var(--bad)">${ICON.info}<span>System runs ${h.sys.toLocaleString()} psi, above this hose's ${c.psi.toLocaleString()} psi rating. Ferrule would flag this before the rep can approve. Try ${h.t==='r1'?'2-wire braid':'4-spiral'}.</span></div>`:''}
+ <table class="tbl"><thead><tr><th>Part</th><th class="num">Qty</th><th class="num">List</th></tr></thead><tbody>${c.lines.map(l=>`<tr><td><b class="mono" style="font-size:12.5px">${l[0]}</b><div class="rs">${l[1]}</div></td><td class="num">${l[2]} ${l[3]}</td><td class="num">${money(l[2]*l[4])}</td></tr>`).join('')}</tbody></table>
+ <div class="tot"><div><span>Each, ${CU[h.cu].n.split(' ')[0]} price</span><b>${money(c.unit)}</b></div><div><span>${h.qty} assembl${h.qty==1?'y':'ies'}</span><b>${money(tot)}</b></div><div><span>Margin</span><b style="color:var(--ok)">${((c.unit-cost)/c.unit*100).toFixed(0)}%</b></div><div class="sp"></div><button class="btn pri" id="hgo" ${c.over?'disabled':''}>Send to hose shop</button></div>
+ <p class="rs" style="padding:0 16px 14px">Shop queue: 2 jobs ahead, ready about ${hReady(h)}. Sample catalog and crimp chart, for illustration. Always check the hose and fitting maker's specs.</p>`}</section></div></div>`;
+ const up=(id,k,num)=>{const e=$('#'+id);if(e)e.onchange=()=>{S.hb[k]=num?Math.max(0,+e.value||0):e.value;render()}};
+ up('ht','t');up('hd','d');up('hl','len',1);up('hq','qty',1);up('ha','a');up('hbb','b');up('ho','ori',1);up('hs','sys',1);up('hc','cu');
+ $('#hv').onchange=e=>{S.hb.sleeve=e.target.checked;render()};
+ $('#hreset').onclick=()=>{S.hb=HB0();render()};
+ m.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{S.hb=Object.assign(HB0(),b.dataset.pre==='2'?{qty:1,b:'jf90'}:{});render()});
+ const g=$('#hgo');if(g)g.onclick=()=>{S.wo=(S.wo||5120)+1;toast(`Work order WO-${S.wo} sent to the hose shop: ${h.qty} × ${c.pn}, ready about ${hReady(h)}.`)}}
+function hReady(h){const d=new Date();d.setMinutes(d.getMinutes()+25+h.qty*6);return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
+
+/* ---------- Line-down queue ---------- */
+const T0=Date.now();
+const LD=[
+ {id:'ld1',grp:'down',cu:'rvp',who:'Kevin Walsh',ch:'photo',ago:6.2,eq:'Line 3 case packer',ask:'"need 4 of these asap. line 3 is down"',k:'b6308',qty:4,pick:'Dayton counter',sla:15,from:'NTN 6308LLU C3 off the photo',sub:'Interchange SKF 6308-2RS1/C3',go:['inbox','r3']},
+ {id:'ld2',grp:'down',cu:'hcf',who:'Tom Becker',ch:'email',ago:3.4,eq:'Line 4 infeed conveyor',ask:'"line 4 conveyor stopped, flange bearing seized. need 2 UCF205-16 today"',k:'ucf205',qty:2,pick:'Hot shot to plant',sla:15,from:'UCF205-16 as written',sub:'In stock, exact part'},
+ {id:'ld3',grp:'down',cu:'del',who:'Ray Delgado',ch:'vm',ago:1.1,eq:'Customer skid steer, burst hose',ask:'"blew a hose on a skid steer, half inch two-wire, about 36 inches, JIC both ends"',k:'ha8s',qty:1,pick:'Waiting at counter',sla:15,from:'Hose spec from voicemail',sub:'Shop build, ready in about 25 min',go:['hose']},
+ {id:'ld4',grp:'today',cu:'cwt',who:'Priya Nair',ch:'email',ago:22,eq:'North pump station belts',ask:'"2 of the 5VX800 by 3 PM if you can"',k:'b5v',qty:2,pick:'Township truck, 3 PM',sla:120,from:'5VX800 as written',sub:'In stock, exact part'},
+ {id:'ld5',grp:'today',cu:'bpl',who:'R. Castillo',ch:'fax',ago:48,eq:'Green chain drive',ask:'"80 CHAIN 10FT RIVETED x2 TODAY"',k:'ch80',qty:2,pick:'Mill gate 2',sla:240,from:'#80 riveted, 10 ft',sub:'Short at Dayton, transfer from Springfield'}];
+const mmss=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function ldRow(x,i){const el=(Date.now()-T0)/1000+x.ago*60,left=x.sla*60-el,c=C[x.k],st=[c[6],c[7]],done=S.ldDone[x.id];
+ const pct=Math.min(100,el/(x.sla*60)*100),hot=left<5*60;
+ return`<button class="ldr ${S.ldSel===x.id?'on':''} ${done?'dn':''}" data-ld="${x.id}"><span class="mono mu">${String(i+1).padStart(2,'0')}</span>
+ <span><b>${CU[x.cu].n}</b><small>${x.eq}</small><small class="mu">${CHN[x.ch]} · ${x.who}</small></span>
+ <span><b class="mono" style="font-size:13px">${x.qty} &times; ${c[0]} ${c[1]}</b><small>${x.sub}</small></span>
+ <span class="stk"><span>DAY <b class="${st[0]>=0&&st[0]<x.qty?'bad':''}">${st[0]<0?'shop':st[0]}</b></span><span>SPR <b>${st[1]<0?'shop':st[1]}</b></span></span>
+ <span class="tmr">${done?`<span class="chip c-ok">${done}</span>`:`<b class="mono ${hot?'bad':''}" data-el="${x.id}">${mmss(el)}</b><small data-left="${x.id}" class="${hot?'bad':''}">${left>0?mmss(left)+' to quote':'Past target'}</small><span class="sla"><i data-bar="${x.id}" style="width:${pct}%;${hot?'background:var(--bad)':''}"></i></span>`}</span></button>`}
+function linedown(m){const down=LD.filter(x=>x.grp==='down'),today=LD.filter(x=>x.grp==='today');if(!S.ldSel)S.ldSel='ld1';const x=LD.find(y=>y.id===S.ldSel),c=C[x.k],u=r2(c[4]*CU[x.cu].m),done=S.ldDone[x.id];
+ const open=down.filter(y=>!S.ldDone[y.id]);
+ m.innerHTML=`<div class="wrap"><h1>Line-down queue</h1><p class="sub">Requests where a customer's equipment is stopped jump the line. Every one has a clock, stock at both branches and the fastest way to get the part out.</p>
+ <div class="kpis"><div class="kpi"><span>Lines down now</span><b>${open.length}</b><small class="${open.length?'a':'g'}">${open.length?'oldest waiting '+Math.round(Math.max(...open.map(y=>y.ago+(Date.now()-T0)/60000)))+' min':'all handled'}</small></div>
+ <div class="kpi"><span>Quote target</span><b>15 min</b><small>line down, from first message</small></div>
+ <div class="kpi"><span>Median today</span><b>4 min</b><small class="g">7 line-down quotes since 6 AM</small></div>
+ <div class="kpi"><span>Same-day promises</span><b>${today.length}</b><small>${today.map(y=>CU[y.cu].n.split(' ').slice(0,2).join(' ')).join(', ')}</small></div></div>
+ <div class="ldgrid"><section class="card"><div class="ldh"><span>Customer / equipment</span><span>Item</span><span>Stock</span><span>Waiting</span></div>
+ <div class="grp"><i style="background:var(--bad)"></i>Line down <b>${down.length}</b></div>${down.map(ldRow).join('')}
+ <div class="grp"><i style="background:var(--wa)"></i>Promised today <b>${today.length}</b></div>${today.map((y,i)=>ldRow(y,i+down.length)).join('')}</section>
+ <aside class="card ldp"><div class="vh" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="mono mu" style="font-size:11.5px">${x.grp==='down'?'LINE DOWN':'SAME DAY'}</span><span class="chip ${done?'c-ok':x.grp==='down'?'c-bad':'c-wa'}">${done||(x.grp==='down'?'Priority':'Due today')}</span></div><h3 style="font-size:18px;margin-top:6px">${CU[x.cu].n}</h3><div class="rs">${x.eq} · ${x.pick}</div></div>
+ <div style="padding:14px 16px;display:grid;gap:12px"><div class="msgq">${x.ask}<small>${CHN[x.ch]} from ${x.who}</small></div>
+ <div class="why" style="margin:0">${ICON.mark.replace('<svg','<svg width="18" height="18"')}<div>Read as <b>${x.from}</b>. ${x.sub}.</div></div>
+ <table class="tbl" style="border:1px solid var(--line);border-radius:8px"><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Each</th></tr></thead><tbody><tr><td><b class="mono" style="font-size:12.5px">${c[0]} ${c[1]}</b><div class="rs">${c[2]}</div></td><td class="num">${x.qty}</td><td class="num">${money(u)}</td></tr></tbody><tfoot><tr><td><b>Total</b></td><td></td><td class="num"><b>${money(u*x.qty)}</b></td></tr></tfoot></table>
+ <div class="stock" style="margin:0"><span>Dayton <b>${sk(c[6])}</b></span><span>Springfield <b>${sk(c[7])}</b></span><span>Bin <b>${{b6308:'D-14',ucf205:'B-03',b5v:'V-22',ch80:'C-08',ha8s:'Hose shop'}[x.k]||'A-01'}</b></span></div>
+ ${done?'':`<div style="display:flex;gap:8px;flex-wrap:wrap">${x.go&&x.go[0]==='hose'?`<button class="btn sec" id="ldgo">Open in hose builder</button>`:x.go?`<button class="btn sec" id="ldgo">Open request</button>`:''}<button class="btn pri" id="ldok" style="flex:1;justify-content:center">${x.k==='ch80'?'Approve and transfer':x.k==='ha8s'?'Approve and send to shop':'Approve and print pick ticket'}</button></div>`}
+ <p class="rs" style="margin:0">Nothing goes to ${x.who.split(' ')[0]} until you approve it.</p></div></aside></div><p class="note">Sample data. Timers run live from when you opened the demo.</p></div>`;
+ m.querySelectorAll('[data-ld]').forEach(b=>b.onclick=()=>{S.ldSel=b.dataset.ld;render()});
+ const ok=$('#ldok');if(ok)ok.onclick=()=>{S.ldDone[x.id]=x.k==='ch80'?'Transfer TR-4417':x.k==='ha8s'?'WO-5121 in shop':'Pick ticket printed';const nx=LD.find(y=>!S.ldDone[y.id]);if(nx)S.ldSel=nx.id;render();toast(`${CU[x.cu].n}: quote approved, ${S.ldDone[x.id].toLowerCase()}. Text sent to ${x.who.split(' ')[0]}. (Demo: nothing actually left this page.)`)};
+ const gb=$('#ldgo');if(gb)gb.onclick=()=>{if(x.go[0]==='hose'){S.hb=Object.assign(HB0(),{qty:1});S.view='hose'}else{S.view='inbox';S.open=x.go[1];const r=S.reqs.find(q=>q.id===x.go[1]);if(r)r.unread=0}render();$('#main').scrollTop=0}}
+setInterval(()=>{if(!S||S.view!=='linedown')return;LD.forEach(x=>{if(S.ldDone[x.id])return;const el=(Date.now()-T0)/1000+x.ago*60,left=x.sla*60-el,hot=left<300;const a=document.querySelector(`[data-el="${x.id}"]`);if(!a)return;a.textContent=mmss(el);a.classList.toggle('bad',hot);const b=document.querySelector(`[data-left="${x.id}"]`);b.textContent=left>0?mmss(left)+' to quote':'Past target';b.classList.toggle('bad',hot);const br=document.querySelector(`[data-bar="${x.id}"]`);br.style.width=Math.min(100,el/(x.sla*60)*100)+'%';if(hot)br.style.background='var(--bad)'})},1000);
+
 let S;
-const fresh=()=>({view:'today',chat:[],qs:JSON.parse(JSON.stringify(QSEED)),fixed:{},open:null,sel:null,filter:'all',q:284113,po:55120,reqs:JSON.parse(JSON.stringify(SEED)).map(r=>({...r,lines:r.lines.map((l,i)=>({i,s:l[0],k:l[1],qty:l[2],f:l[3],n:l[4],alts:l[5]||[],done:false,orig:l[1]}))})),ro:JSON.parse(JSON.stringify(RSEED)).map(g=>({...g,po:null,items:g.items.map(x=>({k:x[0],oh:x[1],min:x[2],d30:x[3],qty:x[4],why:x[5],on:x[4]>0}))}))});
+const fresh=()=>({view:'today',chat:[],hb:HB0(),ldSel:null,ldDone:{},qs:JSON.parse(JSON.stringify(QSEED)),fixed:{},open:null,sel:null,filter:'all',q:284113,po:55120,reqs:JSON.parse(JSON.stringify(SEED)).map(r=>({...r,lines:r.lines.map((l,i)=>({i,s:l[0],k:l[1],qty:l[2],f:l[3],n:l[4],alts:l[5]||[],done:false,orig:l[1]}))})),ro:JSON.parse(JSON.stringify(RSEED)).map(g=>({...g,po:null,items:g.items.map(x=>({k:x[0],oh:x[1],min:x[2],d30:x[3],qty:x[4],why:x[5],on:x[4]>0}))}))});
 
 const unit=(r,l)=>r2(C[l.k][4]*CU[r.cu].m);
 const totals=r=>{let sub=0,cost=0;r.lines.forEach(l=>{sub+=unit(r,l)*l.qty;cost+=C[l.k][5]*l.qty});return{sub:r2(sub),mg:sub?(sub-cost)/sub*100:0}};
@@ -557,14 +693,14 @@ const avail=k=>{const b=$('#branch').value.startsWith('Springfield')?7:6;return 
 
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2800)}
 
-function nav(){document.querySelectorAll('.rb').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));$('#inbN').textContent=S.reqs.filter(r=>!r.sent).length;$('#inbN').style.display=S.reqs.some(r=>!r.sent)?'':'none';const qn=S.qs.filter(x=>x.st!=='Won'&&!x.fu&&x.days>=2).length;$('#qN').textContent=qn;$('#qN').style.display=qn?'':'none'}
+function nav(){const ln=LD.filter(x=>x.grp==='down'&&!S.ldDone[x.id]).length;$('#ldN').textContent=ln;$('#ldN').style.display=ln?'':'none';document.querySelectorAll('.rb').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));$('#inbN').textContent=S.reqs.filter(r=>!r.sent).length;$('#inbN').style.display=S.reqs.some(r=>!r.sent)?'':'none';const qn=S.qs.filter(x=>x.st!=='Won'&&!x.fu&&x.days>=2).length;$('#qN').textContent=qn;$('#qN').style.display=qn?'':'none'}
 
-const VN={today:'Today',inbox:'Quote inbox',quotes:'Open quotes',reorder:'Reorder',risk:'Stock risk',insights:'Insights',ask:'Ask Ferrule'};
+const VN={today:'Today',inbox:'Quote inbox',quotes:'Open quotes',reorder:'Reorder',risk:'Stock risk',insights:'Insights',ask:'Ask Ferrule',hose:'Hose builder',linedown:'Line-down queue'};
 function crumb(parts){$('#crumb').innerHTML=parts.map((p,i)=>i<parts.length-1?`<span>${p}</span><span class="sl">/</span>`:`<b>${p}</b>`).join('')}
 function render(){nav();const m=$('#main');
  if(S.view==='inbox'&&S.open)return detail(m);
  crumb([VN[S.view]]);
- ({today,inbox,quotes,reorder,risk,insights,ask:askView})[S.view](m)}
+ ({today,inbox,quotes,reorder,risk,insights,ask:askView,hose,linedown})[S.view](m)}
 
 function inbox(m){
  const act=S.reqs.filter(r=>!r.sent&&!r.pending);const ready=act.filter(r=>!open(r));
@@ -712,7 +848,7 @@ $('#reset').onclick=()=>{boot();toast('Demo reset to its starting state.')};
 $('#scrim').onclick=e=>{if(e.target.id==='scrim'&&!$('.steps'))$('#scrim').classList.remove('open')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#scrim').classList.contains('open')&&!$('.steps'))$('#scrim').classList.remove('open')}});
 let pt;
-function boot(){clearTimeout(pt);$('#scrim').classList.remove('open');S=fresh();render();pt=setTimeout(()=>{const r=S.reqs.find(x=>x.pending);if(r){r.pending=0;if(S.view==='ask')nav();else render();toast('New: Delgado voicemail read and drafted, 3 lines.')}},4500)}
+function boot(){clearTimeout(pt);$('#scrim').classList.remove('open');S=fresh();const hv=location.hash.slice(1);if(VN[hv])S.view=hv;render();pt=setTimeout(()=>{const r=S.reqs.find(x=>x.pending);if(r){r.pending=0;if(S.view==='ask')nav();else render();toast('New: Delgado voicemail read and drafted, 3 lines.')}},4500)}
 boot();
 }
 </script></body></html>
