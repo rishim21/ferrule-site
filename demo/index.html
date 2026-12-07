@@ -3,18 +3,12 @@
 <title>Ferrule Live Demo</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a shipped B2B app an inside-sales rep lives in all day
-   IDEA the distributor's quote desk: a messy request in, an ERP quote out
-   PICTURE the original email, photo or PDF beside its matched, priced quote lines
-   COLOUR white panels on cool grey, graphite ink, copper brand, green/amber/red states
-   TYPE Archivo (brand) + Inter (UI), IBM Plex Mono for part numbers, Caveat for handwriting
-   LAYOUT rail + top bar; inbox list, then split source | quote; stacks under 900px */
 :root{color-scheme:light dark;
---bg:light-dark(#f3f4f6,#0d0f12);--panel:light-dark(#fff,#15181d);--sunk:light-dark(#f8f9fa,#1a1e24);
+--bg:light-dark(#f6f4ef,#0d0f12);--panel:light-dark(#fff,#15181d);--sunk:light-dark(#f8f9fa,#1a1e24);
 --ink:light-dark(#14171c,#e8ebef);--mute:light-dark(#596270,#9aa3ae);--faint:light-dark(#858d98,#6f7884);
---line:light-dark(#e1e4e8,#262b33);--cu:light-dark(#b4532a,#ec8a55);--cu2:light-dark(#fbeee6,#2b1d15);--cuink:light-dark(#fff,#1a0f09);
+--line:light-dark(#e4e0d8,#262b33);--cu:light-dark(#b4532a,#ec8a55);--cu2:light-dark(#fbeee6,#2b1d15);--cuink:light-dark(#fff,#1a0f09);
 --ok:light-dark(#0f7247,#57d698);--ok2:light-dark(#e5f4ec,#12291e);--wa:light-dark(#8a4f00,#f2b75d);--wa2:light-dark(#fdf0d9,#2c2210);
 --bad:light-dark(#b42318,#ff8a7c);--bad2:light-dark(#fde8e6,#2e1614);--blue:light-dark(#1d5fb8,#7fb2ff);--blue2:light-dark(#e8f0fb,#14213a);
 --hl:light-dark(#ffe58f,#6b5310);--paper:light-dark(#fffdf6,#f3efe2)}
@@ -28,7 +22,7 @@ button{cursor:pointer}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px}
 .app{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:56px minmax(0,1fr);height:100%}
 .rail{grid-row:1/3;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0}
-.rail .logo{width:40px;height:40px;margin-bottom:14px}
+.rail .logo{display:block;width:40px;height:40px;margin-bottom:14px}
 .rb{width:44px;height:44px;border-radius:10px;border:0;background:none;color:var(--mute);display:grid;place-items:center;position:relative}
 .rb:hover{background:var(--sunk);color:var(--ink)}
 .rb.on{background:var(--cu2);color:var(--cu)}
@@ -48,19 +42,19 @@ button{cursor:pointer}
 .ghost:hover{background:var(--sunk)}
 main{overflow:auto;position:relative}
 .wrap{padding:24px clamp(16px,2.4vw,32px) 40px;max-width:1500px;margin:0 auto}
-h1{font:700 24px/1.15 Archivo,Inter,sans-serif;font-stretch:110%;letter-spacing:-.01em;margin:0}
+h1{font:600 24px/1.15 Inter,sans-serif;letter-spacing:-.025em;margin:0}
 .sub{color:var(--mute);margin:4px 0 0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:20px 0}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .kpi span{color:var(--mute);font-size:12.5px}
-.kpi b{display:block;font:700 26px/1.2 Archivo,Inter,sans-serif;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpi b{display:block;font:600 26px/1.2 Inter,sans-serif;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .kpi small{font-size:12.5px;color:var(--mute)}
 .kpi small.g{color:var(--ok)}.kpi small.a{color:var(--wa)}
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .seg{display:inline-flex;background:var(--sunk);border:1px solid var(--line);border-radius:9px;padding:3px}
 .seg button{border:0;background:none;padding:5px 12px;border-radius:6px;color:var(--mute);font-weight:500}
 .seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .list .row{display:grid;grid-template-columns:36px minmax(0,1.3fr) minmax(0,2fr) 92px 96px 130px;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
 .list .row:last-child{border-bottom:0}
 .list .row:hover{background:var(--sunk)}
@@ -71,7 +65,7 @@ h1{font:700 24px/1.15 Archivo,Inter,sans-serif;font-stretch:110%;letter-spacing:
 .who span,.subj span{color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .subj b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:5px;font:500 11.5px/1.6 "IBM Plex Mono",monospace;white-space:nowrap}
 .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .c-ok{background:var(--ok2);color:var(--ok)}.c-wa{background:var(--wa2);color:var(--wa)}.c-bad{background:var(--bad2);color:var(--bad)}.c-mu{background:var(--sunk);color:var(--mute)}.c-bl{background:var(--blue2);color:var(--blue)}
 .c-run{background:var(--cu2);color:var(--cu)}.c-run::before{animation:pulse 1s infinite}
@@ -86,7 +80,7 @@ h1{font:700 24px/1.15 Archivo,Inter,sans-serif;font-stretch:110%;letter-spacing:
 .alert{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:10px;background:var(--blue2);color:var(--blue);margin-bottom:14px;font-size:13.5px}
 .alert svg{flex:none;width:18px;height:18px;margin-top:1px}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
-.pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .ph{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);font-weight:600}
 .ph span{font-weight:400;color:var(--mute);font-size:12.5px}
 .src{padding:16px;max-height:calc(100vh - 250px);overflow:auto;background:var(--sunk)}
@@ -104,7 +98,7 @@ h1{font:700 24px/1.15 Archivo,Inter,sans-serif;font-stretch:110%;letter-spacing:
 .paper::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1px;background:#e7a3a3}
 .paper .s.on{color:#1d2a52}
 .doc{background:#fff;color:#1a1d22;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:22px 20px;font-size:12px}
-.doc h4{margin:0;font:700 15px Archivo,sans-serif;font-stretch:115%}
+.doc h4{margin:0;font:700 15px Inter,sans-serif}
 .doc table{width:100%;border-collapse:collapse;margin-top:14px}
 .doc th{text-align:left;font-size:10.5px;color:#666;border-bottom:1.5px solid #222;padding:5px 4px}
 .doc td{border-bottom:1px solid #e5e5e5;padding:6px 4px;vertical-align:top}
@@ -155,7 +149,7 @@ h1{font:700 24px/1.15 Archivo,Inter,sans-serif;font-stretch:110%;letter-spacing:
 .sec:hover{background:var(--sunk)}
 .tot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:14px 16px;border-top:1px solid var(--line);background:var(--panel);position:sticky;bottom:0}
 .tot div span{display:block;font-size:12px;color:var(--mute)}
-.tot div b{font:700 18px Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot div b{font:600 18px Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .linewrap{max-height:calc(100vh - 320px);overflow:auto}
 .x{border:0;background:none;color:var(--faint);width:28px;height:28px;border-radius:6px}
 .x:hover{background:var(--bad2);color:var(--bad)}
@@ -164,7 +158,7 @@ h1{font:700 24px/1.15 Archivo,Inter,sans-serif;font-stretch:110%;letter-spacing:
 .scrim.open{display:grid}
 .modal{background:var(--panel);border-radius:16px;width:min(620px,100%);max-height:calc(100% - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .mhd{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-.mhd h3{margin:0;font:700 17px Archivo,Inter,sans-serif;flex:1}
+.mhd h3{margin:0;font:600 17px Inter,sans-serif;flex:1}
 .mbd{padding:18px 22px}
 .steps{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:10px}
 .steps li{display:flex;gap:12px;align-items:center;color:var(--faint)}
@@ -209,7 +203,7 @@ h1{font:700 24px/1.15 Archivo,Inter,sans-serif;font-stretch:110%;letter-spacing:
 .ask{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,0,0,.12);z-index:40;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s}
 .ask.open{transform:none}
 .ask header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.ask header h3{margin:0;flex:1;font:700 16px Archivo,Inter,sans-serif}
+.ask header h3{margin:0;flex:1;font:600 16px Inter,sans-serif}
 .alog{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
 .am{max-width:92%;padding:10px 13px;border-radius:12px;font-size:14px;line-height:1.55}
 .am p{margin:0 0 8px}.am p:last-child{margin:0}.am ul{margin:0 0 8px;padding-left:18px}.am li{margin-bottom:4px}
@@ -223,7 +217,7 @@ h1{font:700 24px/1.15 Archivo,Inter,sans-serif;font-stretch:110%;letter-spacing:
 .sugg button:hover{border-color:var(--cu);color:var(--cu)}
 .ask form{display:flex;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--line)}
 .ask input{flex:1;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--panel)}
-@media(max-width:640px){.askb span{display:none}.top .ghost{display:none}}
+@media(max-width:640px){.askb span{display:none}.top .ghost{display:none}.bookd{display:none!important}}
 @media(max-width:1100px){.list .row{grid-template-columns:36px minmax(0,1fr) 90px 120px}.list .row .subj,.list .row .ln-c{display:none}}
 @media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.src,.linewrap{max-height:none}.erp{display:none}}
 @media(max-width:640px){
@@ -239,7 +233,7 @@ h1{font:700 24px/1.15 Archivo,Inter,sans-serif;font-stretch:110%;letter-spacing:
 </style></head><body>
 <div class="app">
 <nav class="rail" aria-label="Main">
-<svg class="logo" viewBox="0 0 40 40" aria-label="Ferrule"><rect width="40" height="40" rx="10" fill="var(--cu)"/><path d="M11 13h18l-3 14H14z" fill="none" stroke="var(--cuink)" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 20h24" stroke="var(--cuink)" stroke-width="2.6" stroke-linecap="round"/></svg>
+<a href="../" class="logo" aria-label="Ferrule home"><svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="10" fill="var(--cu)"/><path d="M11 13h18l-3 14H14z" fill="none" stroke="var(--cuink)" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 20h24" stroke="var(--cuink)" stroke-width="2.6" stroke-linecap="round"/></svg></a>
 <button class="rb" data-v="today" aria-label="Today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M4 11l8-7 8 7v9H4z'/><path d='M10 20v-6h4v6'/></svg><span class="tip">Today</span></button>
 <button class="rb" data-v="inbox" aria-label="Quote inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg><span class="dot" id="inbN">0</span><span class="tip">Quote inbox</span></button>
 <button class="rb" data-v="quotes" aria-label="Open quotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M6 3h9l4 4v14H6z'/><path d='M14 3v5h5M9 13h6M9 17h4'/></svg><span class="dot" id="qN" style="background:var(--blue);color:#fff">0</span><span class="tip">Open quotes</span></button>
@@ -252,14 +246,15 @@ h1{font:700 24px/1.15 Archivo,Inter,sans-serif;font-stretch:110%;letter-spacing:
 <div class="sp"></div>
 <span class="erp"><i></i>Prophet 21 connected</span>
 <select class="sel" id="branch" aria-label="Branch"><option>Dayton branch</option><option>Springfield branch</option><option>All branches</option></select>
-<button class="askb" id="askb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg><span>Ask Ferrule</span></button>
+<button class="askb" id="askb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 7h11l-2 10h-7z"/><path d="M4 12h16"/></svg><span>Ask Ferrule</span></button>
 <button class="ghost" id="reset" title="Put the demo back to its starting state">Reset demo</button>
+<a class="btn pri bookd" href="https://calendly.com/rishi-mukherjee21/30min" target="_blank" rel="noopener" style="text-decoration:none;height:34px">Book a demo</a>
 <span class="av" title="Dana Ruiz, inside sales">DR</span>
 </header>
 <main id="main"></main>
 </div>
 <div class="scrim" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" id="modal"></div></div>
-<aside class="ask" id="ask" aria-label="Ask Ferrule"><header><svg width="20" height="20" viewBox="0 0 24 24" fill="var(--cu)"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg><h3>Ask Ferrule</h3><button class="x" id="askx" aria-label="Close">✕</button></header>
+<aside class="ask" id="ask" aria-label="Ask Ferrule"><header><svg width="20" height="20" style="color:var(--cu)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 7h11l-2 10h-7z"/><path d="M4 12h16"/></svg><h3>Ask Ferrule</h3><button class="x" id="askx" aria-label="Close">✕</button></header>
 <div class="alog" id="alog"><div class="am bot"><p>Ask me about part numbers, stock, quotes or customers. I answer from your catalog, price sheets and today's activity.</p></div></div>
 <div class="sugg" id="sugg"><button>What is NSK 6206DDU C3 in SKF?</button><button>What runs out this week?</button><button>Which quotes should I chase?</button><button>Margin on today's quotes</button><button>Tell me about Hollow Creek</button><button>Do we have food grade grease?</button></div>
 <form id="af"><input id="aq" placeholder="Ask about a part, customer or quote" autocomplete="off" aria-label="Question"><button class="btn pri" type="submit">Ask</button></form></aside>
@@ -277,7 +272,7 @@ photo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 xlsx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>',
 vm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M7 16.5h10"/></svg>',
 fax:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 9V3h10v6M5 9h14v9H5zM8 18v3h8v-3"/></svg>',
-spark:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
+spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 7h11l-2 10h-7z"/><path d="M4 12h16"/></svg>',
 info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'};
 const CHN={email:'Email',pdf:'PDF purchase order',photo:'Phone photo',xlsx:'Spreadsheet',vm:'Voicemail',fax:'Fax'};
 
@@ -301,8 +296,8 @@ l100s:['Lovejoy','L100 NBR','Jaw coupling spider L-100, nitrile','EA',9.5,3.8,90
 wg20:['Boston Gear','F718-20-B5-G','Worm gear reducer, 20:1, 56C input, 1.5 HP','EA',612,401,3,2],
 b6308:['SKF','6308-2RS1/C3','Ball bearing 40 x 90 x 23 mm, 2 rubber seals, C3','EA',38,17.5,26,10],
 b6308n:['NTN','6308LLU/2ASC3','Ball bearing 40 x 90 x 23 mm, 2 seals, C3 (exact brand)','EA',44,21,0,2],
-seal40:['SKF','15727','Oil seal 40 x 62 x 7 mm, nitrile, spring loaded','EA',7.8,3.1,48,30],
-seal40b:['SKF','15733','Oil seal 40 x 72 x 8 mm, nitrile, spring loaded','EA',8.9,3.6,22,25],
+seal40:['SKF','40x62x7 HMS5 RG','Oil seal 40 x 62 x 7 mm, nitrile, spring loaded','EA',7.8,3.1,48,30],
+seal40b:['SKF','40x72x8 HMS5 RG','Oil seal 40 x 72 x 8 mm, nitrile, spring loaded','EA',8.9,3.6,22,25],
 ha8s:['Shop built','HA-451-08-36-JJ','Hose assembly 1/2 in. 2-wire (Parker 451TC-8), 36 in., -08 JIC female swivel both ends','EA',48,21,-1,-1],
 ha8e:['Shop built','HA-451-08-36-JJ90','Hose assembly 1/2 in. 2-wire, 36 in., -08 JIC female swivel x -08 JIC female 90°','EA',56,25,-1,-1],
 ad68:['Parker','8-6 F5OX-S','Adapter -08 male ORB x -06 male JIC, steel','EA',6.4,2.4,140,90],
@@ -443,7 +438,7 @@ function today(m){
  ['8:47 AM','Matched Tri-State\'s PO through their own part numbers. All 5 lines matched.','inbox'],
  ['9:12 AM','Decoded Hollow Creek\'s shutdown list. Flagged a shields-versus-seals mismatch for a washdown line.','inbox'],
  ['10:05 AM','Read "NTN 6308LLU C3" off River Valley\'s photo and switched to the SKF interchange in stock.','inbox'],
- ['10:22 AM','Turned Delgado\'s voicemail into 2 hose assemblies and queued them in the hose shop.','inbox']];
+ ['10:22 AM','Turned Delgado\'s voicemail into 4 hose assemblies plus adapters and queued them in the hose shop.','inbox']];
  m.innerHTML=`<div class="wrap"><h1>Good morning, Dana</h1><p class="sub">Here is what Ferrule handled since 6 AM and what needs you.</p>
  <div class="kpis"><div class="kpi"><span>Quotes ready for you</span><b>${act.length}</b><small>${money0(val)} drafted</small></div>
  <div class="kpi"><span>Quotes to chase</span><b>${fu.length}</b><small class="a">${money0(fu.reduce((a,x)=>a+x.val,0))} waiting on customers</small></div>
@@ -452,7 +447,7 @@ function today(m){
  <div class="ins"><section class="card"><div class="vh"><h3>Needs you</h3></div>
  ${act.map(r=>{const[st,cl]=status(r);return`<button class="row2" data-go="inbox:${r.id}"><span class="ch">${ICON[r.ch]}</span><span><b>${CU[r.cu].n}</b><small>${r.subj}</small></span><span class="chip ${cl}">${st}</span></button>`}).join('')}
  ${fu.slice(0,2).map(x=>`<button class="row2" data-go="quotes"><span class="ch">${ICON.email}</span><span><b>Chase ${x.q}</b><small>${CU[x.cu].n} · ${money0(x.val)} · ${x.days} days quiet</small></span><span class="chip c-wa">Follow-up drafted</span></button>`).join('')}
- ${R.slice(0,2).map(r=>`<button class="row2" data-go="risk"><span class="ch" style="color:var(--bad)">${ICON.info}</span><span><b>${C[r.k][2].split(',')[0]}</b><small>Runs out ${fmtD(r.out)}, short ${r.short}</small></span><span class="chip c-bad">Stock risk</span></button>`).join('')}
+ ${R.slice(0,2).map(r=>`<button class="row2" data-go="risk"><span class="ch" style="color:var(--bad)">${ICON.info}</span><span><b>${C[r.k][2].split(',')[0]}</b><small>${r.free<=0?'Short now':'Runs out '+fmtD(r.out)}, short ${r.short}</small></span><span class="chip c-bad">Stock risk</span></button>`).join('')}
  </section>
  <section class="card"><div class="vh"><h3>What Ferrule did this morning</h3></div><ol class="feed">${feed.map(f=>`<li><span class="mono">${f[0]}</span><button data-go="${f[2]}">${f[1]}</button></li>`).join('')}</ol></section></div>
  <p class="note">Sample data for a fictional distributor.</p></div>`;
@@ -475,7 +470,7 @@ function ask(q){const s=q.toLowerCase();const d=decode(q);
   return`<p><b>${d.raw}</b> is a deep groove ball bearing, ${SER[d.ser]||''} series, <b>${d.bore} mm bore</b> (code ${d.bc}${+d.bc>=4?' × 5':''}), ${sealTxt}${d.c3?', C3 clearance (looser, for heat)':''}.</p>
   ${eq?`<table class="tbl ask-t"><thead><tr><th>Maker</th><th>Same bearing</th></tr></thead><tbody>${eq}</tbody></table>`:''}
   ${st.length?`<p>In stock: ${st.map(([k,c])=>`<b>${c[0]} ${c[1]}</b>, ${c[6]} at Dayton and ${c[7]} at Springfield, list ${money(c[4])}`).join('; ')}.</p>`:`<p>We don't stock this exact bearing. Closest: ${Object.values(C).filter(c=>c[1].startsWith(d.base)).map(c=>c[0]+' '+c[1]).join(', ')||'none in the sample catalog'}.</p>`}`}
- if(/risk|run out|stock ?out|short/.test(s)){const R=riskRows().filter(r=>r.short>0);return`<p>${R.length} items run out at Dayton before a reorder could arrive:</p><ul>${R.map(r=>`<li><b>${C[r.k][0]} ${C[r.k][1]}</b> runs out ${fmtD(r.out)}, short ${r.short}. ${C[r.k][7]>=r.short?'Springfield can cover it.':'Needs an expedited PO.'}</li>`).join('')}</ul><p><a href="#" data-av="risk">Open stock risk</a></p>`}
+ if(/risk|run out|stock ?out|short/.test(s)){const R=riskRows().filter(r=>r.short>0);return`<p>${R.length} items run out at Dayton before a reorder could arrive:</p><ul>${R.map(r=>`<li><b>${C[r.k][0]} ${C[r.k][1]}</b> ${r.free<=0?'is short now':'runs out '+fmtD(r.out)}, short ${r.short}. ${C[r.k][7]>=r.short?'Springfield can cover it.':'Needs an expedited PO.'}</li>`).join('')}</ul><p><a href="#" data-av="risk">Open stock risk</a></p>`}
  if(/follow|chase|open quote|quiet/.test(s)){const f=S.qs.filter(x=>x.st!=='Won'&&!x.fu);return`<p>${f.length} open quotes worth <b>${money0(f.reduce((a,x)=>a+x.val,0))}</b> are waiting on customers. Biggest first:</p><ul>${f.sort((a,b)=>b.val-a.val).map(x=>`<li><b>${x.q}</b>, ${CU[x.cu].n}, ${money0(x.val)}, ${x.days} days. ${x.why}</li>`).join('')}</ul><p><a href="#" data-av="quotes">Open quotes</a></p>`}
  if(/margin/.test(s)){const rows=S.reqs.filter(r=>!r.pending).map(r=>[CU[r.cu].n,totals(r)]).sort((a,b)=>a[1].mg-b[1].mg);return`<p>Margin on today's drafted quotes, lowest first:</p><ul>${rows.map(([n,t])=>`<li>${n}: <b>${t.mg.toFixed(1)}%</b> on ${money0(t.sub)}</li>`).join('')}</ul><p>Tri-State is lowest because of their OEM contract at 66% of list.</p>`}
  const cuHit=Object.values(CU).find(c=>s.includes(c.n.toLowerCase().split(' ')[0]));
@@ -539,7 +534,7 @@ function source(r){
  if(r.ch==='vm'){let b='',s=7;for(let i=0;i<64;i++){s=s*16807%2147483647;b+=`<i style="height:${20+s%80}%"></i>`}
   return`<div class="vm"><div class="wave"><button class="play" aria-label="Play voicemail"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></button><div class="w">${b}</div><span class="mono">0:41</span></div><div style="font-size:12.5px;color:var(--mute);margin-bottom:6px">Transcript</div><div class="body">${fill(r.body)}</div></div>`}
  if(r.ch==='photo')return`<span class="att">${ICON.photo}${r.file}</span><div class="photo"><svg viewBox="0 0 300 220" style="width:100%;display:block" role="img" aria-label="Photo of a worn bearing stamped NTN 6308LLU C3"><defs><radialGradient id="st" cx=".4" cy=".35"><stop offset="0" stop-color="#d9dde2"/><stop offset="1" stop-color="#7c838c"/></radialGradient><path id="arc" d="M80 110a70 70 0 1 1 140 0"/></defs><rect width="300" height="220" fill="#4a443d"/><ellipse cx="156" cy="196" rx="96" ry="14" fill="#2c2824"/><circle cx="150" cy="110" r="92" fill="url(#st)"/><circle cx="150" cy="110" r="92" fill="none" stroke="#5c636b" stroke-width="3"/><circle cx="150" cy="110" r="62" fill="#3a3f45"/><circle cx="150" cy="110" r="58" fill="#2b2f34"/><circle cx="150" cy="110" r="40" fill="url(#st)"/><circle cx="150" cy="110" r="22" fill="#4a443d"/><path d="M95 160q20-8 30 6" stroke="#8a5a2b" stroke-width="5" fill="none" opacity=".55"/><text font-family="IBM Plex Mono,monospace" font-size="15" font-weight="600" fill="#2a2e33" letter-spacing="2"><textPath href="#arc" startOffset="50%" text-anchor="middle">NTN 6308LLU/2AS C3</textPath></text><text x="150" y="190" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#3a3f45">JAPAN</text></svg></div><div class="mail" style="margin-top:12px"><div class="mh"><span>From</span><b>${r.from}, ${r.addr}</b><span>Received</span><b>${r.at}</b></div><div class="body">${fill(r.body)}</div></div>`;
- if(r.ch==='xlsx')return`<span class="att" style="color:var(--ok)">${ICON.xlsx}${r.file}</span><div class="sheet"><table><tr><th></th><th>A · Property</th><th>B · Filter size</th><th>C · Qty</th></tr>${r.src.map((c,i)=>`<tr><td>${i+2}</td><td>${c[0]}</td><td>${sp(i,c[1])}</td><td style="text-align:right">${sp(i,c[2])}</td></tr>`).join('')}</table></div>`;
+ if(r.ch==='xlsx')return`<span class="att" style="color:var(--ok)">${ICON.xlsx}${r.file}</span><div class="sheet"><table><tr><th></th><th>A · Location</th><th>B · Part</th><th>C · Qty</th></tr>${r.src.map((c,i)=>`<tr><td>${i+2}</td><td>${c[0]}</td><td>${sp(i,c[1])}</td><td style="text-align:right">${sp(i,c[2])}</td></tr>`).join('')}</table></div>`;
  if(r.ch==='pdf')return`<span class="att">${ICON.pdf}${r.file}</span><div class="doc"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h4>${r.org}</h4>${r.orgLine}</div><div style="text-align:right"><b>PURCHASE ORDER</b><br>${r.docNo}<br>Dec 7, 2026</div></div><div style="margin-top:12px">Vendor: Bramble &amp; Pike Bearing &amp; Power · Deliver: ${r.meta.Delivery}</div><table><tr><th>Our part #</th><th>Description</th><th style="text-align:right">Qty</th></tr>${r.src.map((c,i)=>`<tr><td>${sp(i,c[0])}</td><td>${sp(i,c[1])}</td><td style="text-align:right">${c[2]}</td></tr>`).join('')}</table><div style="margin-top:14px">${r.docFoot}</div></div>`;
  if(r.ch==='fax')return`<span class="att">${ICON.fax}${r.file}</span><div class="doc fax"><div class="noise"></div><b>${r.org}</b><br>${r.orgLine}<br>TO: BRAMBLE &amp; PIKE BEARING &amp; POWER<table><tr><th>LN</th><th>QTY</th><th>DESCRIPTION</th></tr>${r.src.map((c,i)=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td>${sp(i,c[2])}</td></tr>`).join('')}</table><div style="margin-top:14px">${r.docFoot}</div></div>`;
 }
@@ -641,7 +636,7 @@ function insights(m){
  <div class="kpis"><div class="kpi"><span>Median time to draft</span><b>52 sec</b><small class="g">from request received to draft quote</small></div>
  <div class="kpi"><span>Lines matched with no edits</span><b>${Math.round(clean/lines*100)}%</b><small>${clean} of ${lines} lines today</small></div>
  <div class="kpi"><span>Quotes sent today</span><b>${S.reqs.filter(r=>r.sent).length}</b><small>${S.reqs.filter(r=>!r.sent).length} still open</small></div>
- <div class="kpi"><span>Rep time back this week</span><b>11.5 hrs</b><small>estimated, at 6 min saved per line</small></div></div>
+ <div class="kpi"><span>Rep time back this week</span><b>11.5 hrs</b><small>estimated, at 3 min saved per line</small></div></div>
  <div class="ins"><section class="card" style="padding:16px 18px"><h3 style="margin:0 0 10px;font-size:15px">Today's requests by channel</h3>${Object.entries(byCh).map(([k,v])=>`<div class="hb"><span>${CHN[k]}</span><div class="t"><i style="width:${v/mx*100}%"></i></div><span class="num">${v}</span></div>`).join('')}<p class="rs" style="margin-top:10px">Only one request arrived in a format your ERP could import on its own.</p></section>
  <section class="card" style="padding:16px 18px"><h3 style="margin:0 0 6px;font-size:15px">Shorthand Ferrule learned this week</h3><table class="tbl"><thead><tr><th>Customer wrote</th><th>Ferrule now reads it as</th></tr></thead><tbody>${learned.map(([a,b])=>`<tr><td class="mono">${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></section></div>
  <p class="note">Sample data. Weekly figures are illustrative.</p></div>`;
