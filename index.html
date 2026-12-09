@@ -269,21 +269,15 @@ h3{font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .res .two div+div{padding-left:20px;border-left:1px solid #33373d}
 .res .two b{display:block;font:600 22px Inter,sans-serif;letter-spacing:-.02em;color:#fff;margin-top:4px}
 .res small{color:#9aa0a8;font-size:14px}
-/* pricing */
-.pt{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:1px solid var(--rule2);border-radius:12px;overflow:hidden;font-size:15px}
-.pt th,.pt td{padding:14px 18px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
-.pt td+td,.pt th+th{border-left:1px solid var(--rule)}
-.pt thead th{background:#fbfaf7;vertical-align:bottom;padding-top:22px;padding-bottom:20px}
-.pt .pr{font:600 32px/1.1 Inter,sans-serif;letter-spacing:-.03em;margin-top:10px;display:block}
-.pt .pr small{font:400 14px Inter,sans-serif;letter-spacing:0;color:var(--mute)}
-.pt thead p{font-size:14px;color:var(--mute);font-weight:400;margin-top:4px}
-.pt tbody th{font-weight:400;color:var(--ink2);width:30%}
-.pt .y{font-family:"IBM Plex Mono",monospace;font-size:13.5px}
-.pt .hot{box-shadow:inset 0 2px 0 var(--cu)}
-.pt tfoot td{border-bottom:0;padding:16px 18px}
-.pilot{margin-top:16px;padding:20px 22px;border:1px solid var(--rule2);border-radius:12px;display:flex;gap:14px 28px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--white)}
-.pilot p{max-width:74ch;color:var(--ink2)}
-.pilot b{color:var(--ink);font-weight:600}
+/* pilot */
+.pilot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px;align-items:start}
+.pilot ol{list-style:none;padding:0;margin:0;border-top:1px solid var(--ink)}
+.pilot li{display:grid;grid-template-columns:40px minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--rule)}
+.pilot li i{font:500 13px/1.9 "IBM Plex Mono",monospace;font-style:normal;color:var(--mute)}
+.pilot li b{display:block;font-weight:600;font-size:16.5px}
+.pilot li p{color:var(--ink2);margin-top:4px;max-width:62ch}
+.pilot .ctas{margin-top:28px}
+@media (max-width:860px){.pilot{grid-template-columns:1fr}}
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px}
 .qs{border-top:1px solid var(--ink)}
@@ -348,7 +342,7 @@ footer a:hover{color:#fff}
 </style></head><body>
 <header class="nav"><div class="in">
 <a class="logo" href="#top" aria-label="Ferrule home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#b4532a"/><path d="M9 10h14l-2.5 12h-9z" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M6 16h20" stroke="#fff" stroke-width="2.6"/></svg>Ferrule</a>
-<nav class="links" aria-label="Sections"><a href="#agents">Agents</a><a href="#how">How it works</a><a href="#interchange">Interchange</a><a href="demo/">Demo</a><a href="#security">Your data</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<nav class="links" aria-label="Sections"><a href="#agents">Agents</a><a href="#how">How it works</a><a href="#interchange">Interchange</a><a href="demo/">Demo</a><a href="#security">Your data</a><a href="#faq">FAQ</a></nav>
 <a class="btn dk" href="#book" data-book>Book a demo</a>
 </div></header>
 
@@ -506,26 +500,18 @@ footer a:hover{color:#fff}
 <div><label for="r4">Loaded cost of a rep per hour <output id="o4"></output></label><input type="range" id="r4" min="20" max="70" value="38"></div>
 </div></div>
 <div class="res" aria-live="polite"><p class="lab">Rep time back each month</p><div class="big" id="rh"></div><small id="rhs"></small>
-<div class="two"><div><small>Value of that time</small><b id="rv"></b></div><div><small>Ferrule plan</small><b id="rp"></b></div></div>
-<p style="margin-top:6px;color:#d4d7db" id="rx"></p><p style="margin-top:12px;font-size:13px;color:#9aa0a8">Estimate based on 21 working days a month. A pilot measures your real numbers.</p></div>
+<div class="two"><div><small>Value of that time</small><b id="rv"></b></div><div><small>Equal to</small><b id="rp"></b></div></div>
+<p style="margin-top:12px;font-size:13px;color:#9aa0a8">Estimate based on 21 working days a month. A pilot measures your real numbers.</p></div>
 </div></section>
 
-<section class="sec" id="pricing"><div class="in">
-<div class="sh"><div><p class="lab"><b>08</b> Pricing</p><h2>Priced per location, not per seat</h2></div><p class="lead">Every rep, counter person and buyer gets access. If Ferrule doesn't pay for itself in rep hours during the pilot, you walk away.</p></div>
-<div class="scroll"><table class="pt">
-<thead><tr><th></th><th scope="col"><h3>Counter</h3><span class="pr">$1,200<small> / month</small></span><p>One or two branches</p></th><th scope="col" class="hot"><h3>Branch network</h3><span class="pr">$1,900<small> / month</small></span><p>Up to 10 branches</p></th><th scope="col"><h3>Larger groups</h3><span class="pr">Custom</span><p>10+ branches, multiple ERPs</p></th></tr></thead>
-<tbody>
-<tr><th scope="row">Users</th><td class="y">Unlimited</td><td class="y">Unlimited</td><td class="y">Unlimited</td></tr>
-<tr><th scope="row">Email, fax, PDF, photo and spreadsheet requests</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-<tr><th scope="row">Decoding, interchange, customer pricing</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-<tr><th scope="row">Voicemail and text requests</th><td class="y">&ndash;</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-<tr><th scope="row">Transfers between branches</th><td class="y">&ndash;</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-<tr><th scope="row">Reorder suggestions and draft POs</th><td class="y">&ndash;</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-<tr><th scope="row">ERP connection</th><td class="y">Export and import</td><td class="y">Direct, when available</td><td class="y">Multiple ERPs</td></tr>
-</tbody>
-<tfoot><tr><td></td><td><a class="btn" href="#book" data-book>Book a demo</a></td><td><a class="btn dk" href="#book" data-book>Book a demo</a></td><td><a class="btn" href="#book" data-book>Talk to us</a></td></tr></tfoot>
-</table></div>
-<div class="pilot"><p><b>30-day paid pilot, $1,500.</b> We load your catalog, price sheets and the last six months of quotes, then run alongside your team on real requests. The full fee comes off your first year if you continue.</p><a class="btn" href="#book" data-book>Ask about a pilot</a></div>
+<section class="sec" id="pilot"><div class="in pilot">
+<div><p class="lab"><b>08</b> Pilots</p><h2 style="margin-top:20px">Start with 30 days on your own requests</h2><p class="lead" style="margin-top:18px">Every rep, counter person and buyer gets access. We scope each pilot on a short call, around your branches and your ERP.</p>
+<div class="ctas"><a class="btn dk" href="https://calendly.com/rishi-mukherjee21/30min" target="_blank" rel="noopener" data-book>Book a demo <span class="ar">&rarr;</span></a></div></div>
+<ol>
+<li><i>01</i><span><b>We load your data</b><p>Your catalog, customer price sheets, cross-reference sheets and the last six months of quotes.</p></span></li>
+<li><i>02</i><span><b>Ferrule runs alongside your team</b><p>It drafts quotes on real requests. Your reps approve or correct every one, and nothing is written back to your systems.</p></span></li>
+<li><i>03</i><span><b>You decide on the numbers</b><p>At the end you see the hours saved and the quotes turned faster. If it isn't saving your reps real time, you stop and we delete your data.</p></span></li>
+</ol>
 </div></section>
 
 <section class="sec" id="faq"><div class="in faq">
@@ -537,7 +523,7 @@ footer a:hover{color:#fff}
 <details><summary><i>04</i>Will this replace our inside sales team?</summary><p>No. It takes the retyping and catalog-flipping off their desks so they can answer more requests, call customers back faster and spend their time on quotes that need judgment.</p></details>
 <details><summary><i>05</i>Does it handle hose assemblies?</summary><p>Yes. A spoken or written hose spec becomes a structured assembly: hose, both ends, orientation, length and quantity, priced and ready for your hose shop.</p></details>
 <details><summary><i>06</i>Do our customers need to change anything?</summary><p>No. They keep emailing, faxing, texting and calling the way they always have.</p></details>
-<details><summary><i>07</i>What does the pilot cost, and what if it doesn't work?</summary><p>$1,500 for 30 days. If you continue, it comes off your first year. If Ferrule isn't saving your reps real time by the end, you stop and we delete your data.</p></details>
+<details><summary><i>07</i>How is Ferrule priced?</summary><p>Per location, not per seat, so everyone at the counter can use it. We scope a pilot to your branches and ERP on the first call. If Ferrule isn't saving your reps real time by the end of it, you stop and we delete your data.</p></details>
 <details><summary><i>08</i>Who's behind Ferrule?</summary><p>Ferrule is a small, new company. You'll work directly with the founder, Rishi, from the first call through the pilot.</p></details>
 </div></div></section>
 
@@ -553,7 +539,7 @@ footer a:hover{color:#fff}
 </div></section>
 
 <footer><div class="in"><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#b4532a"/><path d="M9 10h14l-2.5 12h-9z" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M6 16h20" stroke="#fff" stroke-width="2.6"/></svg>Ferrule</a>
-<nav aria-label="Footer"><a href="#how">How it works</a><a href="#interchange">Interchange</a><a href="#security">Your data</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="demo/">Demo</a></nav>
+<nav aria-label="Footer"><a href="#how">How it works</a><a href="#interchange">Interchange</a><a href="#security">Your data</a><a href="#pilot">Pilots</a><a href="#faq">FAQ</a><a href="demo/">Demo</a></nav>
 <span>&copy; 2026 Ferrule &middot; <a href="mailto:rishi@ferrule.ai">rishi@ferrule.ai</a></span></div></footer>
 
 <div class="scrim" id="scrim" aria-hidden="true"><div class="bm" role="dialog" aria-modal="true" aria-labelledby="bmt">
@@ -616,10 +602,9 @@ $('#product').addEventListener('touchstart',()=>clearInterval(timer),{passive:tr
 show(0);auto();
 const rv=()=>{const a=+$('#r1').value,b=+$('#r2').value,c=+$('#r3').value,d=+$('#r4').value;
 $('#o1').textContent=a;$('#o2').textContent=b;$('#o3').textContent=c+' min';$('#o4').textContent='$'+d;
-const hrs=a*b*c*21/60,val=hrs*d,plan=a<=4?1200:1900;
+const hrs=a*b*c*21/60,val=hrs*d,fte=hrs/(8*21);
 $('#rh').textContent=Math.round(hrs).toLocaleString('en-US')+' hours';$('#rhs').textContent='About '+(hrs/a/21).toFixed(1)+' hours per rep per day';
-$('#rv').textContent='$'+Math.round(val).toLocaleString('en-US');$('#rp').textContent='$'+plan.toLocaleString('en-US')+(plan<1900?' (Counter)':' (Branch network)');
-$('#rx').textContent=val>plan?'About '+(val/plan).toFixed(1)+'x the cost of Ferrule, before counting any extra orders.':'At these numbers, rep time alone doesn\'t cover the plan. Faster quotes and fewer errors would have to make up the rest.'};
+$('#rv').textContent='$'+Math.round(val).toLocaleString('en-US');$('#rp').textContent=fte.toFixed(1)+' full-time rep'+(fte.toFixed(1)==='1.0'?'':'s');};
 ['#r1','#r2','#r3','#r4'].forEach(k=>$(k).addEventListener('input',rv));rv();
 /* booking modal with Calendly inline */
 const CAL='https://calendly.com/rishi-mukherjee21/30min';
