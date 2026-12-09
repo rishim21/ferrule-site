@@ -339,6 +339,169 @@ footer a:hover{color:#fff}
 @media(max-width:780px){.live{display:none}.mobdemo{display:block}.mobdemo .ctas{margin-top:20px}.hgrid,.sh,.split,.roi,.faq,.bgrid{grid-template-columns:minmax(0,1fr)}.dgrid{grid-template-columns:minmax(0,1fr)}.dcol+.dcol{border-left:0;border-top:1px solid var(--rule)}.dcol{min-height:0}.dtop .ttl{display:none}.cm{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:36px minmax(0,1fr)}.prow p,.prow .ex{grid-column:2/-1}.inbox .hd,.inbox .r{grid-template-columns:minmax(0,1fr) auto}.inbox .c2,.inbox .c3{display:none}.pt{font-size:14px}.pt th,.pt td{padding:12px 10px}.pt .pr{font-size:24px}.pt tfoot .btn{padding:0 12px}}
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}.st,.st+.st{padding:20px 0;border-left:0}.st+.st{border-top:1px solid var(--rule)}.cm>div{grid-template-columns:minmax(0,1fr);gap:6px}.nav .btn{padding:0 12px}.key{grid-template-columns:8px 88px minmax(0,1fr)}summary{grid-template-columns:32px minmax(0,1fr)}details p{padding-left:32px}.scrim{padding:0}.bm{height:100%;border-radius:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+/* hero ticker */
+.tick{border:1px solid var(--rule2);background:var(--white);border-radius:10px;padding:12px 14px;margin-bottom:22px;box-shadow:0 1px 2px rgba(20,21,23,.04)}
+.tick .th{display:flex;justify-content:space-between;align-items:center;font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tick .th span:first-child{display:flex;align-items:center;gap:8px;color:var(--ink2)}
+.live{width:7px;height:7px;border-radius:50%;background:var(--cu);display:inline-block;position:relative;flex:none}
+.live::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--cu);opacity:0;animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.4);opacity:0}}
+.tw{position:relative;height:44px;overflow:hidden;margin-top:9px}
+.tw p{position:absolute;inset:0;font-size:14px;line-height:1.5;color:var(--ink);transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s;display:flex;gap:10px}
+.tw p .t{font:500 12px/1.75 "IBM Plex Mono",monospace;color:var(--mute);flex:none}
+.tw p.in{transform:translateY(100%);opacity:0}.tw p.out{transform:translateY(-100%);opacity:0}
+/* walkthrough */
+.wt{border:1px solid var(--rule2);border-radius:14px;background:var(--white);overflow:hidden;box-shadow:0 1px 2px rgba(20,21,23,.04),0 24px 48px -24px rgba(20,21,23,.2)}
+.wbar{display:flex;align-items:center;gap:16px;height:44px;padding:0 16px;border-bottom:1px solid var(--rule);background:#faf9f6;font-size:13px}
+.wdots{display:flex;gap:6px}.wdots i{width:10px;height:10px;border-radius:50%;background:#dcd7cd}
+.wcrumb{color:var(--mute)}.wcrumb em{font-style:normal;margin:0 6px;color:var(--rule2)}
+.wclock{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--mute)}
+.wclock .mono{color:var(--ink);font-weight:600;font-size:13px;min-width:34px;text-align:right}
+.wt.s5 .wclock .live{background:var(--ok)}.wt.s5 .wclock .live::after{display:none}
+.wbody{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);height:478px;background:#f7f5f0}
+.wp{padding:14px;overflow:hidden;position:relative}
+.wp+.wp{border-left:1px solid var(--rule)}
+.wph{display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 11.5px/1 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);height:24px;margin-bottom:8px}
+.wph .mono{letter-spacing:0;text-transform:none;font-size:13px;color:var(--ink);font-weight:600}
+.wcnt{background:var(--ink);color:#fff;border-radius:999px;font-size:11px;padding:3px 8px;transition:background .3s}
+.wt.s0 .wcnt{background:var(--cu)}
+.ml{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid #e6e2d9;border-radius:9px;padding:9px 10px;margin-bottom:7px;font-size:12.5px;line-height:1.35}
+.ml b{display:block;font-weight:600;font-size:13px}.ml small{color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml .mt{font:500 11px "IBM Plex Mono",monospace;color:var(--mute);align-self:start}
+.avs{width:28px;height:28px;border-radius:50%;background:var(--cuL);color:var(--cuD);display:grid;place-items:center;font:600 10.5px Inter,sans-serif}
+.avs.g{background:#ecebe7;color:var(--mute)}
+.mnew{opacity:0;transform:translateY(-14px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1.2),border-color .4s,box-shadow .4s}
+.wt.s0 .mnew{opacity:1;transform:none;border-color:var(--cu);box-shadow:0 0 0 3px rgba(180,83,42,.12)}
+.wt.s1 .mnew{border-color:#e6e2d9;box-shadow:none;background:#fdf9f6}
+.wold{transition:opacity .4s,max-height .5s ease;max-height:200px;overflow:hidden}
+.wt.s1 .wold{opacity:0;max-height:0}
+.mbody{font-size:12.5px;line-height:1.55;color:var(--ink2);background:#fff;border:1px solid #e6e2d9;border-radius:9px;padding:12px;opacity:0;transform:translateY(8px);transition:opacity .45s .25s,transform .45s .25s}
+.wt.s1 .mbody{opacity:1;transform:none}
+.mbody p+p{margin-top:8px}.mfrom{display:block;color:var(--mute);font-size:11px;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbody mark{background:transparent;color:inherit;border-radius:3px;padding:0 2px;transition:background .35s calc(.7s + var(--k)*.35s)}
+.wt.s1 .mbody mark{background:var(--hl)}.wt.s1 .mbody mark.mm{background:#ece6da}
+.wmeta{display:flex;gap:5px}.wmeta em{white-space:nowrap;font-style:normal;letter-spacing:0;text-transform:none;font:500 11px Inter,sans-serif;color:var(--ink2);background:#fff;border:1px solid var(--rule2);border-radius:999px;padding:3px 8px;opacity:0;transform:scale(.9);transition:opacity .3s calc(2s + var(--k)*.2s),transform .3s calc(2s + var(--k)*.2s)}
+.wt.s1 .wmeta em{opacity:1;transform:none}
+.wln{background:#fff;border:1px solid #e6e2d9;border-radius:10px;padding:8px 11px;margin-bottom:6px;opacity:0;transform:translateX(-12px);transition:opacity .45s calc(1.1s + var(--k)*.35s),transform .45s calc(1.1s + var(--k)*.35s)}
+.wt.s1 .wln{opacity:1;transform:none}
+.lt{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px}.lt .raw{font-weight:600}.lt .q{color:var(--mute);font-size:12px}
+.sg{display:flex;gap:4px;max-height:0;overflow:hidden;transition:max-height .4s calc(var(--k)*.6s)}
+.wt.s2 .sg{max-height:60px}
+.sg span{flex:1 1 0;border-top:2.5px solid var(--c);padding-top:4px;margin-top:6px;opacity:0;transform:translateY(6px);transition:opacity .3s calc(var(--k)*.6s + var(--j)*.12s + .1s),transform .3s calc(var(--k)*.6s + var(--j)*.12s + .1s)}
+.wt.s2 .sg span{opacity:1;transform:none}
+.sg b{display:block;font:600 12.5px "IBM Plex Mono",monospace}.sg small{display:block;font-size:10.5px;color:var(--mute);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtc{font-size:12.5px;display:flex;align-items:center;gap:6px;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s calc(var(--k)*.6s + .5s),opacity .35s calc(var(--k)*.6s + .5s),margin .35s calc(var(--k)*.6s + .5s)}
+.wt.s2 .mtc{max-height:30px;opacity:1;margin-top:5px}
+.mtc .to{color:var(--cu);font-family:"IBM Plex Mono",monospace}.mtc b{font-size:12.5px}
+.mtc .hist{margin-left:auto;font-size:11px;color:var(--mute);white-space:nowrap}
+.sp{display:flex;justify-content:space-between;max-height:0;opacity:0;overflow:hidden;font-size:12px;transition:max-height .35s calc(var(--k)*.45s),opacity .35s calc(var(--k)*.45s),margin .35s calc(var(--k)*.45s),padding .35s calc(var(--k)*.45s)}
+.wt.s3 .sp{max-height:30px;opacity:1;margin-top:5px;padding-top:5px;border-top:1px dashed var(--rule2)}
+.sp .stk{color:var(--ok);font-size:11.5px}.sp .stk::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}
+.sp .pr{font-weight:600}
+.wp3{display:flex;flex-direction:column}
+.wst{position:relative;height:22px;width:84px}
+.wst em{position:absolute;right:0;font:500 11px Inter,sans-serif;letter-spacing:0;text-transform:none;border-radius:999px;padding:4px 9px;transition:opacity .3s,transform .3s}
+.wst .d{background:#ecebe7;color:var(--ink2)}.wst .a{background:#e3efe6;color:var(--ok);opacity:0;transform:scale(.8)}.wst .s{background:var(--ink);color:#fff;opacity:0;transform:scale(.8)}
+.wt.s4 .wst .d{opacity:0}.wt.s4 .wst .a{opacity:1;transform:none}.wt.s5 .wst .a{opacity:0}.wt.s5 .wst .s{opacity:1;transform:none}
+.qcu{opacity:.25;transition:opacity .4s}.wt.s3 .qcu{opacity:1}
+.qcu b{display:block;font-size:14px}.qcu small{color:var(--mute);font-size:11.5px}
+.qls{margin-top:10px;border-top:1px solid var(--rule)}
+.qls div{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:6px 0;border-bottom:1px solid var(--rule);opacity:.18;transition:opacity .35s calc(.4s + var(--k)*.45s)}
+.qls div b{font-size:12px}.qls small{color:var(--mute)}
+.wt.s3 .qls div{opacity:1}
+.qtot{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 4px;font-size:12px;color:var(--mute)}.qtot b{font-size:20px;color:var(--ink);letter-spacing:-.02em}
+.qck{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--ink2)}
+.qck span{display:flex;align-items:center;gap:7px;opacity:0;transition:opacity .3s calc(2s + var(--k)*.25s)}
+.qck span::before{content:"";width:7px;height:4px;border:solid var(--ok);border-width:0 0 1.6px 1.6px;transform:rotate(-45deg) translateY(-1px)}
+.wt.s3 .qck span{opacity:1}
+.qbtn{margin-top:auto;position:relative;height:38px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;display:grid;place-items:center;transition:background .3s,transform .12s;opacity:.35}
+.wt.s3 .qbtn{opacity:1}
+.qbtn span{grid-area:1/1;transition:opacity .25s}.qbtn .b2{opacity:0}
+.wt.press .qbtn{transform:scale(.96)}
+.wt.s4 .qbtn{background:var(--ok)}.wt.s4 .qbtn .b1{opacity:0}.wt.s4 .qbtn .b2{opacity:1}
+.rep{position:absolute;left:14px;right:14px;bottom:14px;background:#fff;border:1px solid var(--rule2);border-radius:10px;padding:11px 12px;font-size:12px;line-height:1.5;color:var(--ink2);box-shadow:0 18px 36px -16px rgba(20,21,23,.3);opacity:0;transform:translateY(16px);transition:opacity .45s .3s,transform .45s .3s cubic-bezier(.2,.8,.2,1.1)}
+.rep small{display:block;font:500 11px "IBM Plex Mono",monospace;color:var(--ok);margin-bottom:4px}
+.wt.s5 .rep{opacity:1;transform:none}
+.cur{position:absolute;width:22px;height:22px;left:50%;top:80%;opacity:0;pointer-events:none;transition:left 1s cubic-bezier(.5,0,.2,1),top 1s cubic-bezier(.5,0,.2,1),opacity .3s;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.wt.cur-on .cur{opacity:1}
+.wctl{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.wsteps{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.wsteps button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:7px;padding:4px 2px 2px;font-size:13px;color:var(--mute);transition:color .2s}
+.wsteps button:focus-visible{outline:2px solid var(--cu);outline-offset:3px;border-radius:4px}
+.wsteps button i{display:block;height:3px;border-radius:2px;background:var(--rule);overflow:hidden;position:relative}
+.wsteps button i em{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink)}
+.wsteps button.done i em{width:100%;background:var(--ink2)}
+.wsteps button span{display:flex;gap:7px}.wsteps button span em{font-style:normal}.wsteps button span b{font:500 12px/1.6 "IBM Plex Mono",monospace;color:var(--rule2)}
+.wsteps button.on,.wsteps button:hover{color:var(--ink)}.wsteps button.on span b{color:var(--cu)}
+.wpp{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;border:1px solid var(--rule2);display:grid;place-items:center;flex:none;background:var(--white)}
+.wpp:hover{border-color:var(--ink)}.wpp:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
+.wpp svg{width:13px;height:13px;fill:var(--ink);grid-area:1/1}.wpp .ipl,.wpp.paused .ip{display:none}.wpp.paused .ipl{display:block}
+.wcap{margin-top:14px;font-size:15px;color:var(--ink2);min-height:48px;max-width:72ch}
+.wcap b{color:var(--ink);font-weight:600}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;border-top:1px solid var(--ink);padding-top:20px}
+.works p:not(.lab){font-size:14.5px;color:var(--ink2);margin-top:10px}
+.bld{font-size:10.5px;letter-spacing:.04em;color:var(--warn);background:#f6ecd8;border-radius:999px;padding:3px 7px}
+@media(max-width:860px){
+.wbody{grid-template-columns:minmax(0,1fr);height:440px}
+.wp{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.wp+.wp{border-left:0}
+.wt[data-pane="1"] .wp1,.wt[data-pane="2"] .wp2,.wt[data-pane="3"] .wp3{opacity:1;visibility:visible;transition:opacity .35s}
+.wsteps{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.wsteps button span{flex-direction:column;gap:0;font-size:11.5px;line-height:1.25}
+.works{grid-template-columns:minmax(0,1fr);gap:18px}
+.wcl2{display:none}}
+@media(max-width:520px){.wsteps button span em{display:none}.wsteps button span b{font-size:12px}}
+/* getting started */
+.gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gc .n{display:block;color:var(--cu);font-size:13px;margin:20px 0 8px}
+.gc p{color:var(--ink2);font-size:15px;margin-top:8px}
+.gu{height:244px;border:1px solid var(--rule);border-radius:12px;background:#eeebe4;padding:14px;position:relative;overflow:hidden;font-size:12.5px}
+.gu>*{position:relative}
+.gch{display:flex;justify-content:space-between;font-weight:600;font-size:13px}.gch .mono{font-weight:500;color:var(--mute);font-size:11.5px}
+.gdays{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}
+.gdays span{background:#fff;border:1px solid #e3dfd6;border-radius:7px;text-align:center;padding:5px 0;font-weight:600;font-size:13px;line-height:1.2}
+.gdays small{display:block;font-weight:400;font-size:10px;color:var(--mute)}
+.gdays .on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.gslots{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.gslots button{all:unset;cursor:pointer;background:#fff;border:1px solid #e3dfd6;border-radius:7px;padding:5px 10px;font:500 12px "IBM Plex Mono",monospace;transition:border-color .2s,background .3s,color .3s}
+.gslots button:hover{border-color:var(--ink)}
+.gslots button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.gs.go .gslots .pick{background:var(--cu);border-color:var(--cu);color:#fff;transition-delay:.9s}
+.gsent{position:absolute!important;left:14px;right:14px;bottom:12px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ok);font-weight:500;opacity:0;transform:translateY(6px);transition:opacity .4s 1.8s,transform .4s 1.8s}
+.gsent i{width:16px;height:16px;border-radius:50%;background:var(--ok);position:relative}
+.gsent i::after{content:"";position:absolute;left:4.5px;top:4.5px;width:6px;height:3.5px;border:solid #fff;border-width:0 0 1.6px 1.6px;transform:rotate(-45deg)}
+.gs.go .gsent{opacity:1;transform:none}
+.gs.go .gcal .gslots{transition:none}
+.gf{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;background:#fff;border:1px solid #e3dfd6;border-radius:8px;padding:7px 9px;margin-bottom:6px}
+.gf .ext{font:600 9.5px/1 "IBM Plex Mono",monospace;background:#e3efe6;color:var(--ok);border-radius:4px;padding:6px 0;text-align:center}
+.gf .ext.x{background:#e2ebf1;color:var(--steel)}.gf .ext.p{background:var(--cuL);color:var(--cuD)}
+.gf b{display:block;font-weight:500;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gf i{display:block;height:3px;background:var(--rule);border-radius:2px;margin-top:5px;overflow:hidden}
+.gf i em{display:block;height:100%;width:0;background:var(--ok);transition:width 1s cubic-bezier(.4,0,.2,1) calc(.3s + var(--k)*.45s)}
+.gs.go .gf i em{width:100%}
+.gweeks{display:flex;flex-direction:column;gap:6px}
+.gw{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;align-items:center;background:#fff;border:1px solid #e3dfd6;border-radius:8px;padding:8px 10px;opacity:.45;transition:opacity .35s calc(.4s + var(--k)*.55s),border-color .35s calc(.4s + var(--k)*.55s)}
+.gw .mono{font-size:10.5px;color:var(--mute)}
+.gs.go .gw{opacity:1}
+.gs.go .gw:last-child{border-color:var(--cu)}
+.gtog{display:flex;flex-direction:column;gap:4px}
+.gtg{display:flex;justify-content:space-between;font-weight:600;font-size:12.5px;margin-bottom:3px}.gtg b{font-weight:500;color:var(--mute);font-size:11.5px}
+.gtog label{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e3dfd6;border-radius:7px;padding:3px 8px 3px 10px;cursor:pointer;font-size:12px}
+.gtog input{position:absolute;opacity:0;width:1px;height:1px}
+.gtog i{width:26px;height:15px;border-radius:999px;background:#d8d3c9;position:relative;transition:background .25s}
+.gtog i::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,.7,.3,1.3);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.gtog input:checked+i{background:var(--ok)}.gtog input:checked+i::after{transform:translateX(11px)}
+.gtog input:focus-visible+i{outline:2px solid var(--cu);outline-offset:2px}
+.gtog input:disabled+i{opacity:.75}.gtog label:has(input:disabled){cursor:default}
+.gs+.ctas{margin-top:40px}
+@media(max-width:1000px){.gs{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}}
+@media(max-width:560px){.gs{grid-template-columns:minmax(0,1fr)}}
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.seen{opacity:1;transform:none}
+.links a.cur-sec{color:var(--ink)}
+.links a{position:relative}.links a.cur-sec::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:var(--cu)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.tw p{transition:none}}
+.wbody{transition:opacity .4s}.wt.rs .wbody{opacity:0}
 </style></head><body>
 <header class="nav"><div class="in">
 <a class="logo" href="#top" aria-label="Ferrule home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#b4532a"/><path d="M9 10h14l-2.5 12h-9z" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M6 16h20" stroke="#fff" stroke-width="2.6"/></svg>Ferrule</a>
@@ -354,12 +517,13 @@ footer a:hover{color:#fff}
 <p class="lead">Ferrule reads the requests that hit your counter, decodes the part numbers, finds the interchange you actually stock and drafts the quote at that customer's price. Your inside rep checks it and sends it.</p>
 <div class="ctas"><a class="btn dk" href="#book" data-book>Book a demo <span class="ar">&rarr;</span></a><a class="btn" href="demo/">Click through the demo</a></div>
 </div>
+<div><div class="tick" aria-label="Sample activity"><div class="th"><span><i class="live"></i>At the counter now</span><span>Sample</span></div><div class="tw" id="tw"></div></div>
 <dl class="spec">
 <div><dt>Reads</dt><dd>Email, fax, PDF purchase orders, phone photos, spreadsheets, voicemail</dd></div>
 <div><dt>Knows</dt><dd>Bearing suffixes, belt sections, chain and sprockets, hose dash sizes and ends</dd></div>
 <div><dt>Writes</dt><dd>A draft quote with your stock and pricing. Nothing goes out until a rep approves it.</dd></div>
 <div><dt>Status</dt><dd>Taking a small number of paid pilots this winter</dd></div>
-</dl>
+</dl></div>
 </div>
 
 <div class="dec" id="product" aria-label="Interactive example">
@@ -440,14 +604,57 @@ footer a:hover{color:#fff}
 
 
 <section class="sec" id="how"><div class="in">
-<div class="sh"><div><p class="lab"><b>03</b> How it works</p><h2>From request to approved quote in four steps</h2></div><p class="lead">Ferrule sits between your quotes inbox and your ERP. Nothing reaches a customer or your system until one of your people approves it.</p></div>
-<div class="steps">
-<div class="st"><span class="n">01</span><h3>Read</h3><p>Pulls items, quantities, job, PO number and need-by date out of every request, in whatever format it came in.</p><div class="ex">"need 4 of these asap" + photo<br><span class="to">&rarr;</span> <b>4 &times; NTN 6308LLU C3</b></div></div>
-<div class="st"><span class="n">02</span><h3>Decode and match</h3><p>Breaks each part number into what it means, then matches it to your catalog, the customer's part numbers and your interchange data.</p><div class="ex">LLU = two rubber seals<br><span class="to">&rarr;</span> <b>SKF 6308-2RS1/C3</b></div></div>
-<div class="st"><span class="n">03</span><h3>Price and check stock</h3><p>Applies that customer's pricing and your margin floors, checks every branch, and suggests a transfer when you're short.</p><div class="ex">26 at Dayton, contract price<br><span class="to">&rarr;</span> <b>$30.40 each, 42% margin</b></div></div>
-<div class="st"><span class="n">04</span><h3>Approve and send</h3><p>Your rep sees the original request next to the draft, fixes anything flagged and approves. Ferrule drafts the reply.</p><div class="ex">Approve<br><span class="to">&rarr;</span> <b>Quote Q-0284113 + reply</b></div></div>
+<div class="sh"><div><p class="lab"><b>03</b> How it works</p><h2>Follow one request from inbox to sent</h2></div><p class="lead">A maintenance planner emails three parts at 9:12. Watch what Ferrule does with it, step by step. Nothing reaches the customer or your ERP until your rep approves it.</p></div>
+<div class="wctl"><div class="wsteps" id="wsteps" role="tablist" aria-label="Walkthrough steps"></div><button class="wpp" id="wpp" aria-label="Pause walkthrough"><svg viewBox="0 0 16 16" class="ip"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><svg viewBox="0 0 16 16" class="ipl"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></button></div>
+<div class="wt" id="wt" data-at="0">
+<div class="wbar"><span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wcrumb">Bramble &amp; Pike <em>/</em> Quote desk</span><span class="wclock"><i class="live"></i><span class="mono" id="wclk">0:00</span><span class="wcl2">since it arrived</span></span></div>
+<div class="wbody" aria-hidden="true">
+<div class="wp wp1">
+<div class="wph"><span>Quotes inbox</span><b class="wcnt" id="wcnt">3</b></div>
+<div class="ml mnew"><span class="avs">TB</span><div><b>Tom Becker</b><small>Line 2 PM parts, need by Weds</small></div><span class="mt">9:12</span></div>
+<div class="wold">
+<div class="ml"><span class="avs g">BP</span><div><b>Big Pine Lumber</b><small>Fax: Requisition 26-1187</small></div><span class="mt">8:47</span></div>
+<div class="ml"><span class="avs g">TS</span><div><b>Tri-State Conveyor</b><small>PO TSC-10388</small></div><span class="mt">7:30</span></div>
+<div class="ml"><span class="avs g">DE</span><div><b>Delgado Equipment</b><small>Voicemail, 0:41</small></div><span class="mt">7:02</span></div>
 </div>
-<p class="note">ERP connections are being built for Epicor Prophet 21, Infor SX.e and Epicor Eclipse first. Until yours is connected, Ferrule works from a catalog and price export and hands back quotes ready to paste or import.</p>
+<div class="mbody"><small class="mfrom">tbecker@hollowcreekfoods.com &middot; Hollow Creek Foods</small>
+<p>Dana,<br>Pulling line 2 down Weds for PM. Need on the dock first thing:</p>
+<p class="mlines"><mark style="--k:0">6205 2RS C3 - qty 10</mark><br><mark style="--k:1">UCP207-20 pillow blocks x2</mark><br><mark style="--k:2">B48 belts x4</mark></p>
+<p><mark class="mm" style="--k:3">PO HCF-55871</mark>. <mark class="mm" style="--k:4">Same pricing as last shutdown.</mark><br>Tom</p></div>
+</div>
+<div class="wp wp2">
+<div class="wph"><span>Lines</span><span class="wmeta"><em style="--k:0">PO HCF-55871</em><em style="--k:1">Need by Wed</em><em style="--k:2">Contract price</em></span></div>
+<div class="wln" style="--k:0"><div class="lt"><span class="raw mono">6205 2RS C3</span><span class="q mono">&times; 10</span></div>
+<div class="sg"><span style="--c:#b4532a;--j:0"><b>62</b><small>Series</small></span><span style="--c:#2f5873;--j:1"><b>05</b><small>25 mm bore</small></span><span style="--c:#5f6b2e;--j:2"><b>2RS</b><small>Two seals</small></span><span style="--c:#a8770c;--j:3"><b>C3</b><small>Clearance</small></span></div>
+<div class="mtc"><span class="to">&rarr;</span> <b class="mono">SKF 6205-2RSH/C3</b><span class="hist">ordered 9&times; this year</span></div>
+<div class="sp"><span class="stk mono">DAY 120 &middot; SPR 40</span><span class="pr mono">$115.40</span></div></div>
+<div class="wln" style="--k:1"><div class="lt"><span class="raw mono">UCP207-20</span><span class="q mono">&times; 2</span></div>
+<div class="sg"><span style="--c:#b4532a;--j:0"><b>UC</b><small>Insert</small></span><span style="--c:#2f5873;--j:1"><b>P</b><small>Pillow block</small></span><span style="--c:#5f6b2e;--j:2"><b>207</b><small>Size</small></span><span style="--c:#a8770c;--j:3"><b>-20</b><small>1-1/4 in. bore</small></span></div>
+<div class="mtc"><span class="to">&rarr;</span> <b class="mono">AMI UCP207-20</b><span class="hist">your house brand</span></div>
+<div class="sp"><span class="stk mono">DAY 14 &middot; SPR 6</span><span class="pr mono">$74.88</span></div></div>
+<div class="wln" style="--k:2"><div class="lt"><span class="raw mono">B48</span><span class="q mono">&times; 4</span></div>
+<div class="sg"><span style="--c:#b4532a;--j:0"><b>B</b><small>Belt section</small></span><span style="--c:#2f5873;--j:1"><b>48</b><small>48 in. inside</small></span></div>
+<div class="mtc"><span class="to">&rarr;</span> <b class="mono">Gates B48</b><span class="hist">same as last shutdown</span></div>
+<div class="sp"><span class="stk mono">DAY 31 &middot; SPR 12</span><span class="pr mono">$67.08</span></div></div>
+</div>
+<div class="wp wp3">
+<div class="wph"><span class="mono">Q-0284113</span><span class="wst"><em class="d">Draft</em><em class="a">Approved</em><em class="s">Sent</em></span></div>
+<div class="qcu"><b>Hollow Creek Foods</b><small>Plant MRO contract &middot; ships from Dayton</small></div>
+<div class="qls"><div style="--k:0"><span>SKF 6205-2RSH/C3 <small>&times;10</small></span><b class="mono">$115.40</b></div><div style="--k:1"><span>AMI UCP207-20 <small>&times;2</small></span><b class="mono">$74.88</b></div><div style="--k:2"><span>Gates B48 <small>&times;4</small></span><b class="mono">$67.08</b></div></div>
+<div class="qtot"><span>Total</span><b class="mono" id="wtot">$0.00</b></div>
+<div class="qck"><span style="--k:0">Customer contract price</span><span style="--k:1">Above margin floor</span><span style="--k:2">All lines in stock</span></div>
+<div class="qbtn"><span class="b1">Approve and send</span><span class="b2">Approved by Dana</span></div>
+<div class="rep"><small>Reply to Tom &middot; sent 9:14 AM</small><p>Hi Tom, quote Q-0284113 attached: 3 lines, $257.36 at your contract price. All in stock at Dayton, on the dock Tuesday. Dana</p></div>
+</div>
+<svg class="cur" id="wcur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#141517" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+</div>
+</div>
+<p class="wcap" id="wcap" aria-live="polite"></p>
+<div class="works">
+<div><p class="lab">Requests</p><p>Email, fax to email, PDF and Excel POs, phone photos, texts, voicemail</p></div>
+<div><p class="lab">Your data</p><p>Catalog and price exports, customer price sheets, cross-reference sheets, past quotes</p></div>
+<div><p class="lab">ERP <span class="bld">Building</span></p><p>Epicor Prophet 21, Infor SX.e and Epicor Eclipse first. Until then, quotes come back ready to paste or import.</p></div>
+</div>
 </div></section>
 
 <section class="sec" id="interchange"><div class="in split">
@@ -504,14 +711,38 @@ footer a:hover{color:#fff}
 <p style="margin-top:12px;font-size:13px;color:#9aa0a8">Estimate based on 21 working days a month. A pilot measures your real numbers.</p></div>
 </div></section>
 
-<section class="sec" id="pilot"><div class="in pilot">
-<div><p class="lab"><b>08</b> Pilots</p><h2 style="margin-top:20px">Start with 30 days on your own requests</h2><p class="lead" style="margin-top:18px">Every rep, counter person and buyer gets access. We scope each pilot on a short call, around your branches and your ERP.</p>
-<div class="ctas"><a class="btn dk" href="https://calendly.com/rishi-mukherjee21/30min" target="_blank" rel="noopener" data-book>Book a demo <span class="ar">&rarr;</span></a></div></div>
-<ol>
-<li><i>01</i><span><b>We load your data</b><p>Your catalog, customer price sheets, cross-reference sheets and the last six months of quotes.</p></span></li>
-<li><i>02</i><span><b>Ferrule runs alongside your team</b><p>It drafts quotes on real requests. Your reps approve or correct every one, and nothing is written back to your systems.</p></span></li>
-<li><i>03</i><span><b>You decide on the numbers</b><p>At the end you see the hours saved and the quotes turned faster. If it isn't saving your reps real time, you stop and we delete your data.</p></span></li>
-</ol>
+<section class="sec" id="pilot"><div class="in">
+<div class="sh"><div><p class="lab"><b>08</b> Pilots</p><h2>Start with 30 days on your own requests</h2></div><p class="lead">Every rep, counter person and buyer gets access. We scope each pilot on a short call, around your branches and your ERP. If it isn't saving your reps real time, you stop and we delete your data.</p></div>
+<div class="gs" id="gs">
+<div class="gc"><div class="gu gcal">
+<div class="gch"><span>December</span><span class="mono">30 min</span></div>
+<div class="gdays"><span><small>Mon</small>14</span><span><small>Tue</small>15</span><span class="on"><small>Wed</small>16</span><span><small>Thu</small>17</span><span><small>Fri</small>18</span></div>
+<div class="gslots"><button type="button" data-book>9:30 AM</button><button type="button" class="pick" data-book>11:00 AM</button><button type="button" data-book>2:00 PM</button></div>
+<div class="gsent"><i></i>Invite sent</div>
+</div><span class="n mono">01</span><h3>Book 30 minutes</h3><p>Send a real RFQ from last week and we run Ferrule on it live, so you see it on your own parts.</p></div>
+<div class="gc"><div class="gu gfiles">
+<div class="gf" style="--k:0"><span class="ext">CSV</span><span><b>catalog-export.csv</b><i><em></em></i></span></div>
+<div class="gf" style="--k:1"><span class="ext x">XLS</span><span><b>customer-pricing.xlsx</b><i><em></em></i></span></div>
+<div class="gf" style="--k:2"><span class="ext x">XLS</span><span><b>skf-ntn-crossref.xlsx</b><i><em></em></i></span></div>
+<div class="gf" style="--k:3"><span class="ext p">PDF</span><span><b>quotes-jun-nov.pdf</b><i><em></em></i></span></div>
+</div><span class="n mono">02</span><h3>We load your data</h3><p>Your catalog, customer price sheets, cross-reference sheets and six months of quotes. No IT project.</p></div>
+<div class="gc"><div class="gu gweeks">
+<div class="gw" style="--k:0"><span class="mono">WK 1</span><span>Reps check every draft</span></div>
+<div class="gw" style="--k:1"><span class="mono">WK 2</span><span>Learns your cross-refs</span></div>
+<div class="gw" style="--k:2"><span class="mono">WK 3</span><span>Hoses and line-down on</span></div>
+<div class="gw" style="--k:3"><span class="mono">WK 4</span><span>Review hours saved</span></div>
+</div><span class="n mono">03</span><h3>Run it alongside your team</h3><p>It drafts quotes on real requests. Your reps approve or correct every one, and nothing is written back to your systems.</p></div>
+<div class="gc"><div class="gu gtog">
+<div class="gtg"><span>Agents on</span><b class="mono" id="gon">1 of 6</b></div>
+<label><span>Quote desk</span><input type="checkbox" checked disabled><i></i></label>
+<label><span>Interchange</span><input type="checkbox" data-auto><i></i></label>
+<label><span>Photo ID</span><input type="checkbox"><i></i></label>
+<label><span>Hose builder</span><input type="checkbox"><i></i></label>
+<label><span>Line-down queue</span><input type="checkbox" data-auto><i></i></label>
+<label><span>Ask Ferrule</span><input type="checkbox"><i></i></label>
+</div><span class="n mono">04</span><h3>Turn on what's working</h3><p>You decide on the numbers. Keep the agents that save your counter time and switch on the next one when you're ready.</p></div>
+</div>
+<div class="ctas"><a class="btn dk" href="https://calendly.com/rishi-mukherjee21/30min" target="_blank" rel="noopener" data-book>Book a demo <span class="ar">&rarr;</span></a><a class="btn" href="demo/">Click through the demo first</a></div>
 </div></section>
 
 <section class="sec" id="faq"><div class="in faq">
@@ -635,5 +866,83 @@ function agAuto(){clearTimeout(agT);if(agUser||redM||!agVis)return;agT=setTimeou
 AG.forEach((a,j)=>a.querySelector('.ah2').addEventListener('click',()=>{agUser=true;clearTimeout(agT);agShow(j)}));
 const bi=document.querySelector('.ph3 img');if(bi)bi.src=bi.dataset.src;
 new IntersectionObserver(es=>{es.forEach(e=>{agVis=e.isIntersecting;if(agVis){if(!SC[agI].classList.contains('go'))agShow(agI);agAuto()}else clearTimeout(agT)})},{threshold:.35}).observe(document.getElementById('stage'));
+}
+/* hero ticker */
+{
+const T=[['9:12','Read Tom\'s email from Hollow Creek Foods. 3 lines, need by Wednesday.'],['9:13','Decoded <b>NTN 6308LLU/2AS C3</b>. Quoting SKF 6308-2RS1/C3, 26 at Dayton.'],['9:21','Pinned a line-down request from River Valley to the top of the queue.'],['9:34','Turned a voicemail into a -08 JIC hose assembly, ready at 1:40 PM.'],['9:48','Matched an OEM\'s own part number to a Gates belt you stock.'],['10:02','Read a faxed requisition from Big Pine Lumber. 4 lines drafted.']];
+const w=document.getElementById('tw');
+if(w){let i=0;const mk=k=>{const p=document.createElement('p');p.innerHTML=`<span class="t">${T[k][0]}</span><span>${T[k][1]}</span>`;return p};
+w.appendChild(mk(0));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;i=(i+1)%T.length;const old=w.lastElementChild,n=mk(i);n.className='in';w.appendChild(n);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{n.className='';old.className='out'}));setTimeout(()=>old.remove(),700)},3600);}
+}
+/* walkthrough: one request from inbox to sent */
+{
+const wt=document.getElementById('wt');
+if(wt){
+const ST=[
+ {l:'Arrives',d:3600,t:0,p:1,c:'<b>9:12 AM.</b> Tom\'s email lands in your shared quotes inbox, same as it does today. Nothing for him to change.'},
+ {l:'Read',d:5200,t:9,p:2,c:'<b>Read.</b> Ferrule pulls out the three lines, the quantities, the PO number, the need-by date and the hint about pricing.'},
+ {l:'Decode',d:5000,t:31,p:2,c:'<b>Decode and match.</b> Each part number is split into what it means, then matched to your catalog and to what this customer bought before.'},
+ {l:'Price',d:5200,t:58,p:3,c:'<b>Price and stock.</b> His contract price, your margin floors and stock at both branches. The draft quote builds itself.'},
+ {l:'Approve',d:4200,t:96,p:3,c:'<b>Approve.</b> Dana checks the draft next to Tom\'s email and approves it. Nothing goes out before this.'},
+ {l:'Sent',d:5600,t:118,p:3,c:'<b>Sent at 9:14 AM.</b> The reply goes to Tom with the quote attached, two minutes after his email came in. The quote is ready for your ERP.'}];
+const END=127,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar=document.getElementById('wsteps'),cap=document.getElementById('wcap'),clk=document.getElementById('wclk'),tot=document.getElementById('wtot'),cnt=document.getElementById('wcnt'),cur=document.getElementById('wcur'),pp=document.getElementById('wpp');
+bar.innerHTML=ST.map((s,i)=>`<button role="tab" aria-selected="false" data-i="${i}"><i><em></em></i><span><b>0${i+1}</b><em>${s.l}</em></span></button>`).join('');
+const B=[...bar.children];let at=-1,el=0,last=0,playing=false,raf=0,vis=false,user=false,timers=[];
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const money=v=>'$'+v.toFixed(2);
+function later(f,ms){timers.push(setTimeout(f,ms))}
+function countUp(){const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1400),e=1-Math.pow(1-k,3);tot.textContent=money(257.36*e);if(k<1&&at===3)requestAnimationFrame(f)};later(()=>requestAnimationFrame(f),500)}
+function moveCur(){const btn=wt.querySelector('.qbtn'),body=wt.querySelector('.wbody'),r=btn.getBoundingClientRect(),b=body.getBoundingClientRect();
+ cur.style.transition='none';cur.style.left=(r.left-b.left-60)+'px';cur.style.top=(r.top-b.top-70)+'px';void cur.offsetWidth;cur.style.transition='';
+ wt.classList.add('cur-on');later(()=>{cur.style.left=(r.left-b.left+r.width*.55)+'px';cur.style.top=(r.top-b.top+r.height*.45)+'px'},250);
+ later(()=>wt.classList.add('press'),1350);later(()=>{wt.classList.remove('press');wt.classList.add('s4')},1550);later(()=>wt.classList.remove('cur-on'),2600)}
+function go(i,anim=true){
+ timers.forEach(clearTimeout);timers=[];at=i;el=0;
+ for(let k=0;k<6;k++)wt.classList.toggle('s'+k,k<i||(k===i&&!(k===4&&anim)));
+ wt.classList.remove('cur-on','press');wt.dataset.at=i;wt.dataset.pane=ST[i].p;
+ B.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);b.setAttribute('aria-selected',k===i);b.querySelector('em').style.width=k<i?'100%':'0'});
+ cap.innerHTML=ST[i].c;cnt.textContent=i===0?'4':'3';
+ if(i<3)tot.textContent='$0.00';else if(i===3&&anim)countUp();else tot.textContent=money(257.36);
+ if(i===4){if(anim)moveCur();else wt.classList.add('s4')}
+ clk.textContent=fmt(ST[i].t);
+}
+function tick(n){if(!playing)return;const dt=n-last;last=n;el+=dt;const s=ST[at],k=Math.min(1,el/s.d);
+ B[at].querySelector('em').style.width=(k*100)+'%';
+ const nt=at<5?ST[at+1].t:END;clk.textContent=fmt(s.t+(nt-s.t)*Math.min(1,k*1.15));
+ if(k>=1){if(at<5)go(at+1);else if(el>s.d+2600){reset();return}}
+ raf=requestAnimationFrame(tick)}
+function reset(){cancelAnimationFrame(raf);wt.classList.add('rs');setTimeout(()=>{for(let k=0;k<6;k++)wt.classList.remove('s'+k);go(0);wt.classList.remove('rs');if(playing){last=performance.now();raf=requestAnimationFrame(tick)}},450)}
+function play(){if(playing||reduce)return;playing=true;pp.classList.remove('paused');pp.setAttribute('aria-label','Pause walkthrough');last=performance.now();raf=requestAnimationFrame(tick)}
+function pause(){playing=false;cancelAnimationFrame(raf);pp.classList.add('paused');pp.setAttribute('aria-label','Play walkthrough')}
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;go(i,!reduce);if(!playing&&!reduce){play()}});
+bar.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const n=(at+(e.key==='ArrowRight'?1:5))%6;go(n,!reduce);B[n].focus()});
+pp.addEventListener('click',()=>{user=true;if(playing)pause();else{if(at===5&&el>=ST[5].d){reset();}play()}});
+if(reduce){go(5,false);pause();pp.hidden=true}
+else{go(0);pause();
+ new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!user)play();else if(!vis&&playing)pause()}),{threshold:.45}).observe(wt);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause();else if(!document.hidden&&vis&&!user)play()});}
+}
+}
+/* getting started */
+{
+const gs=document.getElementById('gs');
+if(gs){const on=document.getElementById('gon'),cb=[...gs.querySelectorAll('.gtog input')];
+ const upd=()=>{on.textContent=cb.filter(c=>c.checked).length+' of 6'};cb.forEach(c=>c.addEventListener('change',upd));upd();
+ new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;gs.classList.add('go');o.disconnect();
+  cb.filter(c=>'auto' in c.dataset).forEach((c,k)=>setTimeout(()=>{c.checked=true;upd()},1400+k*700))}),{threshold:.4}).observe(gs);}
+}
+/* scroll reveal + current section in nav */
+{
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+ const els=[...document.querySelectorAll('.sec .sh,.works,.gs,.sec .split>div,.roi>div,.faq>div')];
+ els.forEach(e=>e.classList.add('rv'));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(e=>io.observe(e));}
+const L=[...document.querySelectorAll('.links a[href^="#"]')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle('cur-sec',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
 }
 </script></body></html>
